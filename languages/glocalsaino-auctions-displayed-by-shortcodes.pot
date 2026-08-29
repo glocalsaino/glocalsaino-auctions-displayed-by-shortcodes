@@ -1,0 +1,764 @@
+# Copyright (C) 2026 RAFAMM-Glocal Saino
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: GlocalSaino Auctions Displayed by Shortcodes 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/glocalsaino-auctions-displayed-by-shortcodes\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-08-29T00:00:00+00:00\n"
+"X-Generator: manual\n"
+"Language: en_US\n"
+
+#: views/single-auction-product.php:43
+#. translators: 1: bidder name, 2: bid amount, 3: date/time
+msgid "%1$s bid %2$s on %3$s"
+msgstr ""
+
+#: views/auction-form.php:246
+#. translators: %s: login URL
+msgid "<a href=\"%s\">Log in</a> to take part in this auction."
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:146
+msgid "Active"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:43
+msgid "Add Auction"
+msgstr ""
+
+#: ./glocalsaino-auctions-displayed-by-shortcodes.php:53
+msgid "Add Bid"
+msgstr ""
+
+#: includes/class-gsads-settings.php:313
+msgid "Add CSS rules here to adapt the auction box and gallery to your theme. This is loaded after the plugin's own stylesheet, so your rules take priority."
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:73
+msgid "Add New Category"
+msgstr ""
+
+#: ./glocalsaino-auctions-displayed-by-shortcodes.php:201
+msgid "Administrator"
+msgstr ""
+
+#: includes/class-gsads-settings.php:197
+msgid "After the amount (100.00 €)"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:71
+msgid "All Categories"
+msgstr ""
+
+#: ./glocalsaino-auctions-displayed-by-shortcodes.php:79
+msgid "Amount"
+msgstr ""
+
+#: includes/class-gsads-settings.php:148
+msgid "Appearance"
+msgstr ""
+
+#: ./glocalsaino-auctions-displayed-by-shortcodes.php:81
+#: controllers/class-gsads-auction-controller.php:42
+msgid "Auction"
+msgstr ""
+
+#: ./glocalsaino-auctions-displayed-by-shortcodes.php:59
+msgid "Auction Bids"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:68
+msgid "Auction Categories"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:69
+msgid "Auction Category"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:242
+msgid "Auction Data"
+msgstr ""
+
+#: includes/class-gsads-settings.php:47
+#: includes/class-gsads-settings.php:133
+msgid "Auction Settings"
+msgstr ""
+
+#: includes/class-gsads-auction-helper.php:82
+msgid "Auction active"
+msgstr ""
+
+#: includes/class-gsads-settings.php:36
+msgid "Auction closing date and time"
+msgstr ""
+
+#: includes/class-gsads-auction-helper.php:84
+#: includes/class-gsads-auction-helper.php:102
+#: controllers/class-gsads-auction-controller.php:527
+msgid "Auction ended"
+msgstr ""
+
+#: includes/class-gsads-settings.php:22
+msgid "Auction ended → administrator"
+msgstr ""
+
+#: includes/class-gsads-settings.php:21
+msgid "Auction ended → winner"
+msgstr ""
+
+#: includes/class-gsads-settings.php:31
+#: controllers/class-gsads-auction-controller.php:337
+msgid "Auction public URL"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:277
+msgid "Auction type"
+msgstr ""
+
+#: includes/class-gsads-settings.php:30
+msgid "Auctioned item name"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:41
+#: controllers/class-gsads-auction-controller.php:49
+msgid "Auctions"
+msgstr ""
+
+#: includes/class-gsads-settings.php:244
+msgid "Available placeholders"
+msgstr ""
+
+#: includes/class-gsads-settings.php:198
+msgid "Before the amount (€ 100.00)"
+msgstr ""
+
+#: views/auction-form.php:102
+#: views/auction-form.php:117
+#: views/auction-gallery-card.php:19
+msgid "Best offer:"
+msgstr ""
+
+#: ./glocalsaino-auctions-displayed-by-shortcodes.php:52
+#: controllers/class-gsads-auction-controller.php:526
+#: views/auction-form.php:213
+msgid "Bid"
+msgstr ""
+
+#: models/class-gsads-auction-model.php:61
+msgid "Bid by user %1$d on auction %2$d"
+msgstr ""
+
+#: views/auction-form.php:172
+msgid "Bid form"
+msgstr ""
+
+#: views/single-auction-product.php:26
+msgid "Bid history"
+msgstr ""
+
+#: includes/class-gsads-settings.php:18
+msgid "Bid placed → the bidder"
+msgstr ""
+
+#: includes/class-gsads-settings.php:33
+msgid "Bidder name or email"
+msgstr ""
+
+#: ./glocalsaino-auctions-displayed-by-shortcodes.php:51
+msgid "Bids"
+msgstr ""
+
+#: views/auction-form.php:139
+msgid "Buy it now:"
+msgstr ""
+
+#: views/auction-form.php:232
+#. translators: %s: buy-it-now price formatted
+msgid "Buy now for %s"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:353
+msgid "Buy-it-now price"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:75
+msgid "Categories"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:102
+msgid "Closes"
+msgstr ""
+
+#: views/auction-form.php:68
+#: views/auction-form.php:83
+#: views/auction-gallery-card.php:47
+#: views/auction-gallery-card.php:52
+msgid "Closes:"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:324
+msgid "Closing date and time"
+msgstr ""
+
+#: includes/class-gsads-settings.php:205
+msgid "Closing reminder"
+msgstr ""
+
+#: includes/class-gsads-auction-helper.php:77
+msgid "Coming Soon"
+msgstr ""
+
+#: includes/class-gsads-settings.php:383
+msgid "Congratulations! You won the auction: {product_name}"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:528
+msgid "Connection error. Please try again."
+msgstr ""
+
+#: models/class-gsads-auction-model.php:68
+msgid "Could not save your bid. Please try again."
+msgstr ""
+
+#: includes/class-gsads-settings.php:180
+msgid "Currency"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:101
+msgid "Current bid"
+msgstr ""
+
+#: includes/class-gsads-settings.php:32
+msgid "Current bid amount"
+msgstr ""
+
+#: views/auction-form.php:103
+#: views/auction-gallery-card.php:19
+msgid "Current bid:"
+msgstr ""
+
+#: includes/class-gsads-settings.php:310
+msgid "Custom CSS"
+msgstr ""
+
+#: ./glocalsaino-auctions-displayed-by-shortcodes.php:82
+msgid "Date"
+msgstr ""
+
+#: includes/class-gsads-settings.php:213
+msgid "Default: 60 minutes."
+msgstr ""
+
+#: includes/class-gsads-settings.php:249
+msgid "Description"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:124
+msgid "Direct"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:281
+msgid "Direct (highest bid wins)"
+msgstr ""
+
+#: views/auction-form.php:226
+#. translators: %s: direct award price formatted
+msgid "Direct award at %s"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:354
+msgid "Direct-award price"
+msgstr ""
+
+#: views/auction-form.php:138
+msgid "Direct-award price:"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:44
+msgid "Edit Auction"
+msgstr ""
+
+#: ./glocalsaino-auctions-displayed-by-shortcodes.php:54
+msgid "Edit Bid"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:72
+msgid "Edit Category"
+msgstr ""
+
+#: includes/class-gsads-settings.php:231
+msgid "Email format"
+msgstr ""
+
+#: includes/class-gsads-settings.php:145
+msgid "Emails"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:148
+msgid "Ended"
+msgstr ""
+
+#: includes/class-gsads-settings.php:142
+msgid "General"
+msgstr ""
+
+#: includes/class-gsads-settings.php:237
+msgid "HTML (visual editor)"
+msgstr ""
+
+#: includes/class-gsads-settings.php:398
+msgid "Hi {bidder_name},\n\nOnly a few minutes left before \"{product_name}\" closes.\n\nCurrent bid: {bid_amount}\nCloses: {end_date}\n\nBid now: {product_url}"
+msgstr ""
+
+#: includes/class-gsads-settings.php:395
+msgid "Hi {bidder_name},\n\nSomeone bid {bid_amount} on \"{product_name}\" and outbid you.\n\nBid again: {product_url}\n\nGood luck!"
+msgstr ""
+
+#: includes/class-gsads-settings.php:393
+msgid "Hi {bidder_name},\n\nYour bid of {bid_amount} on \"{product_name}\" has been placed.\n\nCloses: {end_date}\nView item: {product_url}\n\nGood luck!\n{site_name}"
+msgstr ""
+
+#: includes/class-gsads-settings.php:396
+msgid "Hi {winner_name},\n\nCongratulations! You won the auction for \"{product_name}\" with a bid of {bid_amount}.\n\nWe will be in touch shortly.\n\nBest regards,\n{site_name}"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:95
+msgid "Image"
+msgstr ""
+
+#: includes/class-gsads-settings.php:238
+msgid "In HTML mode you can format text, add images, and customise the layout of each email."
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:600
+msgid "Invalid bid data."
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:304
+msgid "Maximum starting price. Offers must be lower than this amount."
+msgstr ""
+
+#: includes/class-gsads-settings.php:282
+msgid "Message"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:318
+msgid "Minimum amount each bid must increase compared to the previous one."
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:319
+msgid "Minimum amount each offer must decrease compared to the previous one."
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:312
+msgid "Minimum decrease"
+msgstr ""
+
+#: views/auction-form.php:152
+#. translators: %s: minimum decrease formatted as price
+msgid "Minimum decrease per offer: %s"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:311
+msgid "Minimum increment"
+msgstr ""
+
+#: views/auction-form.php:158
+#. translators: %s: minimum increment formatted as price
+msgid "Minimum increment: %s"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:303
+msgid "Minimum price to start bidding. Once bids exist, this field is informational only."
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:45
+msgid "New Auction"
+msgstr ""
+
+#: ./glocalsaino-auctions-displayed-by-shortcodes.php:55
+msgid "New Bid"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:74
+msgid "New Category Name"
+msgstr ""
+
+#: includes/class-gsads-settings.php:19
+msgid "New bid → administrator"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:48
+msgid "No auctions found"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:574
+msgid "No auctions found."
+msgstr ""
+
+#: ./glocalsaino-auctions-displayed-by-shortcodes.php:58
+msgid "No bids found"
+msgstr ""
+
+#: ./glocalsaino-auctions-displayed-by-shortcodes.php:174
+msgid "No bids yet"
+msgstr ""
+
+#: views/auction-gallery-card.php:53
+msgid "No closing date"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:328
+msgid "No closing date (runs indefinitely)"
+msgstr ""
+
+#: views/auction-form.php:84
+msgid "No closing date — open indefinitely"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:137
+msgid "No end date"
+msgstr ""
+
+#: views/auction-form.php:126
+msgid "No minimum"
+msgstr ""
+
+#: views/auction-form.php:119
+msgid "No offers yet"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:525
+#: views/auction-form.php:212
+msgid "Offer"
+msgstr ""
+
+#: views/auction-form.php:171
+msgid "Offer form"
+msgstr ""
+
+#: models/class-gsads-auction-model.php:157
+#. translators: %s: direct award price formatted as price
+msgid "Offers below the direct-award price of %s are not accepted."
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:360
+msgid "Optional. If a bidder meets or exceeds this amount, the auction closes immediately and that bidder wins."
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:361
+msgid "Optional. Minimum accepted price. If someone offers exactly this amount, the auction closes immediately. Offers below it are not accepted."
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:347
+msgid "Optional. The auction will display as \"Coming Soon\" until this date."
+msgstr ""
+
+#: includes/class-gsads-settings.php:20
+msgid "Outbid → previous bidder"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:373
+msgid "Paste it into the page where you describe the auctioned item."
+msgstr ""
+
+#: includes/class-gsads-settings.php:248
+msgid "Placeholder"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:523
+msgid "Placing bid…"
+msgstr ""
+
+#: includes/class-gsads-settings.php:234
+msgid "Plain text"
+msgstr ""
+
+#: includes/class-gsads-settings.php:193
+msgid "Position"
+msgstr ""
+
+#: includes/class-gsads-settings.php:209
+msgid "Reminder lead time"
+msgstr ""
+
+#: includes/class-gsads-settings.php:23
+msgid "Reminder → all bidders"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:123
+msgid "Reverse"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:285
+msgid "Reverse (lowest offer wins, for services)"
+msgstr ""
+
+#: includes/class-gsads-auction-helper.php:81
+msgid "Reverse auction active"
+msgstr ""
+
+#: includes/class-gsads-settings.php:326
+msgid "Save CSS"
+msgstr ""
+
+#: includes/class-gsads-settings.php:218
+msgid "Save settings"
+msgstr ""
+
+#: includes/class-gsads-settings.php:297
+msgid "Save templates"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:370
+msgid "Save the auction to get its shortcode."
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:47
+msgid "Search Auctions"
+msgstr ""
+
+#: ./glocalsaino-auctions-displayed-by-shortcodes.php:57
+msgid "Search Bids"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:70
+msgid "Search Categories"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:592
+msgid "Security check failed. Please reload the page and try again."
+msgstr ""
+
+#: includes/class-gsads-settings.php:48
+msgid "Settings"
+msgstr ""
+
+#: includes/class-gsads-settings.php:137
+msgid "Settings saved."
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:99
+msgid "Shortcode"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:368
+msgid "Shortcode:"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:344
+msgid "Start date and time"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:296
+#: controllers/class-gsads-auction-controller.php:297
+msgid "Starting price"
+msgstr ""
+
+#: views/auction-form.php:91
+#: views/auction-form.php:122
+#: views/auction-gallery-card.php:20
+msgid "Starting price:"
+msgstr ""
+
+#: views/auction-form.php:54
+msgid "Starts in:"
+msgstr ""
+
+#: views/auction-form.php:60
+msgid "Starts:"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:103
+msgid "Status"
+msgstr ""
+
+#: includes/class-gsads-settings.php:273
+msgid "Subject"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:522
+msgid "Submitting offer…"
+msgstr ""
+
+#: includes/class-gsads-settings.php:185
+msgid "Symbol"
+msgstr ""
+
+#: includes/class-gsads-settings.php:397
+msgid "The auction for \"{product_name}\" has ended.\n\nWinner: {winner_name} ({winner_email})\nWinning bid: {bid_amount}\n\nView item: {product_url}"
+msgstr ""
+
+#: models/class-gsads-auction-model.php:150
+msgid "The offer amount is not valid."
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:340
+msgid "The page where you placed this auction's shortcode. Used as the link in emails."
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:332
+msgid "The system will notify the winner automatically when the auction ends."
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:289
+msgid "The type cannot be changed once bids have been placed."
+msgstr ""
+
+#: views/auction-form.php:256
+msgid "This auction has closed. Bids are no longer accepted."
+msgstr ""
+
+#: views/auction-form.php:255
+msgid "This auction has closed. Offers are no longer accepted."
+msgstr ""
+
+#: models/class-gsads-auction-model.php:24
+msgid "This auction has ended. Bids are no longer accepted."
+msgstr ""
+
+#: includes/class-gsads-settings.php:385
+msgid "Time is running out! Auction for {product_name}"
+msgstr ""
+
+#: views/auction-form.php:76
+msgid "Time remaining:"
+msgstr ""
+
+#: ./glocalsaino-auctions-displayed-by-shortcodes.php:78
+msgid "Title"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:100
+msgid "Type"
+msgstr ""
+
+#: ./glocalsaino-auctions-displayed-by-shortcodes.php:94
+msgid "Unknown"
+msgstr ""
+
+#: views/single-auction-product.php:38
+msgid "Unknown date"
+msgstr ""
+
+#: views/single-auction-product.php:34
+msgid "Unknown user"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:144
+msgid "Upcoming"
+msgstr ""
+
+#: includes/class-gsads-settings.php:316
+msgid "Useful class names: .gsads-auction-box, .gsads-bid-btn, .gsads-gallery, .gsads-gallery-card, .gsads-gallery-card-btn."
+msgstr ""
+
+#: ./glocalsaino-auctions-displayed-by-shortcodes.php:80
+msgid "User"
+msgstr ""
+
+#: models/class-gsads-auction-model.php:253
+msgid "User #%d"
+msgstr ""
+
+#: controllers/class-gsads-auction-controller.php:46
+#: views/auction-gallery-card.php:59
+msgid "View Auction"
+msgstr ""
+
+#: ./glocalsaino-auctions-displayed-by-shortcodes.php:56
+msgid "View Bid"
+msgstr ""
+
+#: includes/class-gsads-settings.php:29
+msgid "Website name"
+msgstr ""
+
+#: includes/class-gsads-settings.php:35
+msgid "Winner email address"
+msgstr ""
+
+#: includes/class-gsads-settings.php:34
+msgid "Winner name or email"
+msgstr ""
+
+#: includes/class-gsads-settings.php:61
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: includes/class-gsads-settings.php:123
+msgid "You do not have permission to view this page."
+msgstr ""
+
+#: includes/class-gsads-settings.php:382
+msgid "You have been outbid: {product_name}"
+msgstr ""
+
+#: models/class-gsads-auction-model.php:16
+msgid "You must be logged in to bid."
+msgstr ""
+
+#: models/class-gsads-auction-model.php:110
+msgid "Your bid has been placed!"
+msgstr ""
+
+#: includes/class-gsads-settings.php:380
+msgid "Your bid has been placed: {product_name}"
+msgstr ""
+
+#: models/class-gsads-auction-model.php:136
+#. translators: %s: minimum bid formatted as price
+msgid "Your bid must be at least %s."
+msgstr ""
+
+#: views/auction-form.php:183
+msgid "Your bid:"
+msgstr ""
+
+#: models/class-gsads-auction-model.php:183
+#. translators: %s: start price formatted as price
+msgid "Your first offer cannot exceed the starting price of %s."
+msgstr ""
+
+#: models/class-gsads-auction-model.php:109
+msgid "Your offer has been placed!"
+msgstr ""
+
+#: models/class-gsads-auction-model.php:175
+#. translators: %s: minimum decrease formatted as price
+msgid "Your offer must be at least %s lower than the current offer."
+msgstr ""
+
+#: models/class-gsads-auction-model.php:167
+#. translators: %s: current best offer formatted as price
+msgid "Your offer must be lower than the current best offer of %s."
+msgstr ""
+
+#: views/auction-form.php:182
+msgid "Your offer:"
+msgstr ""
+
+#: includes/class-gsads-settings.php:384
+msgid "[Auction ended] {product_name}"
+msgstr ""
+
+#: includes/class-gsads-settings.php:381
+msgid "[{site_name}] New bid on {product_name}"
+msgstr ""
+
+#: views/auction-form.php:111
+#. translators: %s: bidder display name
+msgid "by %s"
+msgstr ""
+
+#: includes/class-gsads-settings.php:212
+msgid "minutes before closing"
+msgstr ""
+
+#: includes/class-gsads-settings.php:394
+msgid "{bidder_name} placed a bid of {bid_amount} on \"{product_name}\".\n\nView item: {product_url}"
+msgstr ""
+
