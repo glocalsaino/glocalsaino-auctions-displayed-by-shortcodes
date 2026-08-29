@@ -4,6 +4,24 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 class GSADS_Auction_Helper {
 
+    /**
+     * Looks up an admin-customised override for a front-end string (see
+     * Auctions → Settings → Appearance), falling back to $default — which
+     * callers pass already translated via __()/_x() — when no override is
+     * set. Overrides are site-owner-authored text, so they're used as-is,
+     * never re-run through gettext.
+     */
+    public static function text( $key, $default ) {
+        static $overrides = null;
+        if ( null === $overrides ) {
+            $overrides = get_option( 'glocalsaino_auction_text_overrides', [] );
+            if ( ! is_array( $overrides ) ) {
+                $overrides = [];
+            }
+        }
+        return isset( $overrides[ $key ] ) && '' !== $overrides[ $key ] ? $overrides[ $key ] : $default;
+    }
+
     public static function is_auction( $auction_id ) {
         return get_post_type( $auction_id ) === 'glocalsaino_auction';
     }
@@ -74,14 +92,14 @@ class GSADS_Auction_Helper {
      */
     public static function get_status_label( $product_id ) {
         if ( ! self::has_auction_started( $product_id ) ) {
-            return __( 'Coming Soon', 'glocalsaino-auctions-displayed-by-shortcodes' );
+            return self::text( 'status_coming_soon', __( 'Coming Soon', 'glocalsaino-auctions-displayed-by-shortcodes' ) );
         }
         if ( self::is_auction_active( $product_id ) ) {
             return self::is_reverse( $product_id )
-                ? __( 'Reverse auction active', 'glocalsaino-auctions-displayed-by-shortcodes' )
-                : __( 'Auction active', 'glocalsaino-auctions-displayed-by-shortcodes' );
+                ? self::text( 'status_reverse_active', __( 'Reverse auction active', 'glocalsaino-auctions-displayed-by-shortcodes' ) )
+                : self::text( 'status_active', __( 'Auction active', 'glocalsaino-auctions-displayed-by-shortcodes' ) );
         }
-        return __( 'Auction ended', 'glocalsaino-auctions-displayed-by-shortcodes' );
+        return self::text( 'status_ended', __( 'Auction ended', 'glocalsaino-auctions-displayed-by-shortcodes' ) );
     }
 
     /**

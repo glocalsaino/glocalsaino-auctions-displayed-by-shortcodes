@@ -23,7 +23,7 @@ $bids = get_posts( [
 ] );
 
 if ( $bids ) : ?>
-    <h3><?php esc_html_e( 'Bid history', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></h3>
+    <h3><?php echo esc_html( GSADS_Auction_Helper::text( 'bid_history_heading', __( 'Bid history', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) ); ?></h3>
     <ul class="gsads-bid-list">
         <?php foreach ( $bids as $bid ) :
             $amount = get_post_meta( $bid->ID, 'glocalsaino_bid_amount', true );
@@ -31,16 +31,16 @@ if ( $bids ) : ?>
             $time   = get_post_meta( $bid->ID, 'glocalsaino_bid_time', true );
 
             $user         = $uid ? get_userdata( $uid ) : false;
-            $display_name = $user ? esc_html( $user->display_name ) : esc_html__( 'Unknown user', 'glocalsaino-auctions-displayed-by-shortcodes' );
+            $display_name = $user ? esc_html( $user->display_name ) : esc_html( GSADS_Auction_Helper::text( 'unknown_user', __( 'Unknown user', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) );
 
             $formatted_time = $time
                 ? esc_html( date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $time ) )
-                : esc_html__( 'Unknown date', 'glocalsaino-auctions-displayed-by-shortcodes' );
+                : esc_html( GSADS_Auction_Helper::text( 'unknown_date', __( 'Unknown date', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) );
             ?>
             <li>
                 <?php echo wp_kses_post( sprintf(
                     /* translators: 1: bidder name, 2: bid amount, 3: date/time */
-                    __( '%1$s bid %2$s on %3$s', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                    GSADS_Auction_Helper::text( 'bid_history_row', __( '%1$s bid %2$s on %3$s', 'glocalsaino-auctions-displayed-by-shortcodes' ) ),
                     $display_name,
                     GSADS_Auction_Helper::format_price( $amount ),
                     $formatted_time

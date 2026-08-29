@@ -21,6 +21,14 @@ delete_option( 'glocalsaino_auction_currency_position' );
 delete_option( 'glocalsaino_auction_reminder_minutes' );
 delete_option( 'glocalsaino_auction_email_format' );
 delete_option( 'glocalsaino_auction_custom_css' );
+delete_option( 'glocalsaino_auction_text_overrides' );
+
+// Appearance: color pickers
+delete_option( 'glocalsaino_auction_style_box_bg' );
+delete_option( 'glocalsaino_auction_style_text_color' );
+delete_option( 'glocalsaino_auction_style_accent_color' );
+delete_option( 'glocalsaino_auction_style_button_bg' );
+delete_option( 'glocalsaino_auction_style_button_text' );
 
 // Email templates
 $gsads_email_types = [

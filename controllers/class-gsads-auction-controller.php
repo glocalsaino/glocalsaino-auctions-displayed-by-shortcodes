@@ -169,7 +169,7 @@ class GSADS_Auction_Controller {
             'glocalsaino-auction-admin',
             GSADS_URL . 'assets/js/admin-metabox.js',
             [],
-            '1.0.0',
+            '1.1.0',
             true
         );
     }
@@ -208,7 +208,7 @@ class GSADS_Auction_Controller {
         $this->enqueue_frontend_style();
 
         if ( $has_single ) {
-            wp_enqueue_script( 'glocalsaino-auction-js', GSADS_URL . 'assets/js/auction.js', [ 'jquery' ], '1.0.0', true );
+            wp_enqueue_script( 'glocalsaino-auction-js', GSADS_URL . 'assets/js/auction.js', [ 'jquery' ], '1.1.0', true );
         }
     }
 
@@ -224,7 +224,23 @@ class GSADS_Auction_Controller {
         }
         $done = true;
 
-        wp_enqueue_style( 'glocalsaino-auction-css', GSADS_URL . 'assets/css/auction.css', [], '1.0.0' );
+        wp_enqueue_style( 'glocalsaino-auction-css', GSADS_URL . 'assets/css/auction.css', [], '1.1.0' );
+
+        // Color pickers (Appearance tab): override the CSS custom properties
+        // declared in auction.css, skipping any left at their default value
+        // so sites that never touch this section emit no extra <style> at all.
+        // The option values are already validated hex colors (sanitize_hex_color()
+        // at save time), safe to place directly into CSS without further escaping.
+        $color_css = '';
+        foreach ( GSADS_Settings::color_fields() as $field => $data ) {
+            $value = get_option( $field, '' );
+            if ( $value && $value !== $data['default'] ) {
+                $color_css .= $data['variable'] . ':' . $value . ';';
+            }
+        }
+        if ( '' !== $color_css ) {
+            wp_add_inline_style( 'glocalsaino-auction-css', ':root{' . $color_css . '}' );
+        }
 
         $custom_css = trim( (string) get_option( 'glocalsaino_auction_custom_css', '' ) );
         if ( '' !== $custom_css ) {
@@ -512,20 +528,20 @@ class GSADS_Auction_Controller {
         $is_reverse = GSADS_Auction_Helper::is_reverse( $auction_id );
 
         $this->enqueue_frontend_style();
-        wp_enqueue_script( 'glocalsaino-auction-js', GSADS_URL . 'assets/js/auction.js', [ 'jquery' ], '1.0.0', true );
+        wp_enqueue_script( 'glocalsaino-auction-js', GSADS_URL . 'assets/js/auction.js', [ 'jquery' ], '1.1.0', true );
 
         wp_localize_script( 'glocalsaino-auction-js', 'glocalsainoAuction', [
             'ajax_url' => admin_url( 'admin-ajax.php' ),
             'nonce'    => wp_create_nonce( 'glocalsaino_place_bid_nonce' ),
             'i18n'     => [
                 'placing'    => $is_reverse
-                    ? __( 'Submitting offer…', 'glocalsaino-auctions-displayed-by-shortcodes' )
-                    : __( 'Placing bid…', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                    ? GSADS_Auction_Helper::text( 'placing_offer', __( 'Submitting offer…', 'glocalsaino-auctions-displayed-by-shortcodes' ) )
+                    : GSADS_Auction_Helper::text( 'placing_bid', __( 'Placing bid…', 'glocalsaino-auctions-displayed-by-shortcodes' ) ),
                 'place_bid'  => $is_reverse
-                    ? __( 'Offer', 'glocalsaino-auctions-displayed-by-shortcodes' )
-                    : __( 'Bid', 'glocalsaino-auctions-displayed-by-shortcodes' ),
-                'ended'      => __( 'Auction ended', 'glocalsaino-auctions-displayed-by-shortcodes' ),
-                'ajax_error' => __( 'Connection error. Please try again.', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                    ? GSADS_Auction_Helper::text( 'button_offer', __( 'Offer', 'glocalsaino-auctions-displayed-by-shortcodes' ) )
+                    : GSADS_Auction_Helper::text( 'button_bid', __( 'Bid', 'glocalsaino-auctions-displayed-by-shortcodes' ) ),
+                'ended'      => GSADS_Auction_Helper::text( 'status_ended', __( 'Auction ended', 'glocalsaino-auctions-displayed-by-shortcodes' ) ),
+                'ajax_error' => GSADS_Auction_Helper::text( 'connection_error', __( 'Connection error. Please try again.', 'glocalsaino-auctions-displayed-by-shortcodes' ) ),
             ],
         ] );
 
@@ -571,7 +587,7 @@ class GSADS_Auction_Controller {
         $query = new WP_Query( $query_args );
 
         if ( ! $query->have_posts() ) {
-            return '<p class="gsads-gallery-empty">' . esc_html__( 'No auctions found.', 'glocalsaino-auctions-displayed-by-shortcodes' ) . '</p>';
+            return '<p class="gsads-gallery-empty">' . esc_html( GSADS_Auction_Helper::text( 'gallery_empty', __( 'No auctions found.', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) ) . '</p>';
         }
 
         $auction_ids = wp_list_pluck( $query->posts, 'ID' );

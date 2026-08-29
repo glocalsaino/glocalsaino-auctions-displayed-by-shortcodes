@@ -4,9 +4,12 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 class GSADS_Settings {
 
+    private $page_hook = '';
+
     public function __construct() {
         add_action( 'admin_menu', [ $this, 'register_page' ] );
         add_action( 'admin_post_glocalsaino_save_settings', [ $this, 'save' ] );
+        add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_admin_assets' ] );
     }
 
     // -------------------------------------------------------------------------
@@ -38,17 +41,179 @@ class GSADS_Settings {
     }
 
     // -------------------------------------------------------------------------
+    // Front-end text strings — editable from the Appearance tab. Each default
+    // here must match the __() call actually used at the point of output
+    // (see GSADS_Auction_Helper::text()); this list only drives the settings
+    // UI, it isn't itself the source of truth for what gets displayed.
+    // -------------------------------------------------------------------------
+
+    public static function text_fields() {
+        return [
+            __( 'Status badges', 'glocalsaino-auctions-displayed-by-shortcodes' ) => [
+                'status_coming_soon'    => [ 'label' => __( 'Upcoming auction badge', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'Coming Soon', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+                'status_active'         => [ 'label' => __( 'Active auction badge (direct)', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'Auction active', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+                'status_reverse_active' => [ 'label' => __( 'Active auction badge (reverse)', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'Reverse auction active', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+                'status_ended'          => [ 'label' => __( 'Ended auction badge', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'Auction ended', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+            ],
+            __( 'Dates & countdown', 'glocalsaino-auctions-displayed-by-shortcodes' ) => [
+                'starts_in'       => [ 'label' => __( '"Starts in" countdown label', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'Starts in:', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+                'starts'          => [ 'label' => __( '"Starts" date label', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'Starts:', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+                'closes'          => [ 'label' => __( '"Closes" date label', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'Closes:', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+                'time_remaining'  => [ 'label' => __( '"Time remaining" countdown label', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'Time remaining:', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+                'no_closing_date' => [ 'label' => __( 'Text shown when there is no closing date', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'No closing date', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+            ],
+            __( 'Bid amounts', 'glocalsaino-auctions-displayed-by-shortcodes' ) => [
+                'starting_price'      => [ 'label' => __( '"Starting price" label', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'Starting price:', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+                'best_offer'          => [ 'label' => __( '"Best offer" label (reverse)', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'Best offer:', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+                'current_bid_label'   => [ 'label' => __( '"Current bid" label (direct)', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'Current bid:', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+                'bid_by'              => [
+                    'label'   => __( 'Bidder credit', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                    /* translators: %s: bidder display name */
+                    'default' => __( 'by %s', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                    /* translators: %s: bidder display name */
+                    'note'    => __( 'Keep %s where the bidder\'s name should appear.', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                ],
+                'no_offers_yet'       => [ 'label' => __( 'Text shown when a reverse auction has no offers yet', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'No offers yet', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+                'no_minimum'          => [ 'label' => __( 'Text shown when a direct auction has no starting price', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'No minimum', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+                'buy_it_now'          => [ 'label' => __( '"Buy it now" label (direct)', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'Buy it now:', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+                'direct_award_price'  => [ 'label' => __( '"Direct-award price" label (reverse)', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'Direct-award price:', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+                'min_increment'       => [
+                    'label'   => __( 'Minimum increment hint (direct)', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                    /* translators: %s: minimum increment formatted as price */
+                    'default' => __( 'Minimum increment: %s', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                    /* translators: %s: minimum increment formatted as price */
+                    'note'    => __( 'Keep %s where the amount should appear.', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                ],
+                'min_decrease'        => [
+                    'label'   => __( 'Minimum decrease hint (reverse)', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                    /* translators: %s: minimum decrease formatted as price */
+                    'default' => __( 'Minimum decrease per offer: %s', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                    /* translators: %s: minimum decrease formatted as price */
+                    'note'    => __( 'Keep %s where the amount should appear.', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                ],
+            ],
+            __( 'Bid form', 'glocalsaino-auctions-displayed-by-shortcodes' ) => [
+                'bid_form'        => [ 'label' => __( 'Bid form heading (direct)', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'Bid form', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+                'offer_form'      => [ 'label' => __( 'Offer form heading (reverse)', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'Offer form', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+                'your_bid'        => [ 'label' => __( '"Your bid" field label (direct)', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'Your bid:', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+                'your_offer'      => [ 'label' => __( '"Your offer" field label (reverse)', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'Your offer:', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+                'button_bid'      => [ 'label' => __( 'Bid button text (direct)', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'Bid', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+                'button_offer'    => [ 'label' => __( 'Offer button text (reverse)', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'Offer', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+                'buy_now_for'     => [
+                    'label'   => __( 'Buy-it-now button text (direct)', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                    /* translators: %s: buy-it-now price formatted */
+                    'default' => __( 'Buy now for %s', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                    /* translators: %s: buy-it-now price formatted */
+                    'note'    => __( 'Keep %s where the price should appear.', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                ],
+                'direct_award_at' => [
+                    'label'   => __( 'Direct-award button text (reverse)', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                    /* translators: %s: direct award price formatted */
+                    'default' => __( 'Direct award at %s', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                    /* translators: %s: direct award price formatted */
+                    'note'    => __( 'Keep %s where the price should appear.', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                ],
+                'placing_bid'     => [ 'label' => __( '"Placing bid" loading text (direct)', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'Placing bid…', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+                'placing_offer'   => [ 'label' => __( '"Submitting offer" loading text (reverse)', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'Submitting offer…', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+            ],
+            __( 'Messages', 'glocalsaino-auctions-displayed-by-shortcodes' ) => [
+                'login_notice'      => [
+                    'label'   => __( 'Login prompt for logged-out visitors', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                    /* translators: %s: login URL */
+                    'default' => __( '<a href="%s">Log in</a> to take part in this auction.', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                    /* translators: %s: login URL */
+                    'note'    => __( 'Keep %s and the <a> tag — that\'s the login link.', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                ],
+                'closed_direct'     => [ 'label' => __( '"Auction closed" message (direct)', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'This auction has closed. Bids are no longer accepted.', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+                'closed_reverse'    => [ 'label' => __( '"Auction closed" message (reverse)', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'This auction has closed. Offers are no longer accepted.', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+                'connection_error'  => [ 'label' => __( 'Connection error message', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'Connection error. Please try again.', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+            ],
+            __( 'Bid history', 'glocalsaino-auctions-displayed-by-shortcodes' ) => [
+                'bid_history_heading' => [ 'label' => __( 'Bid history heading', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'Bid history', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+                'unknown_user'        => [ 'label' => __( 'Text shown when a bidder\'s account no longer exists', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'Unknown user', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+                'unknown_date'        => [ 'label' => __( 'Text shown when a bid\'s date is missing', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'Unknown date', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+                'bid_history_row'     => [
+                    'label'   => __( 'Bid history row', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                    /* translators: 1: bidder name, 2: bid amount, 3: date/time */
+                    'default' => __( '%1$s bid %2$s on %3$s', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                    /* translators: 1: bidder name, 2: bid amount, 3: date/time */
+                    'note'    => __( 'Keep %1$s (bidder), %2$s (amount), and %3$s (date).', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                ],
+            ],
+            __( 'Gallery', 'glocalsaino-auctions-displayed-by-shortcodes' ) => [
+                'view_auction'  => [ 'label' => __( '"View Auction" button text', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'View Auction', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+                'gallery_empty' => [ 'label' => __( 'Message when there are no auctions', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'No auctions found.', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+            ],
+        ];
+    }
+
+    // -------------------------------------------------------------------------
+    // Configurable colors — no CSS knowledge required. Each maps to a CSS
+    // custom property declared in assets/css/auction.css; 'default' here must
+    // match that file's :root default exactly (it's only used for comparison
+    // and for the color picker's "reset" behavior, not injected into any CSS).
+    // -------------------------------------------------------------------------
+
+    public static function color_fields() {
+        return [
+            'glocalsaino_auction_style_box_bg'      => [
+                'label'    => __( 'Auction box background', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                'default'  => '#f9f9f9',
+                'variable' => '--gsads-box-bg',
+            ],
+            'glocalsaino_auction_style_text_color'  => [
+                'label'    => __( 'Text color', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                'default'  => '#333333',
+                'variable' => '--gsads-text-color',
+            ],
+            'glocalsaino_auction_style_accent_color' => [
+                'label'    => __( 'Accent color (current bid amount, links)', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                'default'  => '#1a237e',
+                'variable' => '--gsads-accent-color',
+            ],
+            'glocalsaino_auction_style_button_bg'   => [
+                'label'    => __( 'Button background', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                'default'  => '#2e7d32',
+                'variable' => '--gsads-button-bg',
+            ],
+            'glocalsaino_auction_style_button_text' => [
+                'label'    => __( 'Button text color', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                'default'  => '#ffffff',
+                'variable' => '--gsads-button-text',
+            ],
+        ];
+    }
+
+    // -------------------------------------------------------------------------
     // Admin page registration
     // -------------------------------------------------------------------------
 
     public function register_page() {
-        add_submenu_page(
+        $this->page_hook = add_submenu_page(
             'edit.php?post_type=glocalsaino_auction',
             __( 'Auction Settings', 'glocalsaino-auctions-displayed-by-shortcodes' ),
             __( 'Settings', 'glocalsaino-auctions-displayed-by-shortcodes' ),
             'manage_options',
             'glocalsaino-auction-settings',
             [ $this, 'render' ]
+        );
+    }
+
+    /**
+     * Loads the WordPress color picker only on this plugin's own settings
+     * page (Appearance tab), scoped via the hook suffix add_submenu_page()
+     * actually returned rather than a guessed hook string.
+     */
+    public function enqueue_admin_assets( $hook ) {
+        if ( $hook !== $this->page_hook ) {
+            return;
+        }
+
+        wp_enqueue_style( 'wp-color-picker' );
+        wp_enqueue_script( 'wp-color-picker' );
+        wp_add_inline_script(
+            'wp-color-picker',
+            'jQuery(function($){$(".glocalsaino-color-picker").wpColorPicker();});'
         );
     }
 
@@ -89,6 +254,41 @@ class GSADS_Settings {
             // block the saved value is later printed inside (see enqueue_frontend_style()
             // in the controller).
             update_option( 'glocalsaino_auction_custom_css', wp_strip_all_tags( wp_unslash( $_POST['glocalsaino_auction_custom_css'] ) ) );
+        }
+
+        // Color pickers — empty/invalid clears the option, reverting to the CSS default.
+        foreach ( self::color_fields() as $field => $data ) {
+            if ( ! isset( $_POST[ $field ] ) ) {
+                continue;
+            }
+            $color = sanitize_hex_color( wp_unslash( $_POST[ $field ] ) );
+            if ( $color ) {
+                update_option( $field, $color );
+            } else {
+                delete_option( $field );
+            }
+        }
+
+        // Front-end text overrides — stored as one array, only non-empty,
+        // non-default values, so anything left blank/unchanged just falls
+        // through to the built-in (translatable) default at render time.
+        $found_text_field = false;
+        $text_overrides   = [];
+        foreach ( self::text_fields() as $group ) {
+            foreach ( $group as $key => $field ) {
+                $post_key = 'glocalsaino_text_' . $key;
+                if ( ! isset( $_POST[ $post_key ] ) ) {
+                    continue;
+                }
+                $found_text_field = true;
+                $value = sanitize_text_field( wp_unslash( $_POST[ $post_key ] ) );
+                if ( '' !== $value && $value !== $field['default'] ) {
+                    $text_overrides[ $key ] = $value;
+                }
+            }
+        }
+        if ( $found_text_field ) {
+            update_option( 'glocalsaino_auction_text_overrides', $text_overrides );
         }
 
         $is_html = get_option( 'glocalsaino_auction_email_format', 'plain' ) === 'html';
@@ -301,29 +501,99 @@ class GSADS_Settings {
 
     private function render_appearance_tab() {
         $custom_css = get_option( 'glocalsaino_auction_custom_css', '' );
+        $overrides  = get_option( 'glocalsaino_auction_text_overrides', [] );
+        if ( ! is_array( $overrides ) ) {
+            $overrides = [];
+        }
         ?>
         <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
             <input type="hidden" name="action" value="glocalsaino_save_settings">
             <?php wp_nonce_field( 'glocalsaino_auction_settings_save' ); ?>
 
             <h2 style="font-size:1em;border-bottom:1px solid #ddd;padding-bottom:8px;margin-top:0;">
+                <?php esc_html_e( 'Colors', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
+            </h2>
+            <p class="description">
+                <?php esc_html_e( 'No CSS knowledge needed — pick colors for the elements below and they apply to both the auction box and the gallery.', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
+            </p>
+            <table class="form-table">
+                <?php foreach ( self::color_fields() as $field => $data ) :
+                    $value = get_option( $field, $data['default'] );
+                ?>
+                <tr>
+                    <th scope="row">
+                        <label for="<?php echo esc_attr( $field ); ?>"><?php echo esc_html( $data['label'] ); ?></label>
+                    </th>
+                    <td>
+                        <input
+                            type="text"
+                            id="<?php echo esc_attr( $field ); ?>"
+                            name="<?php echo esc_attr( $field ); ?>"
+                            value="<?php echo esc_attr( $value ); ?>"
+                            class="glocalsaino-color-picker"
+                            data-default-color="<?php echo esc_attr( $data['default'] ); ?>"
+                        >
+                    </td>
+                </tr>
+                <?php endforeach; ?>
+            </table>
+
+            <h2 style="font-size:1em;border-bottom:1px solid #ddd;padding-bottom:8px;">
+                <?php esc_html_e( 'Text strings', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
+            </h2>
+            <p class="description">
+                <?php esc_html_e( 'Reword any text shown on the front end. Leave a field empty to use the default shown as its placeholder.', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
+            </p>
+
+            <?php foreach ( self::text_fields() as $group_label => $fields ) : ?>
+            <h3><?php echo esc_html( $group_label ); ?></h3>
+            <table class="widefat striped" style="max-width:820px;margin-bottom:20px;">
+                <tbody>
+                    <?php foreach ( $fields as $key => $field ) :
+                        $post_key = 'glocalsaino_text_' . $key;
+                        $value    = $overrides[ $key ] ?? '';
+                    ?>
+                    <tr>
+                        <td style="width:280px;">
+                            <label for="<?php echo esc_attr( $post_key ); ?>"><?php echo esc_html( $field['label'] ); ?></label>
+                            <?php if ( ! empty( $field['note'] ) ) : ?>
+                                <p class="description" style="margin:2px 0 0;"><?php echo esc_html( $field['note'] ); ?></p>
+                            <?php endif; ?>
+                        </td>
+                        <td>
+                            <input
+                                type="text"
+                                id="<?php echo esc_attr( $post_key ); ?>"
+                                name="<?php echo esc_attr( $post_key ); ?>"
+                                value="<?php echo esc_attr( $value ); ?>"
+                                placeholder="<?php echo esc_attr( $field['default'] ); ?>"
+                                class="large-text"
+                            >
+                        </td>
+                    </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+            <?php endforeach; ?>
+
+            <h2 style="font-size:1em;border-bottom:1px solid #ddd;padding-bottom:8px;">
                 <?php esc_html_e( 'Custom CSS', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
             </h2>
             <p class="description">
-                <?php esc_html_e( 'Add CSS rules here to adapt the auction box and gallery to your theme. This is loaded after the plugin\'s own stylesheet, so your rules take priority.', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
+                <?php esc_html_e( 'For anything the color pickers above don\'t cover. Loaded after the plugin\'s own stylesheet, so your rules take priority.', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
             </p>
             <p class="description">
                 <?php esc_html_e( 'Useful class names: .gsads-auction-box, .gsads-bid-btn, .gsads-gallery, .gsads-gallery-card, .gsads-gallery-card-btn.', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
             </p>
             <textarea
                 name="glocalsaino_auction_custom_css"
-                rows="16"
+                rows="12"
                 class="large-text"
                 style="font-family:monospace;font-size:13px;"
                 placeholder="<?php echo esc_attr( ".gsads-auction-box {\n    border-radius: 0;\n}" ); ?>"
             ><?php echo esc_textarea( $custom_css ); ?></textarea>
 
-            <?php submit_button( __( 'Save CSS', 'glocalsaino-auctions-displayed-by-shortcodes' ) ); ?>
+            <?php submit_button( __( 'Save Appearance', 'glocalsaino-auctions-displayed-by-shortcodes' ) ); ?>
         </form>
         <?php
     }

@@ -16,8 +16,10 @@ $public_url   = get_post_meta( $auction_id, '_glocalsaino_auction_public_url', t
 
 $amount_value = $current_bid > 0 ? $current_bid : $start_price;
 $amount_label = $current_bid > 0
-    ? ( $is_reverse ? __( 'Best offer:', 'glocalsaino-auctions-displayed-by-shortcodes' ) : __( 'Current bid:', 'glocalsaino-auctions-displayed-by-shortcodes' ) )
-    : __( 'Starting price:', 'glocalsaino-auctions-displayed-by-shortcodes' );
+    ? ( $is_reverse
+        ? GSADS_Auction_Helper::text( 'best_offer', __( 'Best offer:', 'glocalsaino-auctions-displayed-by-shortcodes' ) )
+        : GSADS_Auction_Helper::text( 'current_bid_label', __( 'Current bid:', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) )
+    : GSADS_Auction_Helper::text( 'starting_price', __( 'Starting price:', 'glocalsaino-auctions-displayed-by-shortcodes' ) );
 ?>
 
 <div class="gsads-gallery-card">
@@ -44,19 +46,19 @@ $amount_label = $current_bid > 0
 
         <?php if ( $end_time ) : ?>
         <div class="gsads-gallery-card-closes">
-            <span class="gsads-label"><?php esc_html_e( 'Closes:', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></span>
+            <span class="gsads-label"><?php echo esc_html( GSADS_Auction_Helper::text( 'closes', __( 'Closes:', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) ); ?></span>
             <span><?php echo esc_html( date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $end_time ) ); ?></span>
         </div>
         <?php elseif ( $is_unlimited ) : ?>
         <div class="gsads-gallery-card-closes">
-            <span class="gsads-label"><?php esc_html_e( 'Closes:', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></span>
-            <span><?php esc_html_e( 'No closing date', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></span>
+            <span class="gsads-label"><?php echo esc_html( GSADS_Auction_Helper::text( 'closes', __( 'Closes:', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) ); ?></span>
+            <span><?php echo esc_html( GSADS_Auction_Helper::text( 'no_closing_date', __( 'No closing date', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) ); ?></span>
         </div>
         <?php endif; ?>
 
         <?php if ( $public_url ) : ?>
         <a class="button gsads-gallery-card-btn" href="<?php echo esc_url( $public_url ); ?>">
-            <?php esc_html_e( 'View Auction', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
+            <?php echo esc_html( GSADS_Auction_Helper::text( 'view_auction', __( 'View Auction', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) ); ?>
         </a>
         <?php endif; ?>
     </div>

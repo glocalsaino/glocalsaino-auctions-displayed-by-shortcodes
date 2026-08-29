@@ -3,7 +3,7 @@ Contributors: glocalsaino, rafammoo
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,7 +58,11 @@ Direct and reverse WordPress auctions via shortcode: real-time bidding, countdow
 
 **Customisable appearance**
 
-* A **Custom CSS** field under **Auctions → Settings → Appearance** lets you restyle the auction box and gallery to match your theme, without editing plugin files. Loaded after the plugin's own stylesheet, so your rules take priority.
+Everything under **Auctions → Settings → Appearance**, no CSS knowledge required:
+
+* **Colors** — pick the auction box background, text color, accent color (current bid amount, links), and the bid/gallery button's background and text color, using WordPress's standard color picker.
+* **Text strings** — reword any text shown on the front end: status badges, date/countdown labels, bid amount labels, the bid form, buttons and loading text, login/closed messages, the bid history, and the gallery — grouped into a table with the current default shown as each field's placeholder. Leave a field empty to keep the default.
+* **Custom CSS** — a free-form field for anything the color pickers don't cover, loaded after the plugin's own stylesheet so your rules take priority.
 
 **Automated email notifications**
 
@@ -168,9 +172,13 @@ Go to **Auctions → Categories** to create categories (e.g. "Furniture", "Elect
 
 Place `[glocalsaino_auctions]` on any page to list every published auction as a card grid — image, status, a bid/price summary, and a button to the auction's page. Add `category="slug"` to show only one category (or several, comma-separated), and `limit="6"` to cap how many are shown.
 
-=== Custom CSS ===
+=== Appearance ===
 
-Go to **Auctions → Settings → Appearance** and add your own CSS rules to restyle the auction box and gallery — no theme or plugin file editing required.
+Go to **Auctions → Settings → Appearance** to restyle the plugin without editing any files:
+
+* Use the **color pickers** to set the auction box background, text color, accent color, and button colors.
+* Use the **text strings** table to reword anything shown on the front end — each field's placeholder shows the current default; leave it empty to keep that default.
+* Use the **Custom CSS** field at the bottom for anything more specific.
 
 === General settings ===
 
@@ -225,7 +233,10 @@ Place `[glocalsaino_auctions]` on any page. Add `category="slug"` to only show o
 That button links to the auction's **Public URL** field. It's hidden when that field is empty, since there's nowhere for it to link to — fill it in on the auction's edit screen.
 
 = Can I restyle the auction box or gallery to match my theme? =
-Yes, without editing any plugin files: go to **Auctions → Settings → Appearance** and add your own CSS there. It loads after the plugin's stylesheet, so your rules override the defaults.
+Yes, without editing any plugin files or writing CSS: go to **Auctions → Settings → Appearance** and use the color pickers to set the box background, text, accent, and button colors. There's also a Custom CSS field below them for anything more specific, loaded after the plugin's stylesheet so your rules override the defaults.
+
+= Can I change the wording shown on the front end (button text, messages, etc.)? =
+Yes. **Auctions → Settings → Appearance** has a Text strings section listing every front-end string, grouped by where it appears. Each field shows the current default as its placeholder — type your own wording to override it, or leave it empty to keep the default.
 
 == Screenshots ==
 
@@ -239,9 +250,15 @@ Yes, without editing any plugin files: go to **Auctions → Settings → Appeara
 8. Settings page — Emails tab with HTML visual editor active.
 9. Bid list in the WordPress administration panel.
 10. Gallery shortcode showing several auctions as a card grid.
-11. Settings page — Appearance tab with the custom CSS field.
+11. Settings page — Appearance tab with the color pickers.
+12. Settings page — Appearance tab with the text strings table.
 
 == Changelog ==
+
+= 1.1.0 =
+* Appearance tab: added five color pickers (auction box background, text, accent, button background, button text) — no CSS knowledge needed to restyle the plugin.
+* Appearance tab: every front-end text string is now editable (status badges, dates, bid form, buttons, messages, bid history, gallery) — leave a field empty to keep the built-in text.
+* Custom CSS is still there for anything the color pickers don't cover.
 
 = 1.0.0 =
 * Initial release.

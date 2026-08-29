@@ -51,13 +51,13 @@ if ( $is_reverse ) {
     <!-- Countdown to start (upcoming auction) -->
     <?php if ( ! $has_started && $start_time ) : ?>
     <div class="gsads-countdown gsads-start-countdown">
-        <span class="gsads-label"><?php esc_html_e( 'Starts in:', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></span>
+        <span class="gsads-label"><?php echo esc_html( GSADS_Auction_Helper::text( 'starts_in', __( 'Starts in:', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) ); ?></span>
         <span id="gsads-start-countdown-timer" data-start-remaining="<?php echo esc_attr( $start_remaining ); ?>">
             <?php echo esc_html( GSADS_Auction_Helper::format_countdown( $start_remaining ) ); ?>
         </span>
     </div>
     <div class="gsads-auction-start">
-        <span class="gsads-label"><?php esc_html_e( 'Starts:', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></span>
+        <span class="gsads-label"><?php echo esc_html( GSADS_Auction_Helper::text( 'starts', __( 'Starts:', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) ); ?></span>
         <span><?php echo esc_html( date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $start_time ) ); ?></span>
     </div>
     <?php endif; ?>
@@ -65,7 +65,7 @@ if ( $is_reverse ) {
     <!-- End date -->
     <?php if ( $end_time && $has_started ) : ?>
     <div class="gsads-auction-end">
-        <span class="gsads-label"><?php esc_html_e( 'Closes:', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></span>
+        <span class="gsads-label"><?php echo esc_html( GSADS_Auction_Helper::text( 'closes', __( 'Closes:', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) ); ?></span>
         <span><?php echo esc_html( date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $end_time ) ); ?></span>
     </div>
     <?php endif; ?>
@@ -73,22 +73,22 @@ if ( $is_reverse ) {
     <!-- Countdown timer -->
     <?php if ( $is_active && $end_time ) : ?>
     <div class="gsads-countdown">
-        <span class="gsads-label"><?php esc_html_e( 'Time remaining:', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></span>
+        <span class="gsads-label"><?php echo esc_html( GSADS_Auction_Helper::text( 'time_remaining', __( 'Time remaining:', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) ); ?></span>
         <span id="gsads-countdown-timer" data-remaining="<?php echo esc_attr( $remaining_sec ); ?>">
             <?php echo esc_html( GSADS_Auction_Helper::get_time_remaining( $auction_id ) ); ?>
         </span>
     </div>
     <?php elseif ( $is_active && $is_unlimited && $has_started ) : ?>
     <div class="gsads-auction-end">
-        <span class="gsads-label"><?php esc_html_e( 'Closes:', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></span>
-        <span><?php esc_html_e( 'No closing date — open indefinitely', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></span>
+        <span class="gsads-label"><?php echo esc_html( GSADS_Auction_Helper::text( 'closes', __( 'Closes:', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) ); ?></span>
+        <span><?php echo esc_html( GSADS_Auction_Helper::text( 'no_closing_date', __( 'No closing date', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) ); ?></span>
     </div>
     <?php endif; ?>
 
     <!-- Starting price (reverse only; direct auctions fold this into the "current bid" block below) -->
     <?php if ( $is_reverse && $start_price > 0 && ( $has_started || ! $start_time ) ) : ?>
     <div class="gsads-start-price">
-        <span class="gsads-label"><?php esc_html_e( 'Starting price:', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></span>
+        <span class="gsads-label"><?php echo esc_html( GSADS_Auction_Helper::text( 'starting_price', __( 'Starting price:', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) ); ?></span>
         <span><?php echo wp_kses_post( GSADS_Auction_Helper::format_price( $start_price ) ); ?></span>
     </div>
     <?php endif; ?>
@@ -99,8 +99,8 @@ if ( $is_reverse ) {
         <?php if ( $current_bid > 0 ) : ?>
             <span class="gsads-label">
                 <?php echo $is_reverse
-                    ? esc_html__( 'Best offer:', 'glocalsaino-auctions-displayed-by-shortcodes' )
-                    : esc_html__( 'Current bid:', 'glocalsaino-auctions-displayed-by-shortcodes' );
+                    ? esc_html( GSADS_Auction_Helper::text( 'best_offer', __( 'Best offer:', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) )
+                    : esc_html( GSADS_Auction_Helper::text( 'current_bid_label', __( 'Current bid:', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) );
                 ?>
             </span>
             <span id="gsads-current-bid-amount"><?php echo wp_kses_post( GSADS_Auction_Helper::format_price( $current_bid ) ); ?></span>
@@ -108,22 +108,22 @@ if ( $is_reverse ) {
                 <span class="gsads-bid-user">
                     <?php echo esc_html( sprintf(
                         /* translators: %s: bidder display name */
-                        __( 'by %s', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                        GSADS_Auction_Helper::text( 'bid_by', __( 'by %s', 'glocalsaino-auctions-displayed-by-shortcodes' ) ),
                         $bid_user->display_name
                     ) ); ?>
                 </span>
             <?php endif; ?>
         <?php elseif ( $is_reverse ) : ?>
-            <span class="gsads-label"><?php esc_html_e( 'Best offer:', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></span>
+            <span class="gsads-label"><?php echo esc_html( GSADS_Auction_Helper::text( 'best_offer', __( 'Best offer:', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) ); ?></span>
             <span id="gsads-current-bid-amount">
-                <?php esc_html_e( 'No offers yet', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
+                <?php echo esc_html( GSADS_Auction_Helper::text( 'no_offers_yet', __( 'No offers yet', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) ); ?>
             </span>
         <?php else : ?>
-            <span class="gsads-label"><?php esc_html_e( 'Starting price:', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></span>
+            <span class="gsads-label"><?php echo esc_html( GSADS_Auction_Helper::text( 'starting_price', __( 'Starting price:', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) ); ?></span>
             <span id="gsads-current-bid-amount">
                 <?php echo $start_price > 0
                     ? wp_kses_post( GSADS_Auction_Helper::format_price( $start_price ) )
-                    : esc_html__( 'No minimum', 'glocalsaino-auctions-displayed-by-shortcodes' );
+                    : esc_html( GSADS_Auction_Helper::text( 'no_minimum', __( 'No minimum', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) );
                 ?>
             </span>
         <?php endif; ?>
@@ -135,8 +135,8 @@ if ( $is_reverse ) {
     <div class="gsads-instant-price">
         <span class="gsads-label">
             <?php echo $is_reverse
-                ? esc_html__( 'Direct-award price:', 'glocalsaino-auctions-displayed-by-shortcodes' )
-                : esc_html__( 'Buy it now:', 'glocalsaino-auctions-displayed-by-shortcodes' );
+                ? esc_html( GSADS_Auction_Helper::text( 'direct_award_price', __( 'Direct-award price:', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) )
+                : esc_html( GSADS_Auction_Helper::text( 'buy_it_now', __( 'Buy it now:', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) );
             ?>
         </span>
         <span><?php echo wp_kses_post( GSADS_Auction_Helper::format_price( $instant_price ) ); ?></span>
@@ -149,13 +149,13 @@ if ( $is_reverse ) {
         <?php if ( $is_reverse ) : ?>
             <?php echo wp_kses_post( sprintf(
                 /* translators: %s: minimum decrease formatted as price */
-                __( 'Minimum decrease per offer: %s', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                GSADS_Auction_Helper::text( 'min_decrease', __( 'Minimum decrease per offer: %s', 'glocalsaino-auctions-displayed-by-shortcodes' ) ),
                 GSADS_Auction_Helper::format_price( $step_amount )
             ) ); ?>
         <?php else : ?>
             <?php echo wp_kses_post( sprintf(
                 /* translators: %s: minimum increment formatted as price */
-                __( 'Minimum increment: %s', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                GSADS_Auction_Helper::text( 'min_increment', __( 'Minimum increment: %s', 'glocalsaino-auctions-displayed-by-shortcodes' ) ),
                 GSADS_Auction_Helper::format_price( $step_amount )
             ) ); ?>
         <?php endif; ?>
@@ -168,8 +168,8 @@ if ( $is_reverse ) {
         <?php if ( $is_logged_in ) : ?>
         <h4 class="gsads-form-heading">
             <?php echo $is_reverse
-                ? esc_html__( 'Offer form', 'glocalsaino-auctions-displayed-by-shortcodes' )
-                : esc_html__( 'Bid form', 'glocalsaino-auctions-displayed-by-shortcodes' );
+                ? esc_html( GSADS_Auction_Helper::text( 'offer_form', __( 'Offer form', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) )
+                : esc_html( GSADS_Auction_Helper::text( 'bid_form', __( 'Bid form', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) );
             ?>
         </h4>
         <form id="gsads-auction-form">
@@ -179,8 +179,8 @@ if ( $is_reverse ) {
             <div class="gsads-bid-input-wrap">
                 <label for="gsads-bid-amount">
                     <?php echo $is_reverse
-                        ? esc_html__( 'Your offer:', 'glocalsaino-auctions-displayed-by-shortcodes' )
-                        : esc_html__( 'Your bid:', 'glocalsaino-auctions-displayed-by-shortcodes' );
+                        ? esc_html( GSADS_Auction_Helper::text( 'your_offer', __( 'Your offer:', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) )
+                        : esc_html( GSADS_Auction_Helper::text( 'your_bid', __( 'Your bid:', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) );
                     ?>
                 </label>
                 <?php if ( $is_reverse ) : ?>
@@ -209,8 +209,8 @@ if ( $is_reverse ) {
 
             <button type="submit" class="button gsads-bid-btn">
                 <?php echo $is_reverse
-                    ? esc_html__( 'Offer', 'glocalsaino-auctions-displayed-by-shortcodes' )
-                    : esc_html__( 'Bid', 'glocalsaino-auctions-displayed-by-shortcodes' );
+                    ? esc_html( GSADS_Auction_Helper::text( 'button_offer', __( 'Offer', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) )
+                    : esc_html( GSADS_Auction_Helper::text( 'button_bid', __( 'Bid', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) );
                 ?>
             </button>
 
@@ -223,13 +223,13 @@ if ( $is_reverse ) {
                 <?php if ( $is_reverse ) : ?>
                     <?php echo wp_kses_post( sprintf(
                         /* translators: %s: direct award price formatted */
-                        __( 'Direct award at %s', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                        GSADS_Auction_Helper::text( 'direct_award_at', __( 'Direct award at %s', 'glocalsaino-auctions-displayed-by-shortcodes' ) ),
                         GSADS_Auction_Helper::format_price( $instant_price )
                     ) ); ?>
                 <?php else : ?>
                     <?php echo wp_kses_post( sprintf(
                         /* translators: %s: buy-it-now price formatted */
-                        __( 'Buy now for %s', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                        GSADS_Auction_Helper::text( 'buy_now_for', __( 'Buy now for %s', 'glocalsaino-auctions-displayed-by-shortcodes' ) ),
                         GSADS_Auction_Helper::format_price( $instant_price )
                     ) ); ?>
                 <?php endif; ?>
@@ -243,7 +243,7 @@ if ( $is_reverse ) {
         <p class="gsads-login-notice">
             <?php echo wp_kses_post( sprintf(
                 /* translators: %s: login URL */
-                __( '<a href="%s">Log in</a> to take part in this auction.', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                GSADS_Auction_Helper::text( 'login_notice', __( '<a href="%s">Log in</a> to take part in this auction.', 'glocalsaino-auctions-displayed-by-shortcodes' ) ),
                 esc_url( wp_login_url( get_permalink() ) )
             ) ); ?>
         </p>
@@ -252,8 +252,8 @@ if ( $is_reverse ) {
     <?php elseif ( ! $is_active && $has_started ) : ?>
     <p class="gsads-auction-closed">
         <?php echo $is_reverse
-            ? esc_html__( 'This auction has closed. Offers are no longer accepted.', 'glocalsaino-auctions-displayed-by-shortcodes' )
-            : esc_html__( 'This auction has closed. Bids are no longer accepted.', 'glocalsaino-auctions-displayed-by-shortcodes' );
+            ? esc_html( GSADS_Auction_Helper::text( 'closed_reverse', __( 'This auction has closed. Offers are no longer accepted.', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) )
+            : esc_html( GSADS_Auction_Helper::text( 'closed_direct', __( 'This auction has closed. Bids are no longer accepted.', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) );
         ?>
     </p>
     <?php endif; ?>
