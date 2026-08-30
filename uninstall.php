@@ -30,6 +30,13 @@ delete_option( 'glocalsaino_auction_style_accent_color' );
 delete_option( 'glocalsaino_auction_style_button_bg' );
 delete_option( 'glocalsaino_auction_style_button_text' );
 
+// Payment: bank transfer details
+delete_option( 'glocalsaino_auction_payment_beneficiary' );
+delete_option( 'glocalsaino_auction_payment_iban' );
+delete_option( 'glocalsaino_auction_payment_bic' );
+delete_option( 'glocalsaino_auction_payment_bank_name' );
+delete_option( 'glocalsaino_auction_payment_notes' );
+
 // Email templates
 $gsads_email_types = [
     'bid_confirmation',

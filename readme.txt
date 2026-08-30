@@ -3,7 +3,7 @@ Contributors: glocalsaino, rafammoo
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,6 +56,15 @@ Direct and reverse WordPress auctions via shortcode: real-time bidding, countdow
   * `limit="6"` — cap the number of auctions shown (default: all).
 * Example: `[glocalsaino_auctions category="furniture" limit="8"]`.
 
+**Bank transfer payment instructions**
+
+Configure your account holder name and IBAN under **Auctions → Settings → Payment**, and the "auction ended" email sent to the winner includes them automatically via the `{payment_instructions}` placeholder:
+
+* **Direct auctions** — the winner owes you, so they see your bank details and any additional instructions you add (e.g. a payment deadline or a reference to include).
+* **Reverse auctions** — it's the other way round, you owe the winning bidder — so instead of showing your own IBAN, the email asks them to reply with their account details so you can arrange the transfer.
+* Leave the account holder name or IBAN empty to skip this entirely for direct auctions.
+* Every piece of wording used to present these details — the intro line, the "Account holder"/"IBAN"/"BIC"/"Bank" labels, and the reverse-auction request — can be reworded or translated under **Auctions → Settings → Appearance → Text strings → Payment**, the same as any other front-end text.
+
 **Customisable appearance**
 
 Everything under **Auctions → Settings → Appearance**, no CSS knowledge required:
@@ -87,6 +96,7 @@ Every email's subject and body can be customised from the Settings page, in plai
 | `{winner_name}` | Winner name |
 | `{winner_email}` | Winner email address |
 | `{end_date}` | Auction closing date and time |
+| `{payment_instructions}` | Bank transfer details, or a request for the winner's own details on reverse auctions (see Payment settings) |
 
 **WP-Cron automation**
 
@@ -172,6 +182,10 @@ Go to **Auctions → Categories** to create categories (e.g. "Furniture", "Elect
 
 Place `[glocalsaino_auctions]` on any page to list every published auction as a card grid — image, status, a bid/price summary, and a button to the auction's page. Add `category="slug"` to show only one category (or several, comma-separated), and `limit="6"` to cap how many are shown.
 
+=== Payment ===
+
+Go to **Auctions → Settings → Payment** and enter your account holder name and IBAN (BIC/SWIFT, bank name, and additional instructions are optional). This is only used for direct auctions, where the winner owes you — it's included automatically in the "auction ended → winner" email via the `{payment_instructions}` placeholder. For reverse auctions, that same email instead asks the winning bidder to reply with their own bank details, since you're the one who owes them.
+
 === Appearance ===
 
 Go to **Auctions → Settings → Appearance** to restyle the plugin without editing any files:
@@ -232,6 +246,12 @@ Place `[glocalsaino_auctions]` on any page. Add `category="slug"` to only show o
 = The gallery's "View Auction" button doesn't appear on one of my auctions — why? =
 That button links to the auction's **Public URL** field. It's hidden when that field is empty, since there's nowhere for it to link to — fill it in on the auction's edit screen.
 
+= Does the plugin process card payments (Stripe, PayPal, etc.)? =
+No. It supports bank transfer only: configure your IBAN under **Auctions → Settings → Payment** and it's included automatically in the winner's "auction ended" email for direct auctions. The plugin never touches card data or payment processing.
+
+= Why does the winner's email ask for bank details instead of showing mine, for a reverse auction? =
+Because the money flows the other way in a reverse auction — the winning bidder is the one who gets paid, not the one who pays. The plugin doesn't have that bidder's bank details on file, so it asks them to reply with their account information instead of showing yours.
+
 = Can I restyle the auction box or gallery to match my theme? =
 Yes, without editing any plugin files or writing CSS: go to **Auctions → Settings → Appearance** and use the color pickers to set the box background, text, accent, and button colors. There's also a Custom CSS field below them for anything more specific, loaded after the plugin's stylesheet so your rules override the defaults.
 
@@ -254,6 +274,13 @@ Yes. **Auctions → Settings → Appearance** has a Text strings section listing
 12. Settings page — Appearance tab with the text strings table.
 
 == Changelog ==
+
+= 1.2.0 =
+* New **Payment** settings tab: configure your account holder name and IBAN for bank transfer payment instructions, included automatically in the winner's "auction ended" email for direct auctions (via a new `{payment_instructions}` placeholder). For reverse auctions, that same email asks the winning bidder for their own bank details instead, since it's the site that owes them.
+* All of that wording (not just the emails it's inserted into) can be reworded or translated under Appearance → Text strings → Payment.
+
+= 1.1.1 =
+* Fixed: the closing date/time shown in emails ({end_date}), the auction box ("Starts:"/"Closes:"), the admin auctions list, and the gallery cards could be off by your site's UTC offset (e.g. 1–2 hours) from the real closing time, due to a WordPress date-formatting function being used in a way that doesn't suit a real UTC timestamp. Bid history timestamps were not affected.
 
 = 1.1.0 =
 * Appearance tab: added five color pickers (auction box background, text, accent, button background, button text) — no CSS knowledge needed to restyle the plugin.

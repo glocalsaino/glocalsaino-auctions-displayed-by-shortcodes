@@ -132,7 +132,7 @@ class GSADS_Auction_Controller {
             case 'glocalsaino_end_time':
                 $end_time = GSADS_Auction_Helper::get_auction_end_time( $auction_id );
                 if ( $end_time ) {
-                    echo esc_html( date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $end_time ) );
+                    echo esc_html( wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $end_time ) );
                 } elseif ( GSADS_Auction_Helper::is_unlimited( $auction_id ) ) {
                     esc_html_e( 'No end date', 'glocalsaino-auctions-displayed-by-shortcodes' );
                 } else {

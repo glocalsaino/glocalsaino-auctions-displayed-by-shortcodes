@@ -207,7 +207,7 @@ class GSADS_Auction_Model {
             'bid_amount'   => GSADS_Auction_Helper::price_for_email( $amount ),
             'bidder_name'  => $user->display_name,
             'end_date'     => $end_time
-                ? date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $end_time )
+                ? wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $end_time )
                 : '—',
         ];
 
@@ -234,7 +234,7 @@ class GSADS_Auction_Model {
             'product_name' => get_the_title( $auction_id ),
             'product_url'  => get_post_meta( $auction_id, '_glocalsaino_auction_public_url', true ),
             'bid_amount'   => GSADS_Auction_Helper::price_for_email( $new_amount ),
-            'end_date'     => date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), GSADS_Auction_Helper::get_auction_end_time( $auction_id ) ),
+            'end_date'     => wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), GSADS_Auction_Helper::get_auction_end_time( $auction_id ) ),
             'bidder_name'  => $user->display_name,
         ];
 
@@ -258,7 +258,7 @@ class GSADS_Auction_Model {
             'product_url'  => get_post_meta( $auction_id, '_glocalsaino_auction_public_url', true ),
             'bid_amount'   => GSADS_Auction_Helper::price_for_email( $amount ),
             'bidder_name'  => $bidder_name,
-            'end_date'     => date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), GSADS_Auction_Helper::get_auction_end_time( $auction_id ) ),
+            'end_date'     => wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), GSADS_Auction_Helper::get_auction_end_time( $auction_id ) ),
         ];
 
         self::send_email( get_option( 'admin_email' ), 'bid_admin', $placeholders );

@@ -29,14 +29,15 @@ class GSADS_Settings {
 
     public static function placeholders() {
         return [
-            'site_name'    => __( 'Website name', 'glocalsaino-auctions-displayed-by-shortcodes' ),
-            'product_name' => __( 'Auctioned item name', 'glocalsaino-auctions-displayed-by-shortcodes' ),
-            'product_url'  => __( 'Auction public URL', 'glocalsaino-auctions-displayed-by-shortcodes' ),
-            'bid_amount'   => __( 'Current bid amount', 'glocalsaino-auctions-displayed-by-shortcodes' ),
-            'bidder_name'  => __( 'Bidder name or email', 'glocalsaino-auctions-displayed-by-shortcodes' ),
-            'winner_name'  => __( 'Winner name or email', 'glocalsaino-auctions-displayed-by-shortcodes' ),
-            'winner_email' => __( 'Winner email address', 'glocalsaino-auctions-displayed-by-shortcodes' ),
-            'end_date'     => __( 'Auction closing date and time', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+            'site_name'            => __( 'Website name', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+            'product_name'         => __( 'Auctioned item name', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+            'product_url'          => __( 'Auction public URL', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+            'bid_amount'           => __( 'Current bid amount', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+            'bidder_name'          => __( 'Bidder name or email', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+            'winner_name'          => __( 'Winner name or email', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+            'winner_email'         => __( 'Winner email address', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+            'end_date'             => __( 'Auction closing date and time', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+            'payment_instructions' => __( 'Bank transfer details (direct auctions) or a request for the winner\'s bank details (reverse auctions) — see Settings → Payment', 'glocalsaino-auctions-displayed-by-shortcodes' ),
         ];
     }
 
@@ -144,6 +145,38 @@ class GSADS_Settings {
                 'view_auction'  => [ 'label' => __( '"View Auction" button text', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'View Auction', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
                 'gallery_empty' => [ 'label' => __( 'Message when there are no auctions', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'No auctions found.', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
             ],
+            __( 'Payment (used inside the {payment_instructions} email placeholder)', 'glocalsaino-auctions-displayed-by-shortcodes' ) => [
+                'payment_intro'               => [ 'label' => __( 'Bank transfer intro line (direct)', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'Please pay by bank transfer to:', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+                'payment_account_holder_label' => [
+                    'label'   => __( '"Account holder" label (direct)', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                    /* translators: %s: bank account holder name */
+                    'default' => __( 'Account holder: %s', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                    /* translators: %s: bank account holder name */
+                    'note'    => __( 'Keep %s where the account holder\'s name should appear.', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                ],
+                'payment_iban_label'          => [
+                    'label'   => __( '"IBAN" label (direct)', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                    /* translators: %s: IBAN */
+                    'default' => __( 'IBAN: %s', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                    /* translators: %s: IBAN */
+                    'note'    => __( 'Keep %s where the IBAN should appear.', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                ],
+                'payment_bic_label'           => [
+                    'label'   => __( '"BIC/SWIFT" label (direct)', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                    /* translators: %s: BIC/SWIFT code */
+                    'default' => __( 'BIC/SWIFT: %s', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                    /* translators: %s: BIC/SWIFT code */
+                    'note'    => __( 'Keep %s where the BIC/SWIFT code should appear.', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                ],
+                'payment_bank_label'          => [
+                    'label'   => __( '"Bank" label (direct)', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                    /* translators: %s: bank name */
+                    'default' => __( 'Bank: %s', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                    /* translators: %s: bank name */
+                    'note'    => __( 'Keep %s where the bank name should appear.', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                ],
+                'payment_reverse_instructions' => [ 'label' => __( 'Payment instructions (reverse auctions)', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( "We'll pay you by bank transfer. Please reply to this email with your account holder name and IBAN so we can arrange the payment.", 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
+            ],
         ];
     }
 
@@ -182,6 +215,82 @@ class GSADS_Settings {
                 'variable' => '--gsads-button-text',
             ],
         ];
+    }
+
+    // -------------------------------------------------------------------------
+    // Bank transfer payment details — used to build the {payment_instructions}
+    // email placeholder. Direct-auction winners owe the site, so they see the
+    // site's own account details here; reverse-auction winners are the ones
+    // who get paid, so showing the site's IBAN to them would be backwards —
+    // see payment_instructions() below.
+    // -------------------------------------------------------------------------
+
+    public static function payment_fields() {
+        return [
+            'glocalsaino_auction_payment_beneficiary' => [
+                'label'    => __( 'Account holder name', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                'sanitize' => 'text',
+            ],
+            'glocalsaino_auction_payment_iban'         => [
+                'label'    => __( 'IBAN', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                'sanitize' => 'iban',
+            ],
+            'glocalsaino_auction_payment_bic'          => [
+                'label'    => __( 'BIC / SWIFT (optional)', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                'sanitize' => 'bic',
+            ],
+            'glocalsaino_auction_payment_bank_name'    => [
+                'label'    => __( 'Bank name (optional)', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                'sanitize' => 'text',
+            ],
+        ];
+    }
+
+    /**
+     * Builds the {payment_instructions} placeholder. Only meaningful for the
+     * "auction ended → winner" email.
+     */
+    public static function payment_instructions( $is_reverse ) {
+        if ( $is_reverse ) {
+            // The site owes the winning bidder, not the other way round — the
+            // site doesn't have the bidder's bank details on file, so ask for them.
+            return GSADS_Auction_Helper::text(
+                'payment_reverse_instructions',
+                __( "We'll pay you by bank transfer. Please reply to this email with your account holder name and IBAN so we can arrange the payment.", 'glocalsaino-auctions-displayed-by-shortcodes' )
+            );
+        }
+
+        $beneficiary = get_option( 'glocalsaino_auction_payment_beneficiary', '' );
+        $iban        = get_option( 'glocalsaino_auction_payment_iban', '' );
+
+        if ( '' === $beneficiary || '' === $iban ) {
+            return '';
+        }
+
+        $bic       = get_option( 'glocalsaino_auction_payment_bic', '' );
+        $bank_name = get_option( 'glocalsaino_auction_payment_bank_name', '' );
+        $notes     = get_option( 'glocalsaino_auction_payment_notes', '' );
+
+        $lines   = [];
+        $lines[] = GSADS_Auction_Helper::text( 'payment_intro', __( 'Please pay by bank transfer to:', 'glocalsaino-auctions-displayed-by-shortcodes' ) );
+        /* translators: %s: bank account holder name */
+        $lines[] = sprintf( GSADS_Auction_Helper::text( 'payment_account_holder_label', __( 'Account holder: %s', 'glocalsaino-auctions-displayed-by-shortcodes' ) ), $beneficiary );
+        /* translators: %s: IBAN */
+        $lines[] = sprintf( GSADS_Auction_Helper::text( 'payment_iban_label', __( 'IBAN: %s', 'glocalsaino-auctions-displayed-by-shortcodes' ) ), $iban );
+
+        if ( '' !== $bic ) {
+            /* translators: %s: BIC/SWIFT code */
+            $lines[] = sprintf( GSADS_Auction_Helper::text( 'payment_bic_label', __( 'BIC/SWIFT: %s', 'glocalsaino-auctions-displayed-by-shortcodes' ) ), $bic );
+        }
+        if ( '' !== $bank_name ) {
+            /* translators: %s: bank name */
+            $lines[] = sprintf( GSADS_Auction_Helper::text( 'payment_bank_label', __( 'Bank: %s', 'glocalsaino-auctions-displayed-by-shortcodes' ) ), $bank_name );
+        }
+        if ( '' !== $notes ) {
+            $lines[] = $notes;
+        }
+
+        return implode( "\n", $lines );
     }
 
     // -------------------------------------------------------------------------
@@ -269,6 +378,24 @@ class GSADS_Settings {
             }
         }
 
+        // Bank transfer payment details
+        foreach ( self::payment_fields() as $field => $data ) {
+            if ( ! isset( $_POST[ $field ] ) ) {
+                continue;
+            }
+            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized just below, via strtoupper()+preg_replace() for iban/bic or sanitize_text_field() otherwise.
+            $raw = wp_unslash( $_POST[ $field ] );
+            if ( in_array( $data['sanitize'], [ 'iban', 'bic' ], true ) ) {
+                $value = strtoupper( preg_replace( '/[^A-Za-z0-9]/', '', $raw ) );
+            } else {
+                $value = sanitize_text_field( $raw );
+            }
+            update_option( $field, $value );
+        }
+        if ( isset( $_POST['glocalsaino_auction_payment_notes'] ) ) {
+            update_option( 'glocalsaino_auction_payment_notes', sanitize_textarea_field( wp_unslash( $_POST['glocalsaino_auction_payment_notes'] ) ) );
+        }
+
         // Front-end text overrides — stored as one array, only non-empty,
         // non-default values, so anything left blank/unchanged just falls
         // through to the built-in (translatable) default at render time.
@@ -341,6 +468,9 @@ class GSADS_Settings {
                 <a href="<?php echo esc_url( $base_url . '&tab=general' ); ?>" class="nav-tab <?php echo 'general' === $active_tab ? 'nav-tab-active' : ''; ?>">
                     <?php esc_html_e( 'General', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
                 </a>
+                <a href="<?php echo esc_url( $base_url . '&tab=payment' ); ?>" class="nav-tab <?php echo 'payment' === $active_tab ? 'nav-tab-active' : ''; ?>">
+                    <?php esc_html_e( 'Payment', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
+                </a>
                 <a href="<?php echo esc_url( $base_url . '&tab=emails' ); ?>" class="nav-tab <?php echo 'emails' === $active_tab ? 'nav-tab-active' : ''; ?>">
                     <?php esc_html_e( 'Emails', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
                 </a>
@@ -355,6 +485,8 @@ class GSADS_Settings {
                     $this->render_emails_tab( $email_format );
                 } elseif ( 'appearance' === $active_tab ) {
                     $this->render_appearance_tab();
+                } elseif ( 'payment' === $active_tab ) {
+                    $this->render_payment_tab();
                 } else {
                     $this->render_general_tab( $rem_minutes );
                 }
@@ -416,6 +548,69 @@ class GSADS_Settings {
             </table>
 
             <?php submit_button( __( 'Save settings', 'glocalsaino-auctions-displayed-by-shortcodes' ) ); ?>
+        </form>
+        <?php
+    }
+
+    private function render_payment_tab() {
+        $notes = get_option( 'glocalsaino_auction_payment_notes', '' );
+        ?>
+        <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+            <input type="hidden" name="action" value="glocalsaino_save_settings">
+            <?php wp_nonce_field( 'glocalsaino_auction_settings_save' ); ?>
+
+            <h2 style="font-size:1em;border-bottom:1px solid #ddd;padding-bottom:8px;margin-top:0;">
+                <?php esc_html_e( 'Bank transfer', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
+            </h2>
+            <p class="description">
+                <?php esc_html_e( 'These details are included in the "auction ended" email sent to the winner of a direct auction, so they know how to pay you. In a reverse auction it\'s the other way round — you owe the winning bidder — so that email asks them to reply with their own bank details instead.', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
+            </p>
+            <p class="description">
+                <?php
+                printf(
+                    /* translators: %s: link to the Appearance tab */
+                    esc_html__( 'The wording used to present these details (and the reverse-auction request) can be translated or reworded under %s → Text strings → Payment.', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                    '<strong>' . esc_html__( 'Appearance', 'glocalsaino-auctions-displayed-by-shortcodes' ) . '</strong>'
+                );
+                ?>
+            </p>
+            <table class="form-table">
+                <?php foreach ( self::payment_fields() as $field => $data ) : ?>
+                <tr>
+                    <th scope="row">
+                        <label for="<?php echo esc_attr( $field ); ?>"><?php echo esc_html( $data['label'] ); ?></label>
+                    </th>
+                    <td>
+                        <input
+                            type="text"
+                            id="<?php echo esc_attr( $field ); ?>"
+                            name="<?php echo esc_attr( $field ); ?>"
+                            value="<?php echo esc_attr( get_option( $field, '' ) ); ?>"
+                            class="regular-text"
+                        >
+                    </td>
+                </tr>
+                <?php endforeach; ?>
+                <tr>
+                    <th scope="row">
+                        <label for="glocalsaino_auction_payment_notes"><?php esc_html_e( 'Additional instructions (optional)', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></label>
+                    </th>
+                    <td>
+                        <textarea
+                            id="glocalsaino_auction_payment_notes"
+                            name="glocalsaino_auction_payment_notes"
+                            rows="3"
+                            class="large-text"
+                        ><?php echo esc_textarea( $notes ); ?></textarea>
+                        <p class="description"><?php esc_html_e( 'For example: a payment deadline, or asking the winner to include the auction name as the transfer reference.', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></p>
+                    </td>
+                </tr>
+            </table>
+            <p class="description">
+                <?php esc_html_e( 'Leave the account holder name or IBAN empty to disable bank transfer instructions for direct auctions.', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
+            </p>
+
+            <?php submit_button( __( 'Save payment details', 'glocalsaino-auctions-displayed-by-shortcodes' ) ); ?>
         </form>
         <?php
     }
@@ -663,7 +858,7 @@ class GSADS_Settings {
             'bid_confirmation' => __( "Hi {bidder_name},\n\nYour bid of {bid_amount} on \"{product_name}\" has been placed.\n\nCloses: {end_date}\nView item: {product_url}\n\nGood luck!\n{site_name}", 'glocalsaino-auctions-displayed-by-shortcodes' ),
             'bid_admin'        => __( "{bidder_name} placed a bid of {bid_amount} on \"{product_name}\".\n\nView item: {product_url}", 'glocalsaino-auctions-displayed-by-shortcodes' ),
             'bid_outbid'       => __( "Hi {bidder_name},\n\nSomeone bid {bid_amount} on \"{product_name}\" and outbid you.\n\nBid again: {product_url}\n\nGood luck!", 'glocalsaino-auctions-displayed-by-shortcodes' ),
-            'end_winner'       => __( "Hi {winner_name},\n\nCongratulations! You won the auction for \"{product_name}\" with a bid of {bid_amount}.\n\nWe will be in touch shortly.\n\nBest regards,\n{site_name}", 'glocalsaino-auctions-displayed-by-shortcodes' ),
+            'end_winner'       => __( "Hi {winner_name},\n\nCongratulations! You won the auction for \"{product_name}\" with a bid of {bid_amount}.\n\n{payment_instructions}\n\nWe will be in touch shortly.\n\nBest regards,\n{site_name}", 'glocalsaino-auctions-displayed-by-shortcodes' ),
             'end_admin'        => __( "The auction for \"{product_name}\" has ended.\n\nWinner: {winner_name} ({winner_email})\nWinning bid: {bid_amount}\n\nView item: {product_url}", 'glocalsaino-auctions-displayed-by-shortcodes' ),
             'reminder'         => __( "Hi {bidder_name},\n\nOnly a few minutes left before \"{product_name}\" closes.\n\nCurrent bid: {bid_amount}\nCloses: {end_date}\n\nBid now: {product_url}", 'glocalsaino-auctions-displayed-by-shortcodes' ),
         ];

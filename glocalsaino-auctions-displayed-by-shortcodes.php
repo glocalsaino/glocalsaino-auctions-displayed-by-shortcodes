@@ -3,7 +3,7 @@
  * Plugin Name: GlocalSaino Auctions Displayed by Shortcodes
  * Plugin URI:  https://glocalsaino.com/auctionsdisplayedbyshortcodes/
  * Description: Run direct and reverse auctions independently of any product page. Insert the [glocalsaino_auction] shortcode into any page or post to display the bid box.
- * Version:     1.1.0
+ * Version:     1.2.0
  * License:     GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Author:      Glocal Saino
@@ -133,8 +133,12 @@ add_action( 'glocalsaino_auction_end', function ( $auction_id ) {
                 'winner_email' => $winner->user_email,
             ] );
 
-            // Email to winner
-            GSADS_Settings::send( $winner->user_email, 'end_winner', $placeholders );
+            // Email to winner — includes payment instructions (which side of
+            // the transfer the site is on depends on the auction type).
+            $winner_placeholders = array_merge( $placeholders, [
+                'payment_instructions' => GSADS_Settings::payment_instructions( GSADS_Auction_Helper::is_reverse( $auction_id ) ),
+            ] );
+            GSADS_Settings::send( $winner->user_email, 'end_winner', $winner_placeholders );
 
             // Email to admin
             GSADS_Settings::send( $admin_email, 'end_admin', $placeholders );
@@ -172,7 +176,7 @@ add_action( 'glocalsaino_auction_reminder', function ( $auction_id ) {
         'product_name' => $product_name,
         'product_url'  => $product_url,
         'bid_amount'   => $current_bid > 0 ? GSADS_Auction_Helper::price_for_email( $current_bid ) : __( 'No bids yet', 'glocalsaino-auctions-displayed-by-shortcodes' ),
-        'end_date'     => date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $end_time ),
+        'end_date'     => wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $end_time ),
     ];
 
     // Collect all unique bidders for this auction

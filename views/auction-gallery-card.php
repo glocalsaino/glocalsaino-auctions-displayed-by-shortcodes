@@ -47,7 +47,7 @@ $amount_label = $current_bid > 0
         <?php if ( $end_time ) : ?>
         <div class="gsads-gallery-card-closes">
             <span class="gsads-label"><?php echo esc_html( GSADS_Auction_Helper::text( 'closes', __( 'Closes:', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) ); ?></span>
-            <span><?php echo esc_html( date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $end_time ) ); ?></span>
+            <span><?php echo esc_html( wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $end_time ) ); ?></span>
         </div>
         <?php elseif ( $is_unlimited ) : ?>
         <div class="gsads-gallery-card-closes">
