@@ -357,14 +357,6 @@ class GSADS_Settings {
             update_option( 'glocalsaino_auction_currency_position', $position );
         }
 
-        if ( isset( $_POST['glocalsaino_auction_custom_css'] ) ) {
-            // CSS isn't HTML, so wp_kses_post() would strip it — strip tags only,
-            // as a defense against a stray "</style>" breaking out of the <style>
-            // block the saved value is later printed inside (see enqueue_frontend_style()
-            // in the controller).
-            update_option( 'glocalsaino_auction_custom_css', wp_strip_all_tags( wp_unslash( $_POST['glocalsaino_auction_custom_css'] ) ) );
-        }
-
         // Color pickers — empty/invalid clears the option, reverting to the CSS default.
         foreach ( self::color_fields() as $field => $data ) {
             if ( ! isset( $_POST[ $field ] ) ) {
@@ -695,8 +687,7 @@ class GSADS_Settings {
     }
 
     private function render_appearance_tab() {
-        $custom_css = get_option( 'glocalsaino_auction_custom_css', '' );
-        $overrides  = get_option( 'glocalsaino_auction_text_overrides', [] );
+        $overrides = get_option( 'glocalsaino_auction_text_overrides', [] );
         if ( ! is_array( $overrides ) ) {
             $overrides = [];
         }
@@ -770,23 +761,6 @@ class GSADS_Settings {
                 </tbody>
             </table>
             <?php endforeach; ?>
-
-            <h2 style="font-size:1em;border-bottom:1px solid #ddd;padding-bottom:8px;">
-                <?php esc_html_e( 'Custom CSS', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
-            </h2>
-            <p class="description">
-                <?php esc_html_e( 'For anything the color pickers above don\'t cover. Loaded after the plugin\'s own stylesheet, so your rules take priority.', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
-            </p>
-            <p class="description">
-                <?php esc_html_e( 'Useful class names: .gsads-auction-box, .gsads-bid-btn, .gsads-gallery, .gsads-gallery-card, .gsads-gallery-card-btn.', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
-            </p>
-            <textarea
-                name="glocalsaino_auction_custom_css"
-                rows="12"
-                class="large-text"
-                style="font-family:monospace;font-size:13px;"
-                placeholder="<?php echo esc_attr( ".gsads-auction-box {\n    border-radius: 0;\n}" ); ?>"
-            ><?php echo esc_textarea( $custom_css ); ?></textarea>
 
             <?php submit_button( __( 'Save Appearance', 'glocalsaino-auctions-displayed-by-shortcodes' ) ); ?>
         </form>

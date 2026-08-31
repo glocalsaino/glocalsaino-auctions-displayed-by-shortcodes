@@ -213,9 +213,9 @@ class GSADS_Auction_Controller {
     }
 
     /**
-     * Registers/enqueues the shared stylesheet and attaches any saved custom
-     * CSS to it. Guarded so repeated calls (early hook + shortcode render
-     * callbacks both call this) never attach the custom CSS more than once.
+     * Registers/enqueues the shared stylesheet and attaches the saved color
+     * overrides to it. Guarded so repeated calls (early hook + shortcode
+     * render callbacks both call this) never attach the inline CSS more than once.
      */
     private function enqueue_frontend_style() {
         static $done = false;
@@ -240,11 +240,6 @@ class GSADS_Auction_Controller {
         }
         if ( '' !== $color_css ) {
             wp_add_inline_style( 'glocalsaino-auction-css', ':root{' . $color_css . '}' );
-        }
-
-        $custom_css = trim( (string) get_option( 'glocalsaino_auction_custom_css', '' ) );
-        if ( '' !== $custom_css ) {
-            wp_add_inline_style( 'glocalsaino-auction-css', $custom_css );
         }
     }
 

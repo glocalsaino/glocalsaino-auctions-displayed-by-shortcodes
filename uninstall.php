@@ -10,11 +10,6 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
     exit;
 }
 
-// WordPress loads this file directly instead of the main plugin file, so the
-// Freemius SDK has to be bootstrapped here too before firing its uninstall event.
-require_once __DIR__ . '/includes/freemius-loader.php';
-gsads_fs()->_uninstall_plugin_event();
-
 // General settings
 delete_option( 'glocalsaino_auction_currency_symbol' );
 delete_option( 'glocalsaino_auction_currency_position' );

@@ -3,7 +3,7 @@
  * Plugin Name: GlocalSaino Auctions Displayed by Shortcodes
  * Plugin URI:  https://glocalsaino.com/auctionsdisplayedbyshortcodes/
  * Description: Run direct and reverse auctions independently of any product page. Insert the [glocalsaino_auction] shortcode into any page or post to display the bid box.
- * Version:     1.2.0
+ * Version:     1.3.0
  * License:     GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Author:      Glocal Saino
@@ -16,9 +16,6 @@
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
-
-// Freemius SDK must be loaded as early as possible, before any other plugin code.
-require_once __DIR__ . '/includes/freemius-loader.php';
 
 define( 'GSADS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'GSADS_URL',  plugin_dir_url( __FILE__ ) );

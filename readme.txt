@@ -3,7 +3,7 @@ Contributors: glocalsaino, rafammoo
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -71,7 +71,6 @@ Everything under **Auctions → Settings → Appearance**, no CSS knowledge requ
 
 * **Colors** — pick the auction box background, text color, accent color (current bid amount, links), and the bid/gallery button's background and text color, using WordPress's standard color picker.
 * **Text strings** — reword any text shown on the front end: status badges, date/countdown labels, bid amount labels, the bid form, buttons and loading text, login/closed messages, the bid history, and the gallery — grouped into a table with the current default shown as each field's placeholder. Leave a field empty to keep the default.
-* **Custom CSS** — a free-form field for anything the color pickers don't cover, loaded after the plugin's own stylesheet so your rules take priority.
 
 **Automated email notifications**
 
@@ -126,10 +125,11 @@ Clean MVC structure with clear separation of responsibilities:
 * `controllers/` — CPT/taxonomy registration, admin metabox, shortcode rendering, and AJAX bid handling.
 * `models/` — business logic (bid validation, notifications).
 * `views/` — PHP frontend templates rendered by the auction and gallery shortcodes.
-* `includes/` — static helper class, settings class, and the Freemius SDK bootstrap.
+* `includes/` — static helper class and settings class.
 * `assets/` — CSS stylesheet and JavaScript.
 * `languages/` — `.pot` translation template.
-* `vendor/freemius/` — the Freemius SDK (see External services below).
+
+This plugin makes no calls to any external service. Every feature — including plugin updates — runs entirely through WordPress core and your own site.
 
 == Installation ==
 
@@ -139,17 +139,6 @@ Clean MVC structure with clear separation of responsibilities:
 4. Copy the shortcode shown on the edit screen (e.g. `[glocalsaino_auction id="123"]`).
 5. Paste it into the page or post where you describe the auctioned item. The countdown timer and bid form will appear there automatically.
 6. Optionally, place `[glocalsaino_auctions]` on another page to show a gallery linking to all of your auctions.
-
-== External services ==
-
-This plugin uses the Freemius SDK to manage licensing and to check for plugin updates.
-
-* **What it is**: Freemius (freemius.com) is a third-party platform this plugin uses for update delivery and, if you choose to connect, basic account and usage tracking.
-* **What is sent, and when**:
-  * On activation, an opt-in screen asks whether you want to share non-sensitive diagnostic data (such as site URL, admin email, plugin and WordPress version, and PHP version) to help improve the plugin. You can skip this step and keep using the plugin fully, with no feature restrictions.
-  * Independently of that choice, the plugin regularly contacts Freemius's servers to check for available updates, which involves sending your site URL and the currently installed plugin version.
-  * This plugin has no paid plans; no payment or billing data is ever collected through it.
-* **Legal**: [Freemius Privacy Policy](https://freemius.com/privacy/), [Freemius Terms of Service](https://freemius.com/terms/).
 
 == Usage ==
 
@@ -192,7 +181,6 @@ Go to **Auctions → Settings → Appearance** to restyle the plugin without edi
 
 * Use the **color pickers** to set the auction box background, text color, accent color, and button colors.
 * Use the **text strings** table to reword anything shown on the front end — each field's placeholder shows the current default; leave it empty to keep that default.
-* Use the **Custom CSS** field at the bottom for anything more specific.
 
 === General settings ===
 
@@ -253,7 +241,7 @@ No. It supports bank transfer only: configure your IBAN under **Auctions → Set
 Because the money flows the other way in a reverse auction — the winning bidder is the one who gets paid, not the one who pays. The plugin doesn't have that bidder's bank details on file, so it asks them to reply with their account information instead of showing yours.
 
 = Can I restyle the auction box or gallery to match my theme? =
-Yes, without editing any plugin files or writing CSS: go to **Auctions → Settings → Appearance** and use the color pickers to set the box background, text, accent, and button colors. There's also a Custom CSS field below them for anything more specific, loaded after the plugin's stylesheet so your rules override the defaults.
+Yes, without editing any plugin files or writing CSS: go to **Auctions → Settings → Appearance** and use the color pickers to set the box background, text, accent, and button colors.
 
 = Can I change the wording shown on the front end (button text, messages, etc.)? =
 Yes. **Auctions → Settings → Appearance** has a Text strings section listing every front-end string, grouped by where it appears. Each field shows the current default as its placeholder — type your own wording to override it, or leave it empty to keep the default.
@@ -274,6 +262,10 @@ Yes. **Auctions → Settings → Appearance** has a Text strings section listing
 12. Settings page — Appearance tab with the text strings table.
 
 == Changelog ==
+
+= 1.3.0 =
+* Removed the Freemius SDK entirely: the plugin no longer contacts any external service for any reason, including update checks — those are now handled solely by WordPress.org.
+* Removed the free-form Custom CSS field from Appearance settings. Restyling is still available through the color pickers (auction box background, text, accent, and button colors).
 
 = 1.2.0 =
 * New **Payment** settings tab: configure your account holder name and IBAN for bank transfer payment instructions, included automatically in the winner's "auction ended" email for direct auctions (via a new `{payment_instructions}` placeholder). For reverse auctions, that same email asks the winning bidder for their own bank details instead, since it's the site that owes them.
