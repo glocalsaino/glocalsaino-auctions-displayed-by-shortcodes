@@ -44,6 +44,64 @@ class GSADS_Auction_Helper {
         return $user_id ? get_userdata( $user_id ) : null;
     }
 
+    /**
+     * Resolves a bidder's display identity, whether they're a real WP user or
+     * a guest (name/email only, no account) — the single place every call
+     * site that needs to show/email a bidder should go through, instead of
+     * assuming get_userdata($user_id) always returns a real user.
+     *
+     * @return array{user_id:int,name:string,email:string,is_guest:bool}|null
+     */
+    public static function get_bidder_identity( $user_id, $guest_name = '', $guest_email = '' ) {
+        $user_id = intval( $user_id );
+        if ( $user_id ) {
+            $user = get_userdata( $user_id );
+            if ( $user ) {
+                return [
+                    'user_id'  => $user_id,
+                    'name'     => $user->display_name,
+                    'email'    => $user->user_email,
+                    'is_guest' => false,
+                ];
+            }
+        }
+        $guest_name  = trim( (string) $guest_name );
+        $guest_email = trim( (string) $guest_email );
+        if ( '' !== $guest_name || '' !== $guest_email ) {
+            return [
+                'user_id'  => 0,
+                'name'     => $guest_name,
+                'email'    => $guest_email,
+                'is_guest' => true,
+            ];
+        }
+        return null;
+    }
+
+    /**
+     * Like get_bidder_identity(), but reads the auction's *current* top
+     * bid/offer (user or guest) directly from its postmeta.
+     */
+    public static function get_current_bidder_identity( $auction_id ) {
+        $user_id     = get_post_meta( $auction_id, '_glocalsaino_current_bid_user', true );
+        $guest_name  = get_post_meta( $auction_id, '_glocalsaino_current_bid_guest_name', true );
+        $guest_email = get_post_meta( $auction_id, '_glocalsaino_current_bid_guest_email', true );
+        return self::get_bidder_identity( $user_id, $guest_name, $guest_email );
+    }
+
+    /**
+     * Sets the auction's current top bid/offer, for either a real user or a
+     * guest (pass $user_id = 0 and the guest fields). Centralizes the four
+     * postmeta writes this represents so callers — including add-ons driving
+     * a "promote next bidder" flow — don't have to know all four key names.
+     */
+    public static function set_current_winner( $auction_id, $user_id, $amount, $guest_name = '', $guest_email = '' ) {
+        update_post_meta( $auction_id, '_glocalsaino_current_bid', $amount );
+        update_post_meta( $auction_id, '_glocalsaino_current_bid_user', intval( $user_id ) );
+        update_post_meta( $auction_id, '_glocalsaino_current_bid_guest_name', trim( (string) $guest_name ) );
+        update_post_meta( $auction_id, '_glocalsaino_current_bid_guest_email', trim( (string) $guest_email ) );
+    }
+
     public static function get_auction_start_time( $product_id ) {
         return intval( get_post_meta( $product_id, '_glocalsaino_auction_start_time', true ) );
     }
@@ -143,10 +201,16 @@ class GSADS_Auction_Helper {
         return $history;
     }
 
-    public static function add_bid_to_history( $product_id, $user_id, $amount ) {
+    public static function add_bid_to_history( $product_id, $user_id, $amount, $guest_name = '', $guest_email = '' ) {
         $history = get_post_meta( $product_id, '_glocalsaino_bid_history', true );
         if ( ! is_array( $history ) ) $history = [];
-        $history[] = [ 'user_id' => $user_id, 'amount' => $amount, 'time' => current_time( 'timestamp' ) ];
+        $history[] = [
+            'user_id'     => $user_id,
+            'amount'      => $amount,
+            'time'        => current_time( 'timestamp' ),
+            'guest_name'  => trim( (string) $guest_name ),
+            'guest_email' => trim( (string) $guest_email ),
+        ];
         update_post_meta( $product_id, '_glocalsaino_bid_history', $history );
     }
 

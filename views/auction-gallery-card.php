@@ -37,6 +37,17 @@ $amount_label = $current_bid > 0
             <?php echo esc_html( GSADS_Auction_Helper::get_status_label( $auction_id ) ); ?>
         </div>
 
+        <?php
+        /**
+         * Fires right after the status badge on each gallery card — add-ons
+         * use this to render extra badges (e.g. "Guests allowed", "Deposit
+         * required") without overriding this whole template.
+         *
+         * @param int $auction_id
+         */
+        do_action( 'glocalsaino_gallery_card_badges', $auction_id );
+        ?>
+
         <?php if ( $amount_value > 0 ) : ?>
         <div class="gsads-gallery-card-amount">
             <span class="gsads-label"><?php echo esc_html( $amount_label ); ?></span>

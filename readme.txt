@@ -3,7 +3,7 @@ Contributors: glocalsaino, rafammoo
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -260,8 +260,14 @@ Yes. **Auctions → Settings → Appearance** has a Text strings section listing
 10. Gallery shortcode showing several auctions as a card grid.
 11. Settings page — Appearance tab with the color pickers.
 12. Settings page — Appearance tab with the text strings table.
+13. Settings page — Payment tab: account holder name, IBAN, BIC/SWIFT, bank name, and additional instructions for the bank transfer payment channel.
 
 == Changelog ==
+
+= 1.4.0 =
+* Added extension points (actions/filters on bid submission, the auction metabox, the bid form, gallery cards, and the settings page) so an optional add-on can offer guest bidding and security deposits without forking this plugin's code. No behavior changes with no add-on active.
+* New "Extensions" screen (Auctions menu) listing available add-ons — a static page with no external calls, since this plugin doesn't bundle any third-party SDK.
+* Settings → General now shows both shortcodes (single auction and gallery), with their optional attributes and an example — previously only documented in the readme.
 
 = 1.3.0 =
 * Removed the Freemius SDK entirely: the plugin no longer contacts any external service for any reason, including update checks — those are now handled solely by WordPress.org.

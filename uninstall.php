@@ -33,16 +33,7 @@ delete_option( 'glocalsaino_auction_payment_bank_name' );
 delete_option( 'glocalsaino_auction_payment_notes' );
 
 // Email templates
-$gsads_email_types = [
-    'bid_confirmation',
-    'bid_admin',
-    'bid_outbid',
-    'end_winner',
-    'end_admin',
-    'reminder',
-];
-
-foreach ( $gsads_email_types as $type ) {
+foreach ( [ 'bid_confirmation', 'bid_admin', 'bid_outbid', 'end_winner', 'end_admin', 'reminder' ] as $type ) {
     delete_option( 'glocalsaino_auction_email_' . $type . '_subject' );
     delete_option( 'glocalsaino_auction_email_' . $type . '_body' );
 }

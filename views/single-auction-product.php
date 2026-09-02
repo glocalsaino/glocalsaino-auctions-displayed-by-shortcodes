@@ -26,12 +26,14 @@ if ( $bids ) : ?>
     <h3><?php echo esc_html( GSADS_Auction_Helper::text( 'bid_history_heading', __( 'Bid history', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) ); ?></h3>
     <ul class="gsads-bid-list">
         <?php foreach ( $bids as $bid ) :
-            $amount = get_post_meta( $bid->ID, 'glocalsaino_bid_amount', true );
-            $uid    = get_post_meta( $bid->ID, 'glocalsaino_bid_user_id', true );
-            $time   = get_post_meta( $bid->ID, 'glocalsaino_bid_time', true );
+            $amount      = get_post_meta( $bid->ID, 'glocalsaino_bid_amount', true );
+            $uid         = get_post_meta( $bid->ID, 'glocalsaino_bid_user_id', true );
+            $guest_name  = get_post_meta( $bid->ID, 'glocalsaino_bid_guest_name', true );
+            $guest_email = get_post_meta( $bid->ID, 'glocalsaino_bid_guest_email', true );
+            $time        = get_post_meta( $bid->ID, 'glocalsaino_bid_time', true );
 
-            $user         = $uid ? get_userdata( $uid ) : false;
-            $display_name = $user ? esc_html( $user->display_name ) : esc_html( GSADS_Auction_Helper::text( 'unknown_user', __( 'Unknown user', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) );
+            $bidder       = GSADS_Auction_Helper::get_bidder_identity( $uid, $guest_name, $guest_email );
+            $display_name = ( $bidder && '' !== $bidder['name'] ) ? esc_html( $bidder['name'] ) : esc_html( GSADS_Auction_Helper::text( 'unknown_user', __( 'Unknown user', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) );
 
             $formatted_time = $time
                 ? esc_html( date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $time ) )

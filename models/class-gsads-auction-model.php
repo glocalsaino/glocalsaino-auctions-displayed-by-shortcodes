@@ -9,12 +9,52 @@ class GSADS_Auction_Model {
         $bid_amount = floatval( $data['bid_amount'] );
         $user_id    = get_current_user_id();
 
-        // Authentication check
+        /**
+         * Whether this auction requires the bidder to be logged in. Default true
+         * (today's exact behavior). An add-on can return false for a specific
+         * auction to allow guest bidding.
+         *
+         * @param bool  $requires_login
+         * @param int   $auction_id
+         * @param array $data
+         */
+        $requires_login = apply_filters( 'glocalsaino_bid_requires_login', true, $auction_id, $data );
+
+        $guest_name  = '';
+        $guest_email = '';
+
         if ( ! $user_id ) {
-            return [
-                'success' => false,
-                'message' => __( 'You must be logged in to bid.', 'glocalsaino-auctions-displayed-by-shortcodes' ),
-            ];
+            if ( $requires_login ) {
+                return [
+                    'success' => false,
+                    'message' => __( 'You must be logged in to bid.', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                ];
+            }
+
+            /**
+             * Resolves/validates a guest bidder's identity for this bid.
+             * Return ['name' => string, 'email' => string] on success, a
+             * WP_Error to reject with a specific message, or leave as null
+             * to fall back to the generic "guest info required" message below.
+             *
+             * @param array|WP_Error|null $guest_identity
+             * @param int                 $auction_id
+             * @param array               $data
+             */
+            $guest_identity = apply_filters( 'glocalsaino_bid_guest_identity', null, $auction_id, $data );
+
+            if ( is_wp_error( $guest_identity ) ) {
+                return [ 'success' => false, 'message' => $guest_identity->get_error_message() ];
+            }
+            if ( ! is_array( $guest_identity ) || empty( $guest_identity['email'] ) ) {
+                return [
+                    'success' => false,
+                    'message' => __( 'A name and email address are required to bid as a guest.', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                ];
+            }
+
+            $guest_name  = (string) $guest_identity['name'];
+            $guest_email = (string) $guest_identity['email'];
         }
 
         // Auction must be active
@@ -22,6 +62,29 @@ class GSADS_Auction_Model {
             return [
                 'success' => false,
                 'message' => __( 'This auction has ended. Bids are no longer accepted.', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+            ];
+        }
+
+        $bidder = GSADS_Auction_Helper::get_bidder_identity( $user_id, $guest_name, $guest_email );
+
+        /**
+         * Final gate before validating the bid amount — applies to logged-in
+         * bidders too. Return a WP_Error (or false) to block, e.g. because a
+         * required deposit hasn't been paid yet.
+         *
+         * @param bool|WP_Error $allowed
+         * @param int           $auction_id
+         * @param array         $bidder    ['user_id','name','email','is_guest']
+         * @param array         $data
+         */
+        $allowed = apply_filters( 'glocalsaino_bid_allowed', true, $auction_id, $bidder, $data );
+        if ( is_wp_error( $allowed ) ) {
+            return [ 'success' => false, 'message' => $allowed->get_error_message() ];
+        }
+        if ( ! $allowed ) {
+            return [
+                'success' => false,
+                'message' => __( 'You are not currently allowed to bid on this auction.', 'glocalsaino-auctions-displayed-by-shortcodes' ),
             ];
         }
 
@@ -52,13 +115,18 @@ class GSADS_Auction_Model {
         }
 
         // Snapshot previous winner before overwriting
-        $prev_user_id = intval( get_post_meta( $auction_id, '_glocalsaino_current_bid_user', true ) );
+        $prev_bidder = GSADS_Auction_Helper::get_current_bidder_identity( $auction_id );
 
         // Save bid post
+        $bid_title = $bidder['is_guest']
+            /* translators: 1: guest email, 2: auction ID */
+            ? sprintf( __( 'Bid by guest %1$s on auction %2$d', 'glocalsaino-auctions-displayed-by-shortcodes' ), $bidder['email'], $auction_id )
+            /* translators: 1: user ID, 2: auction ID */
+            : sprintf( __( 'Bid by user %1$d on auction %2$d', 'glocalsaino-auctions-displayed-by-shortcodes' ), $user_id, $auction_id );
+
         $bid_post_id = wp_insert_post( [
             'post_type'   => 'glocalsaino_bid',
-            /* translators: 1: user ID, 2: auction ID */
-            'post_title'  => sanitize_text_field( sprintf( __( 'Bid by user %1$d on auction %2$d', 'glocalsaino-auctions-displayed-by-shortcodes' ), $user_id, $auction_id ) ),
+            'post_title'  => sanitize_text_field( $bid_title ),
             'post_status' => 'publish',
         ] );
 
@@ -71,15 +139,16 @@ class GSADS_Auction_Model {
 
         update_post_meta( $bid_post_id, 'glocalsaino_bid_amount', $bid_amount );
         update_post_meta( $bid_post_id, 'glocalsaino_bid_user_id', $user_id );
+        update_post_meta( $bid_post_id, 'glocalsaino_bid_guest_name', $bidder['is_guest'] ? $bidder['name'] : '' );
+        update_post_meta( $bid_post_id, 'glocalsaino_bid_guest_email', $bidder['is_guest'] ? $bidder['email'] : '' );
         update_post_meta( $bid_post_id, 'glocalsaino_bid_product_id', $auction_id );
         update_post_meta( $bid_post_id, 'glocalsaino_bid_time', current_time( 'timestamp' ) );
 
         // Update auction's current bid
-        update_post_meta( $auction_id, '_glocalsaino_current_bid', $bid_amount );
-        update_post_meta( $auction_id, '_glocalsaino_current_bid_user', $user_id );
+        GSADS_Auction_Helper::set_current_winner( $auction_id, $user_id, $bid_amount, $bidder['is_guest'] ? $bidder['name'] : '', $bidder['is_guest'] ? $bidder['email'] : '' );
 
         // Bid history
-        GSADS_Auction_Helper::add_bid_to_history( $auction_id, $user_id, $bid_amount );
+        GSADS_Auction_Helper::add_bid_to_history( $auction_id, $user_id, $bid_amount, $bidder['is_guest'] ? $bidder['name'] : '', $bidder['is_guest'] ? $bidder['email'] : '' );
 
         // Instant close: buy-it-now (direct) reached/exceeded, or direct-award (reverse) matched exactly
         $auction_ended = false;
@@ -99,9 +168,9 @@ class GSADS_Auction_Model {
         }
 
         // Emails
-        $this->notify_bidder_confirmation( $auction_id, $user_id, $bid_amount );
-        $this->notify_outbid( $prev_user_id, $user_id, $auction_id, $bid_amount );
-        $this->notify_admin_bid( $auction_id, $user_id, $bid_amount );
+        $this->notify_bidder_confirmation( $auction_id, $bidder, $bid_amount );
+        $this->notify_outbid( $prev_bidder, $bidder, $auction_id, $bid_amount );
+        $this->notify_admin_bid( $auction_id, $bidder, $bid_amount );
 
         $response = [
             'success'        => true,
@@ -119,6 +188,20 @@ class GSADS_Auction_Model {
         if ( null !== $min_next_bid ) {
             $response['min_next_bid'] = round( $min_next_bid, 2 );
         }
+
+        /**
+         * Fires after a bid has been fully placed and its notification emails
+         * sent — add-ons should hook their own post-bid bookkeeping/emails
+         * here (e.g. a guest bid confirmation) rather than reimplementing
+         * bid placement.
+         *
+         * @param int   $auction_id
+         * @param array $bidder        ['user_id','name','email','is_guest']
+         * @param float $bid_amount
+         * @param int   $bid_post_id
+         * @param bool  $auction_ended
+         */
+        do_action( 'glocalsaino_bid_placed', $auction_id, $bidder, $bid_amount, $bid_post_id, $auction_ended );
 
         return $response;
     }
@@ -192,11 +275,9 @@ class GSADS_Auction_Model {
     // Email: confirm bid to the bidder themselves
     // -------------------------------------------------------------------------
 
-    private function notify_bidder_confirmation( $auction_id, $user_id, $amount ) {
+    private function notify_bidder_confirmation( $auction_id, $bidder, $amount ) {
         if ( ! GSADS_Auction_Helper::is_auction( $auction_id ) ) return;
-
-        $user = get_userdata( $user_id );
-        if ( ! $user ) return;
+        if ( ! $bidder || empty( $bidder['email'] ) ) return;
 
         $end_time = GSADS_Auction_Helper::get_auction_end_time( $auction_id );
 
@@ -205,29 +286,30 @@ class GSADS_Auction_Model {
             'product_name' => get_the_title( $auction_id ),
             'product_url'  => get_post_meta( $auction_id, '_glocalsaino_auction_public_url', true ),
             'bid_amount'   => GSADS_Auction_Helper::price_for_email( $amount ),
-            'bidder_name'  => $user->display_name,
+            'bidder_name'  => $bidder['name'],
             'end_date'     => $end_time
                 ? wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $end_time )
                 : '—',
         ];
 
-        self::send_email( $user->user_email, 'bid_confirmation', $placeholders );
+        self::send_email( $bidder['email'], 'bid_confirmation', $placeholders );
     }
 
     // -------------------------------------------------------------------------
     // Email: notify previous highest bidder they have been outbid
     // -------------------------------------------------------------------------
 
-    private function notify_outbid( $prev_user_id, $new_user_id, $auction_id, $new_amount ) {
-        // Nothing to do if no previous bidder or same person re-bids
-        if ( ! $prev_user_id || $prev_user_id === $new_user_id ) {
+    private function notify_outbid( $prev_bidder, $new_bidder, $auction_id, $new_amount ) {
+        // Nothing to do if no previous bidder or same person re-bids (matched by email,
+        // the identity key that works uniformly for both real users and guests).
+        if ( ! $prev_bidder || empty( $prev_bidder['email'] ) ) {
+            return;
+        }
+        if ( $new_bidder && $prev_bidder['email'] === $new_bidder['email'] ) {
             return;
         }
 
         if ( ! GSADS_Auction_Helper::is_auction( $auction_id ) ) return;
-
-        $user = get_userdata( $prev_user_id );
-        if ( ! $user ) return;
 
         $placeholders = [
             'site_name'    => get_bloginfo( 'name' ),
@@ -235,22 +317,27 @@ class GSADS_Auction_Model {
             'product_url'  => get_post_meta( $auction_id, '_glocalsaino_auction_public_url', true ),
             'bid_amount'   => GSADS_Auction_Helper::price_for_email( $new_amount ),
             'end_date'     => wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), GSADS_Auction_Helper::get_auction_end_time( $auction_id ) ),
-            'bidder_name'  => $user->display_name,
+            'bidder_name'  => $prev_bidder['name'],
         ];
 
-        self::send_email( $user->user_email, 'bid_outbid', $placeholders );
+        self::send_email( $prev_bidder['email'], 'bid_outbid', $placeholders );
     }
 
     // -------------------------------------------------------------------------
     // Email: notify admin of a new bid
     // -------------------------------------------------------------------------
 
-    private function notify_admin_bid( $auction_id, $user_id, $amount ) {
+    private function notify_admin_bid( $auction_id, $bidder, $amount ) {
         if ( ! GSADS_Auction_Helper::is_auction( $auction_id ) ) return;
 
-        $user        = get_userdata( $user_id );
-        /* translators: %d: user ID, shown only when the user account can no longer be found */
-        $bidder_name = $user ? $user->display_name : sprintf( __( 'User #%d', 'glocalsaino-auctions-displayed-by-shortcodes' ), $user_id );
+        if ( $bidder && '' !== $bidder['name'] ) {
+            $bidder_name = $bidder['name'];
+        } elseif ( $bidder ) {
+            /* translators: %d: user ID, shown only when the bidder's identity can no longer be resolved */
+            $bidder_name = sprintf( __( 'User #%d', 'glocalsaino-auctions-displayed-by-shortcodes' ), $bidder['user_id'] );
+        } else {
+            $bidder_name = '—';
+        }
 
         $placeholders = [
             'site_name'    => get_bloginfo( 'name' ),

@@ -3,7 +3,7 @@
  * Plugin Name: GlocalSaino Auctions Displayed by Shortcodes
  * Plugin URI:  https://glocalsaino.com/auctionsdisplayedbyshortcodes/
  * Description: Run direct and reverse auctions independently of any product page. Insert the [glocalsaino_auction] shortcode into any page or post to display the bid box.
- * Version:     1.3.0
+ * Version:     1.4.0
  * License:     GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Author:      Glocal Saino
@@ -86,9 +86,11 @@ add_action( 'manage_glocalsaino_bid_posts_custom_column', function ( $column, $p
             echo wp_kses_post( GSADS_Auction_Helper::format_price( get_post_meta( $post_id, 'glocalsaino_bid_amount', true ) ) );
             break;
         case 'bid_user':
-            $user_id = intval( get_post_meta( $post_id, 'glocalsaino_bid_user_id', true ) );
-            $user    = $user_id ? get_userdata( $user_id ) : false;
-            echo $user ? esc_html( $user->display_name ) : esc_html__( 'Unknown', 'glocalsaino-auctions-displayed-by-shortcodes' );
+            $user_id     = intval( get_post_meta( $post_id, 'glocalsaino_bid_user_id', true ) );
+            $guest_name  = get_post_meta( $post_id, 'glocalsaino_bid_guest_name', true );
+            $guest_email = get_post_meta( $post_id, 'glocalsaino_bid_guest_email', true );
+            $bidder      = GSADS_Auction_Helper::get_bidder_identity( $user_id, $guest_name, $guest_email );
+            echo ( $bidder && '' !== $bidder['name'] ) ? esc_html( $bidder['name'] ) : esc_html__( 'Unknown', 'glocalsaino-auctions-displayed-by-shortcodes' );
             break;
         case 'bid_product':
             $product_id = get_post_meta( $post_id, 'glocalsaino_bid_product_id', true );
@@ -106,8 +108,8 @@ add_action( 'glocalsaino_auction_end', function ( $auction_id ) {
         return;
     }
 
-    $winner_id   = intval( get_post_meta( $auction_id, '_glocalsaino_current_bid_user', true ) );
     $winning_bid = floatval( get_post_meta( $auction_id, '_glocalsaino_current_bid', true ) );
+    $winner      = GSADS_Auction_Helper::get_current_bidder_identity( $auction_id );
 
     $product_name = get_the_title( $auction_id );
     $product_url  = get_post_meta( $auction_id, '_glocalsaino_auction_public_url', true );
@@ -121,25 +123,21 @@ add_action( 'glocalsaino_auction_end', function ( $auction_id ) {
         'bid_amount'   => GSADS_Auction_Helper::price_for_email( $winning_bid ),
     ];
 
-    if ( $winner_id && $winning_bid > 0 ) {
-        $winner = get_userdata( $winner_id );
+    if ( $winner && $winning_bid > 0 ) {
+        $placeholders = array_merge( $base_placeholders, [
+            'winner_name'  => $winner['name'],
+            'winner_email' => $winner['email'],
+        ] );
 
-        if ( $winner ) {
-            $placeholders = array_merge( $base_placeholders, [
-                'winner_name'  => $winner->display_name,
-                'winner_email' => $winner->user_email,
-            ] );
+        // Email to winner — includes payment instructions (which side of
+        // the transfer the site is on depends on the auction type).
+        $winner_placeholders = array_merge( $placeholders, [
+            'payment_instructions' => GSADS_Settings::payment_instructions( GSADS_Auction_Helper::is_reverse( $auction_id ) ),
+        ] );
+        GSADS_Settings::send( $winner['email'], 'end_winner', $winner_placeholders );
 
-            // Email to winner — includes payment instructions (which side of
-            // the transfer the site is on depends on the auction type).
-            $winner_placeholders = array_merge( $placeholders, [
-                'payment_instructions' => GSADS_Settings::payment_instructions( GSADS_Auction_Helper::is_reverse( $auction_id ) ),
-            ] );
-            GSADS_Settings::send( $winner->user_email, 'end_winner', $winner_placeholders );
-
-            // Email to admin
-            GSADS_Settings::send( $admin_email, 'end_admin', $placeholders );
-        }
+        // Email to admin
+        GSADS_Settings::send( $admin_email, 'end_admin', $placeholders );
     } else {
         // No bids — notify admin only
         $placeholders = array_merge( $base_placeholders, [
@@ -186,15 +184,16 @@ add_action( 'glocalsaino_auction_reminder', function ( $auction_id ) {
     $notified = []; // track emails already sent
 
     foreach ( $bids as $bid ) {
-        $uid = intval( get_post_meta( $bid->ID, 'glocalsaino_bid_user_id', true ) );
-        if ( ! $uid ) continue;
+        $uid         = intval( get_post_meta( $bid->ID, 'glocalsaino_bid_user_id', true ) );
+        $guest_name  = get_post_meta( $bid->ID, 'glocalsaino_bid_guest_name', true );
+        $guest_email = get_post_meta( $bid->ID, 'glocalsaino_bid_guest_email', true );
 
-        $user = get_userdata( $uid );
-        if ( ! $user || in_array( $user->user_email, $notified, true ) ) continue;
-        $notified[] = $user->user_email;
+        $bidder = GSADS_Auction_Helper::get_bidder_identity( $uid, $guest_name, $guest_email );
+        if ( ! $bidder || empty( $bidder['email'] ) || in_array( $bidder['email'], $notified, true ) ) continue;
+        $notified[] = $bidder['email'];
 
-        $placeholders = array_merge( $base_placeholders, [ 'bidder_name' => $user->display_name ] );
-        GSADS_Settings::send( $user->user_email, 'reminder', $placeholders );
+        $placeholders = array_merge( $base_placeholders, [ 'bidder_name' => $bidder['name'] ] );
+        GSADS_Settings::send( $bidder['email'], 'reminder', $placeholders );
     }
 
     // Also notify admin if not already in the list

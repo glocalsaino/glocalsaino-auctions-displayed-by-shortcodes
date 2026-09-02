@@ -373,6 +373,16 @@ class GSADS_Auction_Controller {
                     </p>
                 </td>
             </tr>
+            <?php
+            /**
+             * Fires inside the auction metabox's <table class="form-table">, after
+             * the last built-in row. Add-ons should output their own <tr> rows here
+             * to extend the metabox without forking render_meta_box().
+             *
+             * @param int $auction_id
+             */
+            do_action( 'glocalsaino_auction_meta_box_after', $auction_id );
+            ?>
         </table>
 
         <p>
@@ -474,6 +484,16 @@ class GSADS_Auction_Controller {
                 }
             }
         }
+
+        /**
+         * Fires at the end of save_auction_fields(), after the nonce/capability/
+         * autosave checks above have already passed. Add-ons should save their
+         * own per-auction $_POST fields here — the same nonce ('glocalsaino_auction_save')
+         * already covers the whole form submission, no second nonce needed.
+         *
+         * @param int $auction_id
+         */
+        do_action( 'glocalsaino_auction_save_fields', $auction_id );
     }
 
     // -------------------------------------------------------------------------
@@ -612,11 +632,24 @@ class GSADS_Auction_Controller {
             wp_die();
         }
 
-        $model    = new GSADS_Auction_Model();
-        $response = $model->place_bid( [
+        /**
+         * Filters the data passed to GSADS_Auction_Model::place_bid().
+         *
+         * Only 'product_id' and 'bid_amount' are read from $_POST by core —
+         * add-ons that need extra bid-time data (e.g. a guest bidder's name/email,
+         * a deposit acknowledgement flag) should read it from $_POST themselves,
+         * sanitize it, and merge it into $data here.
+         *
+         * @param array $data  ['product_id' => int, 'bid_amount' => float, ...]
+         * @param array $_POST The raw request, for add-ons to read their own fields from.
+         */
+        $data = apply_filters( 'glocalsaino_bid_request_data', [
             'product_id' => $product_id,
             'bid_amount' => $bid_amount,
-        ] );
+        ], $_POST );
+
+        $model    = new GSADS_Auction_Model();
+        $response = $model->place_bid( $data );
 
         wp_send_json( $response );
     }

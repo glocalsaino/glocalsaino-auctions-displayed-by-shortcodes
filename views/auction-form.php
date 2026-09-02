@@ -14,11 +14,16 @@ $is_unlimited  = GSADS_Auction_Helper::is_unlimited( $auction_id );
 $has_started   = GSADS_Auction_Helper::has_auction_started( $auction_id );
 $is_active     = GSADS_Auction_Helper::is_auction_active( $auction_id );
 $current_bid   = GSADS_Auction_Helper::get_current_bid( $auction_id );
-$bid_user      = GSADS_Auction_Helper::get_current_bid_user( $auction_id );
+$current_bidder = GSADS_Auction_Helper::get_current_bidder_identity( $auction_id );
 $start_price   = floatval( get_post_meta( $auction_id, '_glocalsaino_auction_start_price', true ) );
 $step_amount   = floatval( get_post_meta( $auction_id, '_glocalsaino_auction_step_amount', true ) );
 $remaining_sec = $end_time ? max( 0, $end_time - time() ) : 0;
 $is_logged_in  = is_user_logged_in();
+
+// Whether an add-on allows this specific auction to accept bids from visitors
+// who aren't logged in (see the glocalsaino_bid_requires_login filter, also
+// read in GSADS_Auction_Model::place_bid() — same filter, same default).
+$can_bid_as_guest = ! $is_logged_in && ! apply_filters( 'glocalsaino_bid_requires_login', true, $auction_id, [] );
 
 // Scheduled start time
 $start_time      = GSADS_Auction_Helper::get_auction_start_time( $auction_id );
@@ -104,12 +109,12 @@ if ( $is_reverse ) {
                 ?>
             </span>
             <span id="gsads-current-bid-amount"><?php echo wp_kses_post( GSADS_Auction_Helper::format_price( $current_bid ) ); ?></span>
-            <?php if ( $bid_user ) : ?>
+            <?php if ( $current_bidder && '' !== $current_bidder['name'] ) : ?>
                 <span class="gsads-bid-user">
                     <?php echo esc_html( sprintf(
                         /* translators: %s: bidder display name */
                         GSADS_Auction_Helper::text( 'bid_by', __( 'by %s', 'glocalsaino-auctions-displayed-by-shortcodes' ) ),
-                        $bid_user->display_name
+                        $current_bidder['name']
                     ) ); ?>
                 </span>
             <?php endif; ?>
@@ -165,7 +170,7 @@ if ( $is_reverse ) {
     <!-- Bid form or messages -->
     <?php if ( $is_active ) : ?>
 
-        <?php if ( $is_logged_in ) : ?>
+        <?php if ( $is_logged_in || $can_bid_as_guest ) : ?>
         <h4 class="gsads-form-heading">
             <?php echo $is_reverse
                 ? esc_html( GSADS_Auction_Helper::text( 'offer_form', __( 'Offer form', 'glocalsaino-auctions-displayed-by-shortcodes' ) ) )
@@ -175,6 +180,22 @@ if ( $is_reverse ) {
         <form id="gsads-auction-form">
             <input type="hidden" name="product_id" value="<?php echo esc_attr( $auction_id ); ?>">
             <input type="hidden" name="action" value="glocalsaino_place_bid">
+
+            <?php
+            /**
+             * Fires inside the bid form, before the amount input — add-ons use
+             * this to inject guest name/email fields (when !$is_logged_in) and
+             * a deposit disclosure/acknowledgement checkbox. No JS change is
+             * needed: assets/js/auction.js submits the form via $form.serialize(),
+             * so any <input name="..."> added here reaches handle_bid() as long
+             * as it's also pulled out of $_POST via the glocalsaino_bid_request_data
+             * filter (core no longer whitelists $_POST beyond product_id/bid_amount).
+             *
+             * @param int  $auction_id
+             * @param bool $is_logged_in
+             */
+            do_action( 'glocalsaino_bid_form_fields', $auction_id, $is_logged_in );
+            ?>
 
             <div class="gsads-bid-input-wrap">
                 <label for="gsads-bid-amount">

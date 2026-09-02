@@ -8,6 +8,12 @@ class GSADS_Settings {
 
     public function __construct() {
         add_action( 'admin_menu', [ $this, 'register_page' ] );
+        // Late priority so this lands after every other submenu item this
+        // plugin (or an active add-on) registers under the same parent slug —
+        // matches the position Freemius's own "Extensions" tab would use, but
+        // as a plain static page: this plugin doesn't bundle Freemius, so
+        // there's no add-ons API to query, just a fixed link to the paid add-on.
+        add_action( 'admin_menu', [ $this, 'register_extensions_page' ], 99 );
         add_action( 'admin_post_glocalsaino_save_settings', [ $this, 'save' ] );
         add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_admin_assets' ] );
     }
@@ -17,18 +23,34 @@ class GSADS_Settings {
     // -------------------------------------------------------------------------
 
     public static function types() {
-        return [
+        /**
+         * Email types shown in the Emails settings tab, keyed by the slug used
+         * to build the 'glocalsaino_auction_email_{type}_subject'/'_body'
+         * options. Add-ons append their own types here so they appear in the
+         * existing tab automatically.
+         *
+         * @param array $types
+         */
+        return apply_filters( 'glocalsaino_auction_email_types', [
             'bid_confirmation' => __( 'Bid placed → the bidder', 'glocalsaino-auctions-displayed-by-shortcodes' ),
             'bid_admin'        => __( 'New bid → administrator', 'glocalsaino-auctions-displayed-by-shortcodes' ),
             'bid_outbid'       => __( 'Outbid → previous bidder', 'glocalsaino-auctions-displayed-by-shortcodes' ),
             'end_winner'       => __( 'Auction ended → winner', 'glocalsaino-auctions-displayed-by-shortcodes' ),
             'end_admin'        => __( 'Auction ended → administrator', 'glocalsaino-auctions-displayed-by-shortcodes' ),
             'reminder'         => __( 'Reminder → all bidders', 'glocalsaino-auctions-displayed-by-shortcodes' ),
-        ];
+        ] );
     }
 
     public static function placeholders() {
-        return [
+        /**
+         * Placeholders listed in the Emails tab's reference table. Add-ons
+         * append their own (e.g. {deposit_amount}) here — this list only
+         * drives that reference table, it doesn't gate which placeholders
+         * GSADS_Settings::send() will actually substitute (see build_email()).
+         *
+         * @param array $placeholders
+         */
+        return apply_filters( 'glocalsaino_auction_email_placeholders', [
             'site_name'            => __( 'Website name', 'glocalsaino-auctions-displayed-by-shortcodes' ),
             'product_name'         => __( 'Auctioned item name', 'glocalsaino-auctions-displayed-by-shortcodes' ),
             'product_url'          => __( 'Auction public URL', 'glocalsaino-auctions-displayed-by-shortcodes' ),
@@ -38,7 +60,7 @@ class GSADS_Settings {
             'winner_email'         => __( 'Winner email address', 'glocalsaino-auctions-displayed-by-shortcodes' ),
             'end_date'             => __( 'Auction closing date and time', 'glocalsaino-auctions-displayed-by-shortcodes' ),
             'payment_instructions' => __( 'Bank transfer details (direct auctions) or a request for the winner\'s bank details (reverse auctions) — see Settings → Payment', 'glocalsaino-auctions-displayed-by-shortcodes' ),
-        ];
+        ] );
     }
 
     // -------------------------------------------------------------------------
@@ -49,7 +71,16 @@ class GSADS_Settings {
     // -------------------------------------------------------------------------
 
     public static function text_fields() {
-        return [
+        /**
+         * Grouped front-end text-string definitions rendered by the Appearance
+         * tab (group label => [key => ['label','default','note'?]]). Add-ons
+         * append their own group here — GSADS_Auction_Helper::text() and the
+         * save() loop below both already iterate this generically, no other
+         * change is needed to make an add-on's fields editable/translatable.
+         *
+         * @param array $groups
+         */
+        return apply_filters( 'glocalsaino_auction_text_fields', [
             __( 'Status badges', 'glocalsaino-auctions-displayed-by-shortcodes' ) => [
                 'status_coming_soon'    => [ 'label' => __( 'Upcoming auction badge', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'Coming Soon', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
                 'status_active'         => [ 'label' => __( 'Active auction badge (direct)', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( 'Auction active', 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
@@ -177,7 +208,7 @@ class GSADS_Settings {
                 ],
                 'payment_reverse_instructions' => [ 'label' => __( 'Payment instructions (reverse auctions)', 'glocalsaino-auctions-displayed-by-shortcodes' ), 'default' => __( "We'll pay you by bank transfer. Please reply to this email with your account holder name and IBAN so we can arrange the payment.", 'glocalsaino-auctions-displayed-by-shortcodes' ) ],
             ],
-        ];
+        ] );
     }
 
     // -------------------------------------------------------------------------
@@ -188,7 +219,16 @@ class GSADS_Settings {
     // -------------------------------------------------------------------------
 
     public static function color_fields() {
-        return [
+        /**
+         * Configurable color fields (option key => ['label','default','variable']),
+         * rendered as color pickers on the Appearance tab. save() and
+         * enqueue_frontend_style() (controller) both already iterate this
+         * generically, so an add-on adding its own CSS custom property here
+         * needs no other change to be saved and injected as inline CSS.
+         *
+         * @param array $fields
+         */
+        return apply_filters( 'glocalsaino_auction_color_fields', [
             'glocalsaino_auction_style_box_bg'      => [
                 'label'    => __( 'Auction box background', 'glocalsaino-auctions-displayed-by-shortcodes' ),
                 'default'  => '#f9f9f9',
@@ -214,7 +254,7 @@ class GSADS_Settings {
                 'default'  => '#ffffff',
                 'variable' => '--gsads-button-text',
             ],
-        ];
+        ] );
     }
 
     // -------------------------------------------------------------------------
@@ -306,6 +346,49 @@ class GSADS_Settings {
             'glocalsaino-auction-settings',
             [ $this, 'render' ]
         );
+    }
+
+    public function register_extensions_page() {
+        add_submenu_page(
+            'edit.php?post_type=glocalsaino_auction',
+            __( 'Extensions', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+            __( 'Extensions', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+            'manage_options',
+            'glocalsaino-auction-extensions',
+            [ $this, 'render_extensions_page' ]
+        );
+    }
+
+    /**
+     * Static list of available add-ons — no remote calls of any kind (unlike
+     * a Freemius-driven "Extensions" tab, which this plugin doesn't have
+     * since it doesn't bundle the Freemius SDK). Update this array by hand
+     * when a new add-on ships.
+     */
+    public function render_extensions_page() {
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_die( esc_html__( 'You do not have permission to view this page.', 'glocalsaino-auctions-displayed-by-shortcodes' ) );
+        }
+
+        $addon_active = class_exists( 'GSBA_Deposit_Model' );
+        ?>
+        <div class="wrap">
+            <h1><?php esc_html_e( 'Extensions', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></h1>
+            <div style="background:#fff;border:1px solid #ccd0d4;padding:20px;max-width:640px;margin-top:16px;">
+                <h2 style="margin-top:0;"><?php esc_html_e( 'Guest Bidding & Deposits', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></h2>
+                <p><?php esc_html_e( 'Let visitors bid without an account (email-verified) and require a refundable security deposit before anyone can bid — with an admin-managed cascade if a winner backs out.', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></p>
+                <?php if ( $addon_active ) : ?>
+                    <p><strong><?php esc_html_e( 'Active', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></strong> — <?php esc_html_e( 'configure it per auction from the auction editor.', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></p>
+                <?php else : ?>
+                    <p>
+                        <a class="button button-primary" href="<?php echo esc_url( 'https://glocalsaino.com/auctionsdisplayedbyshortcodes/' ); ?>" target="_blank" rel="noopener">
+                            <?php esc_html_e( 'Learn more', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
+                        </a>
+                    </p>
+                <?php endif; ?>
+            </div>
+        </div>
+        <?php
     }
 
     /**
@@ -443,10 +526,38 @@ class GSADS_Settings {
         }
 
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only tab selection, not a state change.
-        $active_tab   = isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : 'general';
-        $email_format = get_option( 'glocalsaino_auction_email_format', 'plain' );
-        $rem_minutes  = intval( get_option( 'glocalsaino_auction_reminder_minutes', 60 ) );
-        $base_url     = admin_url( 'edit.php?post_type=glocalsaino_auction&page=glocalsaino-auction-settings' );
+        $active_tab = isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : 'general';
+        $base_url   = admin_url( 'edit.php?post_type=glocalsaino_auction&page=glocalsaino-auction-settings' );
+
+        /**
+         * Settings page tabs, keyed by slug (used in the ?tab= query var).
+         * Each entry: ['label' => string, 'callback' => callable (no args)].
+         * Add-ons use this to register their own tab instead of forking render().
+         *
+         * @param array $tabs
+         */
+        $tabs = apply_filters( 'glocalsaino_auction_settings_tabs', [
+            'general'    => [
+                'label'    => __( 'General', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                'callback' => [ $this, 'render_general_tab' ],
+            ],
+            'payment'    => [
+                'label'    => __( 'Payment', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                'callback' => [ $this, 'render_payment_tab' ],
+            ],
+            'emails'     => [
+                'label'    => __( 'Emails', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                'callback' => [ $this, 'render_emails_tab' ],
+            ],
+            'appearance' => [
+                'label'    => __( 'Appearance', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                'callback' => [ $this, 'render_appearance_tab' ],
+            ],
+        ] );
+
+        if ( ! isset( $tabs[ $active_tab ] ) ) {
+            $active_tab = 'general';
+        }
         ?>
         <div class="wrap">
             <h1><?php esc_html_e( 'Auction Settings', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></h1>
@@ -457,32 +568,15 @@ class GSADS_Settings {
             <?php endif; ?>
 
             <nav class="nav-tab-wrapper">
-                <a href="<?php echo esc_url( $base_url . '&tab=general' ); ?>" class="nav-tab <?php echo 'general' === $active_tab ? 'nav-tab-active' : ''; ?>">
-                    <?php esc_html_e( 'General', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
+                <?php foreach ( $tabs as $slug => $tab ) : ?>
+                <a href="<?php echo esc_url( $base_url . '&tab=' . $slug ); ?>" class="nav-tab <?php echo $slug === $active_tab ? 'nav-tab-active' : ''; ?>">
+                    <?php echo esc_html( $tab['label'] ); ?>
                 </a>
-                <a href="<?php echo esc_url( $base_url . '&tab=payment' ); ?>" class="nav-tab <?php echo 'payment' === $active_tab ? 'nav-tab-active' : ''; ?>">
-                    <?php esc_html_e( 'Payment', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
-                </a>
-                <a href="<?php echo esc_url( $base_url . '&tab=emails' ); ?>" class="nav-tab <?php echo 'emails' === $active_tab ? 'nav-tab-active' : ''; ?>">
-                    <?php esc_html_e( 'Emails', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
-                </a>
-                <a href="<?php echo esc_url( $base_url . '&tab=appearance' ); ?>" class="nav-tab <?php echo 'appearance' === $active_tab ? 'nav-tab-active' : ''; ?>">
-                    <?php esc_html_e( 'Appearance', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
-                </a>
+                <?php endforeach; ?>
             </nav>
 
             <div style="background:#fff;border:1px solid #ccd0d4;border-top:none;padding:20px;max-width:920px;">
-                <?php
-                if ( 'emails' === $active_tab ) {
-                    $this->render_emails_tab( $email_format );
-                } elseif ( 'appearance' === $active_tab ) {
-                    $this->render_appearance_tab();
-                } elseif ( 'payment' === $active_tab ) {
-                    $this->render_payment_tab();
-                } else {
-                    $this->render_general_tab( $rem_minutes );
-                }
-                ?>
+                <?php call_user_func( $tabs[ $active_tab ]['callback'] ); ?>
             </div>
         </div>
         <?php
@@ -492,10 +586,46 @@ class GSADS_Settings {
     // Tab renderers
     // -------------------------------------------------------------------------
 
-    private function render_general_tab( $rem_minutes ) {
+    private function render_general_tab() {
+        $rem_minutes       = intval( get_option( 'glocalsaino_auction_reminder_minutes', 60 ) );
         $currency_symbol   = get_option( 'glocalsaino_auction_currency_symbol', '€' );
         $currency_position = get_option( 'glocalsaino_auction_currency_position', 'after' );
         ?>
+        <div style="background:#f9f9f9;border:1px solid #ddd;border-radius:4px;padding:16px 20px;margin-bottom:20px;max-width:820px;">
+            <h2 style="font-size:1em;margin-top:0;">
+                <?php esc_html_e( 'Shortcodes', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
+            </h2>
+            <table class="form-table" style="margin:0;">
+                <tr>
+                    <th scope="row" style="width:220px;"><?php esc_html_e( 'Single auction', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></th>
+                    <td>
+                        <code>[glocalsaino_auction id="123"]</code>
+                        <p class="description">
+                            <?php esc_html_e( 'Displays the status badge, countdown, current bid, and bid form for one auction. Also shown, ready to copy, on that auction\'s own edit screen.', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><?php esc_html_e( 'Gallery of auctions', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></th>
+                    <td>
+                        <code>[glocalsaino_auctions]</code>
+                        <p class="description">
+                            <?php esc_html_e( 'Displays a card grid of all published auctions — image, status, current bid or starting price, and a "View Auction" button. Place it on any page.', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
+                        </p>
+                        <p class="description">
+                            <?php esc_html_e( 'Optional attributes:', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
+                            <code>category="slug"</code> <?php esc_html_e( '(filter by one or more auction categories, comma-separated)', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>,
+                            <code>limit="6"</code> <?php esc_html_e( '(cap how many are shown — default: all)', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>.
+                        </p>
+                        <p class="description">
+                            <?php esc_html_e( 'Example:', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
+                            <code>[glocalsaino_auctions category="furniture" limit="8"]</code>
+                        </p>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
         <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
             <input type="hidden" name="action" value="glocalsaino_save_settings">
             <?php wp_nonce_field( 'glocalsaino_auction_settings_save' ); ?>
@@ -607,7 +737,8 @@ class GSADS_Settings {
         <?php
     }
 
-    private function render_emails_tab( $email_format ) {
+    private function render_emails_tab() {
+        $email_format = get_option( 'glocalsaino_auction_email_format', 'plain' );
         ?>
         <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
             <input type="hidden" name="action" value="glocalsaino_save_settings">
@@ -823,7 +954,16 @@ class GSADS_Settings {
             'end_admin'        => __( '[Auction ended] {product_name}', 'glocalsaino-auctions-displayed-by-shortcodes' ),
             'reminder'         => __( 'Time is running out! Auction for {product_name}', 'glocalsaino-auctions-displayed-by-shortcodes' ),
         ];
-        return $subjects[ $type ] ?? '';
+
+        /**
+         * Default subject line for an email $type not defined above — lets an
+         * add-on registering its own type (via glocalsaino_auction_email_types)
+         * also supply the default content shown until an admin customises it.
+         *
+         * @param string $subject
+         * @param string $type
+         */
+        return apply_filters( 'glocalsaino_auction_email_default_subject', $subjects[ $type ] ?? '', $type );
     }
 
     public static function default_body( $type ) {
@@ -836,6 +976,14 @@ class GSADS_Settings {
             'end_admin'        => __( "The auction for \"{product_name}\" has ended.\n\nWinner: {winner_name} ({winner_email})\nWinning bid: {bid_amount}\n\nView item: {product_url}", 'glocalsaino-auctions-displayed-by-shortcodes' ),
             'reminder'         => __( "Hi {bidder_name},\n\nOnly a few minutes left before \"{product_name}\" closes.\n\nCurrent bid: {bid_amount}\nCloses: {end_date}\n\nBid now: {product_url}", 'glocalsaino-auctions-displayed-by-shortcodes' ),
         ];
-        return $bodies[ $type ] ?? '';
+
+        /**
+         * Default body for an email $type not defined above — see
+         * glocalsaino_auction_email_default_subject above.
+         *
+         * @param string $body
+         * @param string $type
+         */
+        return apply_filters( 'glocalsaino_auction_email_default_body', $bodies[ $type ] ?? '', $type );
     }
 }

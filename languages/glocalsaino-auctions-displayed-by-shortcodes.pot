@@ -26,7 +26,7 @@ msgstr ""
 msgid "New Auction"
 msgstr ""
 
-#: controllers/class-gsads-auction-controller.php:46 includes/class-gsads-settings.php:145 views/auction-gallery-card.php:61
+#: controllers/class-gsads-auction-controller.php:46 includes/class-gsads-settings.php:176 views/auction-gallery-card.php:72
 msgid "View Auction"
 msgstr ""
 
@@ -110,7 +110,7 @@ msgstr ""
 msgid "Upcoming"
 msgstr ""
 
-#: controllers/class-gsads-auction-controller.php:146
+#: controllers/class-gsads-auction-controller.php:146 includes/class-gsads-settings.php:381
 msgid "Active"
 msgstr ""
 
@@ -178,7 +178,7 @@ msgstr ""
 msgid "The system will notify the winner automatically when the auction ends."
 msgstr ""
 
-#: controllers/class-gsads-auction-controller.php:348 includes/class-gsads-settings.php:34
+#: controllers/class-gsads-auction-controller.php:348 includes/class-gsads-settings.php:56
 msgid "Auction public URL"
 msgstr ""
 
@@ -210,51 +210,51 @@ msgstr ""
 msgid "Optional. Minimum accepted price. If someone offers exactly this amount, the auction closes immediately. Offers below it are not accepted."
 msgstr ""
 
-#: controllers/class-gsads-auction-controller.php:379
+#: controllers/class-gsads-auction-controller.php:389
 msgid "Shortcode:"
 msgstr ""
 
-#: controllers/class-gsads-auction-controller.php:381
+#: controllers/class-gsads-auction-controller.php:391
 msgid "Save the auction to get its shortcode."
 msgstr ""
 
-#: controllers/class-gsads-auction-controller.php:384
+#: controllers/class-gsads-auction-controller.php:394
 msgid "Paste it into the page where you describe the auctioned item."
 msgstr ""
 
-#: controllers/class-gsads-auction-controller.php:533 includes/class-gsads-settings.php:118
+#: controllers/class-gsads-auction-controller.php:553 includes/class-gsads-settings.php:149
 msgid "Submitting offer…"
 msgstr ""
 
-#: controllers/class-gsads-auction-controller.php:534 includes/class-gsads-settings.php:117
+#: controllers/class-gsads-auction-controller.php:554 includes/class-gsads-settings.php:148
 msgid "Placing bid…"
 msgstr ""
 
-#: controllers/class-gsads-auction-controller.php:536 includes/class-gsads-settings.php:102 views/auction-form.php:212
+#: controllers/class-gsads-auction-controller.php:556 includes/class-gsads-settings.php:133 views/auction-form.php:233
 msgid "Offer"
 msgstr ""
 
-#: controllers/class-gsads-auction-controller.php:537 glocalsaino-auctions-displayed-by-shortcodes.php:49 includes/class-gsads-settings.php:101 views/auction-form.php:213
+#: controllers/class-gsads-auction-controller.php:557 glocalsaino-auctions-displayed-by-shortcodes.php:49 includes/class-gsads-settings.php:132 views/auction-form.php:234
 msgid "Bid"
 msgstr ""
 
-#: controllers/class-gsads-auction-controller.php:538 includes/class-gsads-auction-helper.php:102 includes/class-gsads-auction-helper.php:120 includes/class-gsads-settings.php:57
+#: controllers/class-gsads-auction-controller.php:558 includes/class-gsads-auction-helper.php:160 includes/class-gsads-auction-helper.php:178 includes/class-gsads-settings.php:88
 msgid "Auction ended"
 msgstr ""
 
-#: controllers/class-gsads-auction-controller.php:539 includes/class-gsads-settings.php:130
+#: controllers/class-gsads-auction-controller.php:559 includes/class-gsads-settings.php:161
 msgid "Connection error. Please try again."
 msgstr ""
 
-#: controllers/class-gsads-auction-controller.php:585 includes/class-gsads-settings.php:146
+#: controllers/class-gsads-auction-controller.php:605 includes/class-gsads-settings.php:177
 msgid "No auctions found."
 msgstr ""
 
-#: controllers/class-gsads-auction-controller.php:603
+#: controllers/class-gsads-auction-controller.php:623
 msgid "Security check failed. Please reload the page and try again."
 msgstr ""
 
-#: controllers/class-gsads-auction-controller.php:611
+#: controllers/class-gsads-auction-controller.php:631
 msgid "Invalid bid data."
 msgstr ""
 
@@ -306,759 +306,827 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: glocalsaino-auctions-displayed-by-shortcodes.php:91
+#: glocalsaino-auctions-displayed-by-shortcodes.php:93
 msgid "Unknown"
 msgstr ""
 
-#: glocalsaino-auctions-displayed-by-shortcodes.php:175
+#: glocalsaino-auctions-displayed-by-shortcodes.php:173
 msgid "No bids yet"
 msgstr ""
 
-#: glocalsaino-auctions-displayed-by-shortcodes.php:202
+#: glocalsaino-auctions-displayed-by-shortcodes.php:201
 msgid "Administrator"
 msgstr ""
 
-#: includes/class-gsads-auction-helper.php:95 includes/class-gsads-settings.php:54
+#: includes/class-gsads-auction-helper.php:153 includes/class-gsads-settings.php:85
 msgid "Coming Soon"
 msgstr ""
 
-#: includes/class-gsads-auction-helper.php:99 includes/class-gsads-settings.php:56
+#: includes/class-gsads-auction-helper.php:157 includes/class-gsads-settings.php:87
 msgid "Reverse auction active"
 msgstr ""
 
-#: includes/class-gsads-auction-helper.php:100 includes/class-gsads-settings.php:55
+#: includes/class-gsads-auction-helper.php:158 includes/class-gsads-settings.php:86
 msgid "Auction active"
 msgstr ""
 
-#: includes/class-gsads-settings.php:21
+#: includes/class-gsads-settings.php:35
 msgid "Bid placed → the bidder"
 msgstr ""
 
-#: includes/class-gsads-settings.php:22
+#: includes/class-gsads-settings.php:36
 msgid "New bid → administrator"
 msgstr ""
 
-#: includes/class-gsads-settings.php:23
+#: includes/class-gsads-settings.php:37
 msgid "Outbid → previous bidder"
 msgstr ""
 
-#: includes/class-gsads-settings.php:24
+#: includes/class-gsads-settings.php:38
 msgid "Auction ended → winner"
 msgstr ""
 
-#: includes/class-gsads-settings.php:25
+#: includes/class-gsads-settings.php:39
 msgid "Auction ended → administrator"
 msgstr ""
 
-#: includes/class-gsads-settings.php:26
+#: includes/class-gsads-settings.php:40
 msgid "Reminder → all bidders"
 msgstr ""
 
-#: includes/class-gsads-settings.php:32
+#: includes/class-gsads-settings.php:54
 msgid "Website name"
 msgstr ""
 
-#: includes/class-gsads-settings.php:33
+#: includes/class-gsads-settings.php:55
 msgid "Auctioned item name"
 msgstr ""
 
-#: includes/class-gsads-settings.php:35
+#: includes/class-gsads-settings.php:57
 msgid "Current bid amount"
 msgstr ""
 
-#: includes/class-gsads-settings.php:36
+#: includes/class-gsads-settings.php:58
 msgid "Bidder name or email"
 msgstr ""
 
-#: includes/class-gsads-settings.php:37
+#: includes/class-gsads-settings.php:59
 msgid "Winner name or email"
 msgstr ""
 
-#: includes/class-gsads-settings.php:38
+#: includes/class-gsads-settings.php:60
 msgid "Winner email address"
 msgstr ""
 
-#: includes/class-gsads-settings.php:39
+#: includes/class-gsads-settings.php:61
 msgid "Auction closing date and time"
 msgstr ""
 
-#: includes/class-gsads-settings.php:40
+#: includes/class-gsads-settings.php:62
 msgid "Bank transfer details (direct auctions) or a request for the winner's bank details (reverse auctions) — see Settings → Payment"
 msgstr ""
 
-#: includes/class-gsads-settings.php:53
+#: includes/class-gsads-settings.php:84
 msgid "Status badges"
 msgstr ""
 
-#: includes/class-gsads-settings.php:54
+#: includes/class-gsads-settings.php:85
 msgid "Upcoming auction badge"
 msgstr ""
 
-#: includes/class-gsads-settings.php:55
+#: includes/class-gsads-settings.php:86
 msgid "Active auction badge (direct)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:56
+#: includes/class-gsads-settings.php:87
 msgid "Active auction badge (reverse)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:57
+#: includes/class-gsads-settings.php:88
 msgid "Ended auction badge"
 msgstr ""
 
-#: includes/class-gsads-settings.php:59
+#: includes/class-gsads-settings.php:90
 msgid "Dates & countdown"
 msgstr ""
 
-#: includes/class-gsads-settings.php:60
+#: includes/class-gsads-settings.php:91
 msgid "\"Starts in\" countdown label"
 msgstr ""
 
-#: includes/class-gsads-settings.php:60 views/auction-form.php:54
+#: includes/class-gsads-settings.php:91 views/auction-form.php:59
 msgid "Starts in:"
 msgstr ""
 
-#: includes/class-gsads-settings.php:61
+#: includes/class-gsads-settings.php:92
 msgid "\"Starts\" date label"
 msgstr ""
 
-#: includes/class-gsads-settings.php:61 views/auction-form.php:60
+#: includes/class-gsads-settings.php:92 views/auction-form.php:65
 msgid "Starts:"
 msgstr ""
 
-#: includes/class-gsads-settings.php:62
+#: includes/class-gsads-settings.php:93
 msgid "\"Closes\" date label"
 msgstr ""
 
-#: includes/class-gsads-settings.php:62 views/auction-form.php:68 views/auction-form.php:83 views/auction-gallery-card.php:49 views/auction-gallery-card.php:54
+#: includes/class-gsads-settings.php:93 views/auction-form.php:73 views/auction-form.php:88 views/auction-gallery-card.php:60 views/auction-gallery-card.php:65
 msgid "Closes:"
 msgstr ""
 
-#: includes/class-gsads-settings.php:63
+#: includes/class-gsads-settings.php:94
 msgid "\"Time remaining\" countdown label"
 msgstr ""
 
-#: includes/class-gsads-settings.php:63 views/auction-form.php:76
+#: includes/class-gsads-settings.php:94 views/auction-form.php:81
 msgid "Time remaining:"
 msgstr ""
 
-#: includes/class-gsads-settings.php:64
+#: includes/class-gsads-settings.php:95
 msgid "Text shown when there is no closing date"
 msgstr ""
 
-#: includes/class-gsads-settings.php:64 views/auction-form.php:84 views/auction-gallery-card.php:55
+#: includes/class-gsads-settings.php:95 views/auction-form.php:89 views/auction-gallery-card.php:66
 msgid "No closing date"
 msgstr ""
 
-#: includes/class-gsads-settings.php:66
+#: includes/class-gsads-settings.php:97
 msgid "Bid amounts"
 msgstr ""
 
-#: includes/class-gsads-settings.php:67
+#: includes/class-gsads-settings.php:98
 msgid "\"Starting price\" label"
 msgstr ""
 
-#: includes/class-gsads-settings.php:67 views/auction-form.php:91 views/auction-form.php:122 views/auction-gallery-card.php:22
+#: includes/class-gsads-settings.php:98 views/auction-form.php:96 views/auction-form.php:127 views/auction-gallery-card.php:22
 msgid "Starting price:"
 msgstr ""
 
-#: includes/class-gsads-settings.php:68
+#: includes/class-gsads-settings.php:99
 msgid "\"Best offer\" label (reverse)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:68 views/auction-form.php:102 views/auction-form.php:117 views/auction-gallery-card.php:20
+#: includes/class-gsads-settings.php:99 views/auction-form.php:107 views/auction-form.php:122 views/auction-gallery-card.php:20
 msgid "Best offer:"
 msgstr ""
 
-#: includes/class-gsads-settings.php:69
+#: includes/class-gsads-settings.php:100
 msgid "\"Current bid\" label (direct)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:69 views/auction-form.php:103 views/auction-gallery-card.php:21
+#: includes/class-gsads-settings.php:100 views/auction-form.php:108 views/auction-gallery-card.php:21
 msgid "Current bid:"
 msgstr ""
 
-#: includes/class-gsads-settings.php:71
+#: includes/class-gsads-settings.php:102
 msgid "Bidder credit"
 msgstr ""
 
-#: includes/class-gsads-settings.php:73 views/auction-form.php:111
+#: includes/class-gsads-settings.php:104 views/auction-form.php:116
 msgid "by %s"
 msgstr ""
 
-#: includes/class-gsads-settings.php:75
+#: includes/class-gsads-settings.php:106
 msgid "Keep %s where the bidder's name should appear."
 msgstr ""
 
-#: includes/class-gsads-settings.php:77
+#: includes/class-gsads-settings.php:108
 msgid "Text shown when a reverse auction has no offers yet"
 msgstr ""
 
-#: includes/class-gsads-settings.php:77 views/auction-form.php:119
+#: includes/class-gsads-settings.php:108 views/auction-form.php:124
 msgid "No offers yet"
 msgstr ""
 
-#: includes/class-gsads-settings.php:78
+#: includes/class-gsads-settings.php:109
 msgid "Text shown when a direct auction has no starting price"
 msgstr ""
 
-#: includes/class-gsads-settings.php:78 views/auction-form.php:126
+#: includes/class-gsads-settings.php:109 views/auction-form.php:131
 msgid "No minimum"
 msgstr ""
 
-#: includes/class-gsads-settings.php:79
+#: includes/class-gsads-settings.php:110
 msgid "\"Buy it now\" label (direct)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:79 views/auction-form.php:139
+#: includes/class-gsads-settings.php:110 views/auction-form.php:144
 msgid "Buy it now:"
 msgstr ""
 
-#: includes/class-gsads-settings.php:80
+#: includes/class-gsads-settings.php:111
 msgid "\"Direct-award price\" label (reverse)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:80 views/auction-form.php:138
+#: includes/class-gsads-settings.php:111 views/auction-form.php:143
 msgid "Direct-award price:"
 msgstr ""
 
-#: includes/class-gsads-settings.php:82
+#: includes/class-gsads-settings.php:113
 msgid "Minimum increment hint (direct)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:84 views/auction-form.php:158
+#: includes/class-gsads-settings.php:115 views/auction-form.php:163
 msgid "Minimum increment: %s"
 msgstr ""
 
-#: includes/class-gsads-settings.php:86 includes/class-gsads-settings.php:93
+#: includes/class-gsads-settings.php:117 includes/class-gsads-settings.php:124
 msgid "Keep %s where the amount should appear."
 msgstr ""
 
-#: includes/class-gsads-settings.php:89
+#: includes/class-gsads-settings.php:120
 msgid "Minimum decrease hint (reverse)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:91 views/auction-form.php:152
+#: includes/class-gsads-settings.php:122 views/auction-form.php:157
 msgid "Minimum decrease per offer: %s"
 msgstr ""
 
-#: includes/class-gsads-settings.php:96 includes/class-gsads-settings.php:97 views/auction-form.php:172
+#: includes/class-gsads-settings.php:127 includes/class-gsads-settings.php:128 views/auction-form.php:177
 msgid "Bid form"
 msgstr ""
 
-#: includes/class-gsads-settings.php:97
+#: includes/class-gsads-settings.php:128
 msgid "Bid form heading (direct)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:98
+#: includes/class-gsads-settings.php:129
 msgid "Offer form heading (reverse)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:98 views/auction-form.php:171
+#: includes/class-gsads-settings.php:129 views/auction-form.php:176
 msgid "Offer form"
 msgstr ""
 
-#: includes/class-gsads-settings.php:99
+#: includes/class-gsads-settings.php:130
 msgid "\"Your bid\" field label (direct)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:99 views/auction-form.php:183
+#: includes/class-gsads-settings.php:130 views/auction-form.php:204
 msgid "Your bid:"
 msgstr ""
 
-#: includes/class-gsads-settings.php:100
+#: includes/class-gsads-settings.php:131
 msgid "\"Your offer\" field label (reverse)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:100 views/auction-form.php:182
+#: includes/class-gsads-settings.php:131 views/auction-form.php:203
 msgid "Your offer:"
 msgstr ""
 
-#: includes/class-gsads-settings.php:101
+#: includes/class-gsads-settings.php:132
 msgid "Bid button text (direct)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:102
+#: includes/class-gsads-settings.php:133
 msgid "Offer button text (reverse)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:104
+#: includes/class-gsads-settings.php:135
 msgid "Buy-it-now button text (direct)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:106 views/auction-form.php:232
+#: includes/class-gsads-settings.php:137 views/auction-form.php:253
 msgid "Buy now for %s"
 msgstr ""
 
-#: includes/class-gsads-settings.php:108 includes/class-gsads-settings.php:115
+#: includes/class-gsads-settings.php:139 includes/class-gsads-settings.php:146
 msgid "Keep %s where the price should appear."
 msgstr ""
 
-#: includes/class-gsads-settings.php:111
+#: includes/class-gsads-settings.php:142
 msgid "Direct-award button text (reverse)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:113 views/auction-form.php:226
+#: includes/class-gsads-settings.php:144 views/auction-form.php:247
 msgid "Direct award at %s"
 msgstr ""
 
-#: includes/class-gsads-settings.php:117
+#: includes/class-gsads-settings.php:148
 msgid "\"Placing bid\" loading text (direct)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:118
+#: includes/class-gsads-settings.php:149
 msgid "\"Submitting offer\" loading text (reverse)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:120
+#: includes/class-gsads-settings.php:151
 msgid "Messages"
 msgstr ""
 
-#: includes/class-gsads-settings.php:122
+#: includes/class-gsads-settings.php:153
 msgid "Login prompt for logged-out visitors"
 msgstr ""
 
-#: includes/class-gsads-settings.php:124 views/auction-form.php:246
+#: includes/class-gsads-settings.php:155 views/auction-form.php:267
 msgid "<a href=\"%s\">Log in</a> to take part in this auction."
 msgstr ""
 
-#: includes/class-gsads-settings.php:126
+#: includes/class-gsads-settings.php:157
 msgid "Keep %s and the <a> tag — that's the login link."
 msgstr ""
 
-#: includes/class-gsads-settings.php:128
+#: includes/class-gsads-settings.php:159
 msgid "\"Auction closed\" message (direct)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:128 views/auction-form.php:256
+#: includes/class-gsads-settings.php:159 views/auction-form.php:277
 msgid "This auction has closed. Bids are no longer accepted."
 msgstr ""
 
-#: includes/class-gsads-settings.php:129
+#: includes/class-gsads-settings.php:160
 msgid "\"Auction closed\" message (reverse)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:129 views/auction-form.php:255
+#: includes/class-gsads-settings.php:160 views/auction-form.php:276
 msgid "This auction has closed. Offers are no longer accepted."
 msgstr ""
 
-#: includes/class-gsads-settings.php:130
+#: includes/class-gsads-settings.php:161
 msgid "Connection error message"
 msgstr ""
 
-#: includes/class-gsads-settings.php:132 includes/class-gsads-settings.php:133 views/single-auction-product.php:26
+#: includes/class-gsads-settings.php:163 includes/class-gsads-settings.php:164 views/single-auction-product.php:26
 msgid "Bid history"
 msgstr ""
 
-#: includes/class-gsads-settings.php:133
+#: includes/class-gsads-settings.php:164
 msgid "Bid history heading"
 msgstr ""
 
-#: includes/class-gsads-settings.php:134
+#: includes/class-gsads-settings.php:165
 msgid "Text shown when a bidder's account no longer exists"
 msgstr ""
 
-#: includes/class-gsads-settings.php:134 views/single-auction-product.php:34
+#: includes/class-gsads-settings.php:165 views/single-auction-product.php:36
 msgid "Unknown user"
 msgstr ""
 
-#: includes/class-gsads-settings.php:135
+#: includes/class-gsads-settings.php:166
 msgid "Text shown when a bid's date is missing"
 msgstr ""
 
-#: includes/class-gsads-settings.php:135 views/single-auction-product.php:38
+#: includes/class-gsads-settings.php:166 views/single-auction-product.php:40
 msgid "Unknown date"
 msgstr ""
 
-#: includes/class-gsads-settings.php:137
+#: includes/class-gsads-settings.php:168
 msgid "Bid history row"
 msgstr ""
 
-#: includes/class-gsads-settings.php:139 views/single-auction-product.php:43
+#: includes/class-gsads-settings.php:170 views/single-auction-product.php:45
 msgid "%1$s bid %2$s on %3$s"
 msgstr ""
 
-#: includes/class-gsads-settings.php:141
+#: includes/class-gsads-settings.php:172
 msgid "Keep %1$s (bidder), %2$s (amount), and %3$s (date)."
 msgstr ""
 
-#: includes/class-gsads-settings.php:144
+#: includes/class-gsads-settings.php:175
 msgid "Gallery"
 msgstr ""
 
-#: includes/class-gsads-settings.php:145
+#: includes/class-gsads-settings.php:176
 msgid "\"View Auction\" button text"
 msgstr ""
 
-#: includes/class-gsads-settings.php:146
+#: includes/class-gsads-settings.php:177
 msgid "Message when there are no auctions"
 msgstr ""
 
-#: includes/class-gsads-settings.php:148
+#: includes/class-gsads-settings.php:179
 msgid "Payment (used inside the {payment_instructions} email placeholder)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:149
+#: includes/class-gsads-settings.php:180
 msgid "Bank transfer intro line (direct)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:149 includes/class-gsads-settings.php:275
+#: includes/class-gsads-settings.php:180 includes/class-gsads-settings.php:315
 msgid "Please pay by bank transfer to:"
 msgstr ""
 
-#: includes/class-gsads-settings.php:151
+#: includes/class-gsads-settings.php:182
 msgid "\"Account holder\" label (direct)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:153 includes/class-gsads-settings.php:277
+#: includes/class-gsads-settings.php:184 includes/class-gsads-settings.php:317
 msgid "Account holder: %s"
 msgstr ""
 
-#: includes/class-gsads-settings.php:155
+#: includes/class-gsads-settings.php:186
 msgid "Keep %s where the account holder's name should appear."
 msgstr ""
 
-#: includes/class-gsads-settings.php:158
+#: includes/class-gsads-settings.php:189
 msgid "\"IBAN\" label (direct)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:160 includes/class-gsads-settings.php:279
+#: includes/class-gsads-settings.php:191 includes/class-gsads-settings.php:319
 msgid "IBAN: %s"
 msgstr ""
 
-#: includes/class-gsads-settings.php:162
+#: includes/class-gsads-settings.php:193
 msgid "Keep %s where the IBAN should appear."
 msgstr ""
 
-#: includes/class-gsads-settings.php:165
+#: includes/class-gsads-settings.php:196
 msgid "\"BIC/SWIFT\" label (direct)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:167 includes/class-gsads-settings.php:283
+#: includes/class-gsads-settings.php:198 includes/class-gsads-settings.php:323
 msgid "BIC/SWIFT: %s"
 msgstr ""
 
-#: includes/class-gsads-settings.php:169
+#: includes/class-gsads-settings.php:200
 msgid "Keep %s where the BIC/SWIFT code should appear."
 msgstr ""
 
-#: includes/class-gsads-settings.php:172
+#: includes/class-gsads-settings.php:203
 msgid "\"Bank\" label (direct)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:174 includes/class-gsads-settings.php:287
+#: includes/class-gsads-settings.php:205 includes/class-gsads-settings.php:327
 msgid "Bank: %s"
 msgstr ""
 
-#: includes/class-gsads-settings.php:176
+#: includes/class-gsads-settings.php:207
 msgid "Keep %s where the bank name should appear."
 msgstr ""
 
-#: includes/class-gsads-settings.php:178
+#: includes/class-gsads-settings.php:209
 msgid "Payment instructions (reverse auctions)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:178 includes/class-gsads-settings.php:259
+#: includes/class-gsads-settings.php:209 includes/class-gsads-settings.php:299
 msgid "We'll pay you by bank transfer. Please reply to this email with your account holder name and IBAN so we can arrange the payment."
 msgstr ""
 
-#: includes/class-gsads-settings.php:193
+#: includes/class-gsads-settings.php:233
 msgid "Auction box background"
 msgstr ""
 
-#: includes/class-gsads-settings.php:198
+#: includes/class-gsads-settings.php:238
 msgid "Text color"
 msgstr ""
 
-#: includes/class-gsads-settings.php:203
+#: includes/class-gsads-settings.php:243
 msgid "Accent color (current bid amount, links)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:208
+#: includes/class-gsads-settings.php:248
 msgid "Button background"
 msgstr ""
 
-#: includes/class-gsads-settings.php:213
+#: includes/class-gsads-settings.php:253
 msgid "Button text color"
 msgstr ""
 
-#: includes/class-gsads-settings.php:231
+#: includes/class-gsads-settings.php:271
 msgid "Account holder name"
 msgstr ""
 
-#: includes/class-gsads-settings.php:235
+#: includes/class-gsads-settings.php:275
 msgid "IBAN"
 msgstr ""
 
-#: includes/class-gsads-settings.php:239
+#: includes/class-gsads-settings.php:279
 msgid "BIC / SWIFT (optional)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:243
+#: includes/class-gsads-settings.php:283
 msgid "Bank name (optional)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:303 includes/class-gsads-settings.php:452
+#: includes/class-gsads-settings.php:343 includes/class-gsads-settings.php:563
 msgid "Auction Settings"
 msgstr ""
 
-#: includes/class-gsads-settings.php:304
+#: includes/class-gsads-settings.php:344
 msgid "Settings"
 msgstr ""
 
-#: includes/class-gsads-settings.php:335
-msgid "You do not have permission to perform this action."
+#: includes/class-gsads-settings.php:354 includes/class-gsads-settings.php:355 includes/class-gsads-settings.php:376
+msgid "Extensions"
 msgstr ""
 
-#: includes/class-gsads-settings.php:442
+#: includes/class-gsads-settings.php:370 includes/class-gsads-settings.php:525
 msgid "You do not have permission to view this page."
 msgstr ""
 
-#: includes/class-gsads-settings.php:456
-msgid "Settings saved."
+#: includes/class-gsads-settings.php:378
+msgid "Guest Bidding & Deposits"
 msgstr ""
 
-#: includes/class-gsads-settings.php:461
+#: includes/class-gsads-settings.php:379
+msgid "Let visitors bid without an account (email-verified) and require a refundable security deposit before anyone can bid — with an admin-managed cascade if a winner backs out."
+msgstr ""
+
+#: includes/class-gsads-settings.php:381
+msgid "configure it per auction from the auction editor."
+msgstr ""
+
+#: includes/class-gsads-settings.php:385
+msgid "Learn more"
+msgstr ""
+
+#: includes/class-gsads-settings.php:418
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: includes/class-gsads-settings.php:541
 msgid "General"
 msgstr ""
 
-#: includes/class-gsads-settings.php:464
+#: includes/class-gsads-settings.php:545
 msgid "Payment"
 msgstr ""
 
-#: includes/class-gsads-settings.php:467
+#: includes/class-gsads-settings.php:549
 msgid "Emails"
 msgstr ""
 
-#: includes/class-gsads-settings.php:470 includes/class-gsads-settings.php:565
+#: includes/class-gsads-settings.php:553 includes/class-gsads-settings.php:695
 msgid "Appearance"
 msgstr ""
 
-#: includes/class-gsads-settings.php:504
-msgid "Currency"
+#: includes/class-gsads-settings.php:567
+msgid "Settings saved."
 msgstr ""
 
-#: includes/class-gsads-settings.php:509
-msgid "Symbol"
+#: includes/class-gsads-settings.php:596
+msgid "Shortcodes"
 msgstr ""
 
-#: includes/class-gsads-settings.php:517
-msgid "Position"
+#: includes/class-gsads-settings.php:600
+msgid "Single auction"
 msgstr ""
 
-#: includes/class-gsads-settings.php:521
-msgid "After the amount (100.00 €)"
+#: includes/class-gsads-settings.php:604
+msgid "Displays the status badge, countdown, current bid, and bid form for one auction. Also shown, ready to copy, on that auction's own edit screen."
 msgstr ""
 
-#: includes/class-gsads-settings.php:522
-msgid "Before the amount (€ 100.00)"
+#: includes/class-gsads-settings.php:609
+msgid "Gallery of auctions"
 msgstr ""
 
-#: includes/class-gsads-settings.php:529
-msgid "Closing reminder"
+#: includes/class-gsads-settings.php:613
+msgid "Displays a card grid of all published auctions — image, status, current bid or starting price, and a \"View Auction\" button. Place it on any page."
 msgstr ""
 
-#: includes/class-gsads-settings.php:533
-msgid "Reminder lead time"
+#: includes/class-gsads-settings.php:616
+msgid "Optional attributes:"
 msgstr ""
 
-#: includes/class-gsads-settings.php:536
-msgid "minutes before closing"
-msgstr ""
-
-#: includes/class-gsads-settings.php:537
-msgid "Default: 60 minutes."
-msgstr ""
-
-#: includes/class-gsads-settings.php:542
-msgid "Save settings"
-msgstr ""
-
-#: includes/class-gsads-settings.php:555
-msgid "Bank transfer"
-msgstr ""
-
-#: includes/class-gsads-settings.php:558
-msgid "These details are included in the \"auction ended\" email sent to the winner of a direct auction, so they know how to pay you. In a reverse auction it's the other way round — you owe the winning bidder — so that email asks them to reply with their own bank details instead."
-msgstr ""
-
-#: includes/class-gsads-settings.php:564
-msgid "The wording used to present these details (and the reverse-auction request) can be translated or reworded under %s → Text strings → Payment."
-msgstr ""
-
-#: includes/class-gsads-settings.php:588
-msgid "Additional instructions (optional)"
-msgstr ""
-
-#: includes/class-gsads-settings.php:597
-msgid "For example: a payment deadline, or asking the winner to include the auction name as the transfer reference."
-msgstr ""
-
-#: includes/class-gsads-settings.php:602
-msgid "Leave the account holder name or IBAN empty to disable bank transfer instructions for direct auctions."
-msgstr ""
-
-#: includes/class-gsads-settings.php:605
-msgid "Save payment details"
+#: includes/class-gsads-settings.php:617
+msgid "(filter by one or more auction categories, comma-separated)"
 msgstr ""
 
 #: includes/class-gsads-settings.php:618
-msgid "Email format"
+msgid "(cap how many are shown — default: all)"
 msgstr ""
 
 #: includes/class-gsads-settings.php:621
+msgid "Example:"
+msgstr ""
+
+#: includes/class-gsads-settings.php:634
+msgid "Currency"
+msgstr ""
+
+#: includes/class-gsads-settings.php:639
+msgid "Symbol"
+msgstr ""
+
+#: includes/class-gsads-settings.php:647
+msgid "Position"
+msgstr ""
+
+#: includes/class-gsads-settings.php:651
+msgid "After the amount (100.00 €)"
+msgstr ""
+
+#: includes/class-gsads-settings.php:652
+msgid "Before the amount (€ 100.00)"
+msgstr ""
+
+#: includes/class-gsads-settings.php:659
+msgid "Closing reminder"
+msgstr ""
+
+#: includes/class-gsads-settings.php:663
+msgid "Reminder lead time"
+msgstr ""
+
+#: includes/class-gsads-settings.php:666
+msgid "minutes before closing"
+msgstr ""
+
+#: includes/class-gsads-settings.php:667
+msgid "Default: 60 minutes."
+msgstr ""
+
+#: includes/class-gsads-settings.php:672
+msgid "Save settings"
+msgstr ""
+
+#: includes/class-gsads-settings.php:685
+msgid "Bank transfer"
+msgstr ""
+
+#: includes/class-gsads-settings.php:688
+msgid "These details are included in the \"auction ended\" email sent to the winner of a direct auction, so they know how to pay you. In a reverse auction it's the other way round — you owe the winning bidder — so that email asks them to reply with their own bank details instead."
+msgstr ""
+
+#: includes/class-gsads-settings.php:694
+msgid "The wording used to present these details (and the reverse-auction request) can be translated or reworded under %s → Text strings → Payment."
+msgstr ""
+
+#: includes/class-gsads-settings.php:718
+msgid "Additional instructions (optional)"
+msgstr ""
+
+#: includes/class-gsads-settings.php:727
+msgid "For example: a payment deadline, or asking the winner to include the auction name as the transfer reference."
+msgstr ""
+
+#: includes/class-gsads-settings.php:732
+msgid "Leave the account holder name or IBAN empty to disable bank transfer instructions for direct auctions."
+msgstr ""
+
+#: includes/class-gsads-settings.php:735
+msgid "Save payment details"
+msgstr ""
+
+#: includes/class-gsads-settings.php:749
+msgid "Email format"
+msgstr ""
+
+#: includes/class-gsads-settings.php:752
 msgid "Plain text"
 msgstr ""
 
-#: includes/class-gsads-settings.php:624
+#: includes/class-gsads-settings.php:755
 msgid "HTML (visual editor)"
 msgstr ""
 
-#: includes/class-gsads-settings.php:625
+#: includes/class-gsads-settings.php:756
 msgid "In HTML mode you can format text, add images, and customise the layout of each email."
 msgstr ""
 
-#: includes/class-gsads-settings.php:631
+#: includes/class-gsads-settings.php:762
 msgid "Available placeholders"
 msgstr ""
 
-#: includes/class-gsads-settings.php:635
+#: includes/class-gsads-settings.php:766
 msgid "Placeholder"
 msgstr ""
 
-#: includes/class-gsads-settings.php:636
+#: includes/class-gsads-settings.php:767
 msgid "Description"
 msgstr ""
 
-#: includes/class-gsads-settings.php:660
+#: includes/class-gsads-settings.php:791
 msgid "Subject"
 msgstr ""
 
-#: includes/class-gsads-settings.php:669
+#: includes/class-gsads-settings.php:800
 msgid "Message"
 msgstr ""
 
-#: includes/class-gsads-settings.php:684
+#: includes/class-gsads-settings.php:815
 msgid "Save templates"
 msgstr ""
 
-#: includes/class-gsads-settings.php:700
+#: includes/class-gsads-settings.php:831
 msgid "Colors"
 msgstr ""
 
-#: includes/class-gsads-settings.php:703
+#: includes/class-gsads-settings.php:834
 msgid "No CSS knowledge needed — pick colors for the elements below and they apply to both the auction box and the gallery."
 msgstr ""
 
-#: includes/class-gsads-settings.php:728
+#: includes/class-gsads-settings.php:859
 msgid "Text strings"
 msgstr ""
 
-#: includes/class-gsads-settings.php:731
+#: includes/class-gsads-settings.php:862
 msgid "Reword any text shown on the front end. Leave a field empty to use the default shown as its placeholder."
 msgstr ""
 
-#: includes/class-gsads-settings.php:765
+#: includes/class-gsads-settings.php:896
 msgid "Save Appearance"
 msgstr ""
 
-#: includes/class-gsads-settings.php:819
+#: includes/class-gsads-settings.php:950
 msgid "Your bid has been placed: {product_name}"
 msgstr ""
 
-#: includes/class-gsads-settings.php:820
+#: includes/class-gsads-settings.php:951
 msgid "[{site_name}] New bid on {product_name}"
 msgstr ""
 
-#: includes/class-gsads-settings.php:821
+#: includes/class-gsads-settings.php:952
 msgid "You have been outbid: {product_name}"
 msgstr ""
 
-#: includes/class-gsads-settings.php:822
+#: includes/class-gsads-settings.php:953
 msgid "Congratulations! You won the auction: {product_name}"
 msgstr ""
 
-#: includes/class-gsads-settings.php:823
+#: includes/class-gsads-settings.php:954
 msgid "[Auction ended] {product_name}"
 msgstr ""
 
-#: includes/class-gsads-settings.php:824
+#: includes/class-gsads-settings.php:955
 msgid "Time is running out! Auction for {product_name}"
 msgstr ""
 
-#: includes/class-gsads-settings.php:832
+#: includes/class-gsads-settings.php:972
 msgid "Hi {bidder_name},\n\nYour bid of {bid_amount} on \"{product_name}\" has been placed.\n\nCloses: {end_date}\nView item: {product_url}\n\nGood luck!\n{site_name}"
 msgstr ""
 
-#: includes/class-gsads-settings.php:833
+#: includes/class-gsads-settings.php:973
 msgid "{bidder_name} placed a bid of {bid_amount} on \"{product_name}\".\n\nView item: {product_url}"
 msgstr ""
 
-#: includes/class-gsads-settings.php:834
+#: includes/class-gsads-settings.php:974
 msgid "Hi {bidder_name},\n\nSomeone bid {bid_amount} on \"{product_name}\" and outbid you.\n\nBid again: {product_url}\n\nGood luck!"
 msgstr ""
 
-#: includes/class-gsads-settings.php:835
+#: includes/class-gsads-settings.php:975
 msgid "Hi {winner_name},\n\nCongratulations! You won the auction for \"{product_name}\" with a bid of {bid_amount}.\n\n{payment_instructions}\n\nWe will be in touch shortly.\n\nBest regards,\n{site_name}"
 msgstr ""
 
-#: includes/class-gsads-settings.php:836
+#: includes/class-gsads-settings.php:976
 msgid "The auction for \"{product_name}\" has ended.\n\nWinner: {winner_name} ({winner_email})\nWinning bid: {bid_amount}\n\nView item: {product_url}"
 msgstr ""
 
-#: includes/class-gsads-settings.php:837
+#: includes/class-gsads-settings.php:977
 msgid "Hi {bidder_name},\n\nOnly a few minutes left before \"{product_name}\" closes.\n\nCurrent bid: {bid_amount}\nCloses: {end_date}\n\nBid now: {product_url}"
 msgstr ""
 
-#: models/class-gsads-auction-model.php:16
+#: models/class-gsads-auction-model.php:30
 msgid "You must be logged in to bid."
 msgstr ""
 
-#: models/class-gsads-auction-model.php:24
+#: models/class-gsads-auction-model.php:52
+msgid "A name and email address are required to bid as a guest."
+msgstr ""
+
+#: models/class-gsads-auction-model.php:64
 msgid "This auction has ended. Bids are no longer accepted."
 msgstr ""
 
-#: models/class-gsads-auction-model.php:61
+#: models/class-gsads-auction-model.php:87
+msgid "You are not currently allowed to bid on this auction."
+msgstr ""
+
+#: models/class-gsads-auction-model.php:123
+msgid "Bid by guest %1$s on auction %2$d"
+msgstr ""
+
+#: models/class-gsads-auction-model.php:125
 msgid "Bid by user %1$d on auction %2$d"
 msgstr ""
 
-#: models/class-gsads-auction-model.php:68
+#: models/class-gsads-auction-model.php:136
 msgid "Could not save your bid. Please try again."
 msgstr ""
 
-#: models/class-gsads-auction-model.php:109
+#: models/class-gsads-auction-model.php:178
 msgid "Your offer has been placed!"
 msgstr ""
 
-#: models/class-gsads-auction-model.php:110
+#: models/class-gsads-auction-model.php:179
 msgid "Your bid has been placed!"
 msgstr ""
 
-#: models/class-gsads-auction-model.php:136
+#: models/class-gsads-auction-model.php:219
 msgid "Your bid must be at least %s."
 msgstr ""
 
-#: models/class-gsads-auction-model.php:150
+#: models/class-gsads-auction-model.php:233
 msgid "The offer amount is not valid."
 msgstr ""
 
-#: models/class-gsads-auction-model.php:157
+#: models/class-gsads-auction-model.php:240
 msgid "Offers below the direct-award price of %s are not accepted."
 msgstr ""
 
-#: models/class-gsads-auction-model.php:167
+#: models/class-gsads-auction-model.php:250
 msgid "Your offer must be lower than the current best offer of %s."
 msgstr ""
 
-#: models/class-gsads-auction-model.php:175
+#: models/class-gsads-auction-model.php:258
 msgid "Your offer must be at least %s lower than the current offer."
 msgstr ""
 
-#: models/class-gsads-auction-model.php:183
+#: models/class-gsads-auction-model.php:266
 msgid "Your first offer cannot exceed the starting price of %s."
 msgstr ""
 
-#: models/class-gsads-auction-model.php:253
+#: models/class-gsads-auction-model.php:337
 msgid "User #%d"
 msgstr ""
 
