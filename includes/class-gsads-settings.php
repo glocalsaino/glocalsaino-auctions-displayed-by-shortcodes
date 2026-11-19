@@ -360,33 +360,81 @@ class GSADS_Settings {
     }
 
     /**
-     * Static list of available add-ons — no remote calls of any kind (unlike
-     * a Freemius-driven "Extensions" tab, which this plugin doesn't have
-     * since it doesn't bundle the Freemius SDK). Update this array by hand
-     * when a new add-on ships.
+     * Compact card (icon + name + one line + status/CTA) — no remote calls
+     * of any kind (unlike a Freemius-driven "Extensions" tab, which this
+     * plugin doesn't have since it doesn't bundle the Freemius SDK). Same
+     * format used across the GlocalSaino plugin family so the three
+     * "Extensions" pages look consistent with each other.
      */
-    public function render_extensions_page() {
-        if ( ! current_user_can( 'manage_options' ) ) {
-            wp_die( esc_html__( 'You do not have permission to view this page.', 'glocalsaino-auctions-displayed-by-shortcodes' ) );
-        }
-
-        $addon_active = class_exists( 'GSBA_Deposit_Model' );
+    private function render_extension_card( $name, $description, $active, $url, $icon_url = '', $active_note = '' ) {
         ?>
-        <div class="wrap">
-            <h1><?php esc_html_e( 'Extensions', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></h1>
-            <div style="background:#fff;border:1px solid #ccd0d4;padding:20px;max-width:640px;margin-top:16px;">
-                <h2 style="margin-top:0;"><?php esc_html_e( 'Guest Bidding & Deposits', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></h2>
-                <p><?php esc_html_e( 'Let visitors bid without an account (email-verified) and require a refundable security deposit before anyone can bid — with an admin-managed cascade if a winner backs out.', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></p>
-                <?php if ( $addon_active ) : ?>
-                    <p><strong><?php esc_html_e( 'Active', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></strong> — <?php esc_html_e( 'configure it per auction from the auction editor.', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></p>
+        <div style="background:#fff;border:1px solid #ccd0d4;padding:20px;max-width:640px;margin-top:16px;display:flex;gap:16px;align-items:flex-start;">
+            <?php if ( $icon_url ) : ?>
+                <img src="<?php echo esc_url( $icon_url ); ?>" alt="<?php echo esc_attr( $name ); ?>"
+                     width="48" height="48" style="width:48px;height:48px;border-radius:8px;flex-shrink:0;">
+            <?php endif; ?>
+            <div>
+                <h2 style="margin-top:0;"><?php echo esc_html( $name ); ?></h2>
+                <p><?php echo esc_html( $description ); ?></p>
+                <?php if ( $active ) : ?>
+                    <p><strong><?php esc_html_e( 'Active', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></strong><?php echo $active_note ? ' — ' . esc_html( $active_note ) : ''; ?></p>
                 <?php else : ?>
                     <p>
-                        <a class="button button-primary" href="<?php echo esc_url( 'https://glocalsaino.com/auctionsdisplayedbyshortcodes/' ); ?>" target="_blank" rel="noopener">
+                        <a class="button button-primary" href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener">
                             <?php esc_html_e( 'Learn more', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
                         </a>
                     </p>
                 <?php endif; ?>
             </div>
+        </div>
+        <?php
+    }
+
+    /**
+     * Update the calls below by hand when a new add-on or sibling plugin
+     * ships.
+     */
+    public function render_extensions_page() {
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_die( esc_html__( 'You do not have permission to view this page.', 'glocalsaino-auctions-displayed-by-shortcodes' ) );
+        }
+        ?>
+        <div class="wrap">
+            <h1><?php esc_html_e( 'Extensions', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></h1>
+
+            <?php
+            $this->render_extension_card(
+                __( 'Guest Bidding & Deposits', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                __( 'Let visitors bid without an account (email-verified) and require a refundable security deposit before anyone can bid — with an admin-managed cascade if a winner backs out.', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                class_exists( 'GSBA_Deposit_Model' ),
+                'https://glocalsaino.com/auctionsdisplayedbyshortcodes/',
+                GSADS_URL . 'assets/img/icon-guest-bidding-and-deposits.png',
+                __( 'configure it per auction from the auction editor.', 'glocalsaino-auctions-displayed-by-shortcodes' )
+            );
+            ?>
+
+            <h2 style="margin-top:32px;"><?php esc_html_e( 'Build a complete auction site', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></h2>
+            <p style="max-width:760px;font-size:14px;">
+                <?php esc_html_e( 'Pair this plugin with two more free GlocalSaino tools to cover the whole auction workflow — show exactly what\'s being sold, and control who can even see the listing.', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
+            </p>
+
+            <?php
+            $this->render_extension_card(
+                __( 'GlocalSaino Layer Map Viewer', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                __( "Show buyers exactly what they're bidding on. Auctioning land, a property, or anything with a location? Embed an interactive map right on the auction page.", 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                function_exists( 'kml_map_tile_dir' ),
+                'https://glocalsaino.com/layermapviewer/',
+                GSADS_URL . 'assets/img/icon-glocalsaino-layer-map-viewer.png'
+            );
+
+            $this->render_extension_card(
+                __( 'GlocalSaino WebPagesPassworded', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                __( 'Limit who can even see the auction. Put the auction page behind a password (or a signed Magic Link) so only invited bidders can access it.', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                class_exists( 'GlocalSaino_Wppw_Core' ),
+                'https://glocalsaino.com/webpagespassworded/',
+                GSADS_URL . 'assets/img/icon-webpagespassworded.png'
+            );
+            ?>
         </div>
         <?php
     }

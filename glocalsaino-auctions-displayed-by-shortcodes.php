@@ -3,7 +3,7 @@
  * Plugin Name: GlocalSaino Auctions Displayed by Shortcodes
  * Plugin URI:  https://glocalsaino.com/auctionsdisplayedbyshortcodes/
  * Description: Run direct and reverse auctions independently of any product page. Insert the [glocalsaino_auction] shortcode into any page or post to display the bid box.
- * Version:     1.4.0
+ * Version:     1.4.1
  * License:     GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Author:      Glocal Saino

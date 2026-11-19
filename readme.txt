@@ -3,7 +3,7 @@ Contributors: glocalsaino, rafammoo
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -263,6 +263,9 @@ Yes. **Auctions → Settings → Appearance** has a Text strings section listing
 13. Settings page — Payment tab: account holder name, IBAN, BIC/SWIFT, bank name, and additional instructions for the bank transfer payment channel.
 
 == Changelog ==
+
+= 1.4.1 =
+* Redesigned the "Extensions" submenu: the Guest Bidding & Deposits card now shows its logo, and the page now also cross-promotes GlocalSaino Layer Map Viewer and GlocalSaino WebPagesPassworded, each showing "Active" automatically when already installed.
 
 = 1.4.0 =
 * Added extension points (actions/filters on bid submission, the auction metabox, the bid form, gallery cards, and the settings page) so an optional add-on can offer guest bidding and security deposits without forking this plugin's code. No behavior changes with no add-on active.
