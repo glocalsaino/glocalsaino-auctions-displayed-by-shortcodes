@@ -10,7 +10,6 @@
  * Author URI:  https://glocalsaino.com/
  * Requires PHP: 7.2
  * Requires at least: 6.0
- * Tested up to: 7.1
  * Text Domain: glocalsaino-auctions-displayed-by-shortcodes
  * Domain Path: /languages
  */
