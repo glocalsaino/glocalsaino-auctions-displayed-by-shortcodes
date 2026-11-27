@@ -1,0 +1,1389 @@
+# Copyright (C) 2026 Glocal Saino
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: GlocalSaino Auctions Displayed by Shortcodes 1.4.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/glocalsaino-auctions-displayed-by-shortcodes\n"
+"Last-Translator: Glocal Saino\n"
+"Language-Team: Spanish (Spain)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-27T09:09:45+00:00\n"
+"PO-Revision-Date: 2026-11-27 10:00+0100\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: glocalsaino-auctions-displayed-by-shortcodes\n"
+"Language: es_ES\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Plugin Name of the plugin
+#: glocalsaino-auctions-displayed-by-shortcodes.php
+msgid "GlocalSaino Auctions Displayed by Shortcodes"
+msgstr "GlocalSaino Auctions Displayed by Shortcodes"
+
+#. Plugin URI of the plugin
+#: glocalsaino-auctions-displayed-by-shortcodes.php
+msgid "https://glocalsaino.com/auctionsdisplayedbyshortcodes/"
+msgstr "https://glocalsaino.com/auctionsdisplayedbyshortcodes/"
+
+#. Description of the plugin
+#: glocalsaino-auctions-displayed-by-shortcodes.php
+msgid "Run direct and reverse auctions independently of any product page. Insert the [glocalsaino_auction] shortcode into any page or post to display the bid box."
+msgstr "Organiza subastas directas e inversas sin depender de ninguna página de producto. Inserta el shortcode [glocalsaino_auction] en cualquier página o entrada para mostrar la caja de pujas."
+
+#. Author of the plugin
+#: glocalsaino-auctions-displayed-by-shortcodes.php
+msgid "Glocal Saino"
+msgstr "Glocal Saino"
+
+#. Author URI of the plugin
+#: glocalsaino-auctions-displayed-by-shortcodes.php
+msgid "https://glocalsaino.com/"
+msgstr "https://glocalsaino.com/"
+
+#: controllers/class-gsads-auction-controller.php:41
+#: controllers/class-gsads-auction-controller.php:49
+msgid "Auctions"
+msgstr "Subastas"
+
+#: controllers/class-gsads-auction-controller.php:42
+#: glocalsaino-auctions-displayed-by-shortcodes.php:77
+msgid "Auction"
+msgstr "Subasta"
+
+#: controllers/class-gsads-auction-controller.php:43
+msgid "Add Auction"
+msgstr "Añadir subasta"
+
+#: controllers/class-gsads-auction-controller.php:44
+msgid "Edit Auction"
+msgstr "Editar subasta"
+
+#: controllers/class-gsads-auction-controller.php:45
+msgid "New Auction"
+msgstr "Nueva subasta"
+
+#: controllers/class-gsads-auction-controller.php:46
+#: includes/class-gsads-settings.php:176 views/auction-gallery-card.php:72
+msgid "View Auction"
+msgstr "Ver subasta"
+
+#: controllers/class-gsads-auction-controller.php:47
+msgid "Search Auctions"
+msgstr "Buscar subastas"
+
+#: controllers/class-gsads-auction-controller.php:48
+msgid "No auctions found"
+msgstr "No se han encontrado subastas"
+
+#: controllers/class-gsads-auction-controller.php:68
+msgid "Auction Categories"
+msgstr "Categorías de subastas"
+
+#: controllers/class-gsads-auction-controller.php:69
+msgid "Auction Category"
+msgstr "Categoría de subasta"
+
+#: controllers/class-gsads-auction-controller.php:70
+msgid "Search Categories"
+msgstr "Buscar categorías"
+
+#: controllers/class-gsads-auction-controller.php:71
+msgid "All Categories"
+msgstr "Todas las categorías"
+
+#: controllers/class-gsads-auction-controller.php:72
+msgid "Edit Category"
+msgstr "Editar categoría"
+
+#: controllers/class-gsads-auction-controller.php:73
+msgid "Add New Category"
+msgstr "Añadir nueva categoría"
+
+#: controllers/class-gsads-auction-controller.php:74
+msgid "New Category Name"
+msgstr "Nombre de la nueva categoría"
+
+#: controllers/class-gsads-auction-controller.php:75
+msgid "Categories"
+msgstr "Categorías"
+
+#: controllers/class-gsads-auction-controller.php:95
+msgid "Image"
+msgstr "Imagen"
+
+#: controllers/class-gsads-auction-controller.php:99
+msgid "Shortcode"
+msgstr "Shortcode"
+
+#: controllers/class-gsads-auction-controller.php:100
+msgid "Type"
+msgstr "Tipo"
+
+#: controllers/class-gsads-auction-controller.php:101
+msgid "Current bid"
+msgstr "Puja actual"
+
+#: controllers/class-gsads-auction-controller.php:102
+msgid "Closes"
+msgstr "Cierre"
+
+#: controllers/class-gsads-auction-controller.php:103
+msgid "Status"
+msgstr "Estado"
+
+#: controllers/class-gsads-auction-controller.php:123
+msgid "Reverse"
+msgstr "Inversa"
+
+#: controllers/class-gsads-auction-controller.php:124
+msgid "Direct"
+msgstr "Directa"
+
+#: controllers/class-gsads-auction-controller.php:137
+msgid "No end date"
+msgstr "Sin fecha de cierre"
+
+#: controllers/class-gsads-auction-controller.php:144
+msgid "Upcoming"
+msgstr "Próxima"
+
+#: controllers/class-gsads-auction-controller.php:146
+#: includes/class-gsads-settings.php:380
+msgid "Active"
+msgstr "Activa"
+
+#: controllers/class-gsads-auction-controller.php:148
+msgid "Ended"
+msgstr "Terminada"
+
+#: controllers/class-gsads-auction-controller.php:253
+msgid "Auction Data"
+msgstr "Datos de la subasta"
+
+#: controllers/class-gsads-auction-controller.php:288
+msgid "Auction type"
+msgstr "Tipo de subasta"
+
+#: controllers/class-gsads-auction-controller.php:292
+msgid "Direct (highest bid wins)"
+msgstr "Directa (gana la puja más alta)"
+
+#: controllers/class-gsads-auction-controller.php:296
+msgid "Reverse (lowest offer wins, for services)"
+msgstr "Inversa (gana la oferta más baja, para servicios)"
+
+#: controllers/class-gsads-auction-controller.php:300
+msgid "The type cannot be changed once bids have been placed."
+msgstr "El tipo no se puede cambiar cuando ya hay pujas."
+
+#: controllers/class-gsads-auction-controller.php:307
+#: controllers/class-gsads-auction-controller.php:308
+msgid "Starting price"
+msgstr "Precio de salida"
+
+#: controllers/class-gsads-auction-controller.php:314
+msgid "Minimum price to start bidding. Once bids exist, this field is informational only."
+msgstr "Precio mínimo para empezar a pujar. Cuando ya hay pujas, este campo es solo informativo."
+
+#: controllers/class-gsads-auction-controller.php:315
+msgid "Maximum starting price. Offers must be lower than this amount."
+msgstr "Precio de salida máximo. Las ofertas deben ser inferiores a este importe."
+
+#: controllers/class-gsads-auction-controller.php:322
+msgid "Minimum increment"
+msgstr "Incremento mínimo"
+
+#: controllers/class-gsads-auction-controller.php:323
+msgid "Minimum decrease"
+msgstr "Rebaja mínima"
+
+#: controllers/class-gsads-auction-controller.php:329
+msgid "Minimum amount each bid must increase compared to the previous one."
+msgstr "Importe mínimo que cada puja debe superar a la anterior."
+
+#: controllers/class-gsads-auction-controller.php:330
+msgid "Minimum amount each offer must decrease compared to the previous one."
+msgstr "Importe mínimo que cada oferta debe rebajar a la anterior."
+
+#: controllers/class-gsads-auction-controller.php:335
+msgid "Closing date and time"
+msgstr "Fecha y hora de cierre"
+
+#: controllers/class-gsads-auction-controller.php:339
+msgid "No closing date (runs indefinitely)"
+msgstr "Sin fecha de cierre (sin límite de tiempo)"
+
+#: controllers/class-gsads-auction-controller.php:343
+msgid "The system will notify the winner automatically when the auction ends."
+msgstr "El sistema avisará automáticamente al ganador cuando termine la subasta."
+
+#: controllers/class-gsads-auction-controller.php:348
+#: includes/class-gsads-settings.php:56
+msgid "Auction public URL"
+msgstr "URL pública de la subasta"
+
+#: controllers/class-gsads-auction-controller.php:351
+msgid "The page where you placed this auction's shortcode. Used as the link in emails."
+msgstr "La página en la que has puesto el shortcode de esta subasta. Se usa como enlace en los correos electrónicos."
+
+#: controllers/class-gsads-auction-controller.php:355
+msgid "Start date and time"
+msgstr "Fecha y hora de inicio"
+
+#: controllers/class-gsads-auction-controller.php:358
+msgid "Optional. The auction will display as \"Coming Soon\" until this date."
+msgstr "Opcional. La subasta se mostrará como «Próximamente» hasta esta fecha."
+
+#: controllers/class-gsads-auction-controller.php:364
+msgid "Buy-it-now price"
+msgstr "Precio de compra inmediata"
+
+#: controllers/class-gsads-auction-controller.php:365
+msgid "Direct-award price"
+msgstr "Precio de adjudicación directa"
+
+#: controllers/class-gsads-auction-controller.php:371
+msgid "Optional. If a bidder meets or exceeds this amount, the auction closes immediately and that bidder wins."
+msgstr "Opcional. Si un postor iguala o supera este importe, la subasta se cierra en el acto y ese postor gana."
+
+#: controllers/class-gsads-auction-controller.php:372
+msgid "Optional. Minimum accepted price. If someone offers exactly this amount, the auction closes immediately. Offers below it are not accepted."
+msgstr "Opcional. Precio mínimo aceptado. Si alguien ofrece exactamente este importe, la subasta se cierra en el acto. No se aceptan ofertas por debajo."
+
+#: controllers/class-gsads-auction-controller.php:389
+msgid "Shortcode:"
+msgstr "Shortcode:"
+
+#: controllers/class-gsads-auction-controller.php:391
+msgid "Save the auction to get its shortcode."
+msgstr "Guarda la subasta para obtener su shortcode."
+
+#: controllers/class-gsads-auction-controller.php:394
+msgid "Paste it into the page where you describe the auctioned item."
+msgstr "Pégalo en la página donde describes el artículo subastado."
+
+#: controllers/class-gsads-auction-controller.php:553
+#: includes/class-gsads-settings.php:149
+msgid "Submitting offer…"
+msgstr "Enviando la oferta…"
+
+#: controllers/class-gsads-auction-controller.php:554
+#: includes/class-gsads-settings.php:148
+msgid "Placing bid…"
+msgstr "Enviando la puja…"
+
+#: controllers/class-gsads-auction-controller.php:556
+#: includes/class-gsads-settings.php:133 views/auction-form.php:233
+msgid "Offer"
+msgstr "Ofertar"
+
+#: controllers/class-gsads-auction-controller.php:557
+#: glocalsaino-auctions-displayed-by-shortcodes.php:48
+#: includes/class-gsads-settings.php:132 views/auction-form.php:234
+msgid "Bid"
+msgstr "Pujar"
+
+#: controllers/class-gsads-auction-controller.php:558
+#: includes/class-gsads-auction-helper.php:160
+#: includes/class-gsads-auction-helper.php:178
+#: includes/class-gsads-settings.php:88
+msgid "Auction ended"
+msgstr "Subasta terminada"
+
+#: controllers/class-gsads-auction-controller.php:559
+#: includes/class-gsads-settings.php:161
+msgid "Connection error. Please try again."
+msgstr "Error de conexión. Inténtalo de nuevo."
+
+#: controllers/class-gsads-auction-controller.php:605
+#: includes/class-gsads-settings.php:177
+msgid "No auctions found."
+msgstr "No se han encontrado subastas."
+
+#: controllers/class-gsads-auction-controller.php:623
+msgid "Security check failed. Please reload the page and try again."
+msgstr "Ha fallado la comprobación de seguridad. Vuelve a cargar la página e inténtalo de nuevo."
+
+#: controllers/class-gsads-auction-controller.php:631
+msgid "Invalid bid data."
+msgstr "Datos de la puja no válidos."
+
+#: glocalsaino-auctions-displayed-by-shortcodes.php:47
+msgid "Bids"
+msgstr "Pujas"
+
+#: glocalsaino-auctions-displayed-by-shortcodes.php:49
+msgid "Add Bid"
+msgstr "Añadir puja"
+
+#: glocalsaino-auctions-displayed-by-shortcodes.php:50
+msgid "Edit Bid"
+msgstr "Editar puja"
+
+#: glocalsaino-auctions-displayed-by-shortcodes.php:51
+msgid "New Bid"
+msgstr "Nueva puja"
+
+#: glocalsaino-auctions-displayed-by-shortcodes.php:52
+msgid "View Bid"
+msgstr "Ver puja"
+
+#: glocalsaino-auctions-displayed-by-shortcodes.php:53
+msgid "Search Bids"
+msgstr "Buscar pujas"
+
+#: glocalsaino-auctions-displayed-by-shortcodes.php:54
+msgid "No bids found"
+msgstr "No se han encontrado pujas"
+
+#: glocalsaino-auctions-displayed-by-shortcodes.php:55
+msgid "Auction Bids"
+msgstr "Pujas de la subasta"
+
+#: glocalsaino-auctions-displayed-by-shortcodes.php:74
+msgid "Title"
+msgstr "Título"
+
+#: glocalsaino-auctions-displayed-by-shortcodes.php:75
+msgid "Amount"
+msgstr "Importe"
+
+#: glocalsaino-auctions-displayed-by-shortcodes.php:76
+msgid "User"
+msgstr "Usuario"
+
+#: glocalsaino-auctions-displayed-by-shortcodes.php:78
+msgid "Date"
+msgstr "Fecha"
+
+#: glocalsaino-auctions-displayed-by-shortcodes.php:92
+msgid "Unknown"
+msgstr "Desconocido"
+
+#: glocalsaino-auctions-displayed-by-shortcodes.php:172
+msgid "No bids yet"
+msgstr "Todavía no hay pujas"
+
+#: glocalsaino-auctions-displayed-by-shortcodes.php:200
+msgid "Administrator"
+msgstr "Administrador"
+
+#: includes/class-gsads-auction-helper.php:153
+#: includes/class-gsads-settings.php:85
+msgid "Coming Soon"
+msgstr "Próximamente"
+
+#: includes/class-gsads-auction-helper.php:157
+#: includes/class-gsads-settings.php:87
+msgid "Reverse auction active"
+msgstr "Subasta inversa activa"
+
+#: includes/class-gsads-auction-helper.php:158
+#: includes/class-gsads-settings.php:86
+msgid "Auction active"
+msgstr "Subasta activa"
+
+#: includes/class-gsads-settings.php:35
+msgid "Bid placed → the bidder"
+msgstr "Puja realizada → el postor"
+
+#: includes/class-gsads-settings.php:36
+msgid "New bid → administrator"
+msgstr "Puja nueva → administrador"
+
+#: includes/class-gsads-settings.php:37
+msgid "Outbid → previous bidder"
+msgstr "Puja superada → postor anterior"
+
+#: includes/class-gsads-settings.php:38
+msgid "Auction ended → winner"
+msgstr "Subasta terminada → ganador"
+
+#: includes/class-gsads-settings.php:39
+msgid "Auction ended → administrator"
+msgstr "Subasta terminada → administrador"
+
+#: includes/class-gsads-settings.php:40
+msgid "Reminder → all bidders"
+msgstr "Recordatorio → todos los postores"
+
+#: includes/class-gsads-settings.php:54
+msgid "Website name"
+msgstr "Nombre del sitio web"
+
+#: includes/class-gsads-settings.php:55
+msgid "Auctioned item name"
+msgstr "Nombre del artículo subastado"
+
+#: includes/class-gsads-settings.php:57
+msgid "Current bid amount"
+msgstr "Importe de la puja actual"
+
+#: includes/class-gsads-settings.php:58
+msgid "Bidder name or email"
+msgstr "Nombre o correo electrónico del postor"
+
+#: includes/class-gsads-settings.php:59
+msgid "Winner name or email"
+msgstr "Nombre o correo electrónico del ganador"
+
+#: includes/class-gsads-settings.php:60
+msgid "Winner email address"
+msgstr "Correo electrónico del ganador"
+
+#: includes/class-gsads-settings.php:61
+msgid "Auction closing date and time"
+msgstr "Fecha y hora de cierre de la subasta"
+
+#: includes/class-gsads-settings.php:62
+msgid "Bank transfer details (direct auctions) or a request for the winner's bank details (reverse auctions) — see Settings → Payment"
+msgstr "Datos para la transferencia bancaria (subastas directas) o petición de los datos bancarios del ganador (subastas inversas); ver Ajustes → Pago"
+
+#: includes/class-gsads-settings.php:84
+msgid "Status badges"
+msgstr "Etiquetas de estado"
+
+#: includes/class-gsads-settings.php:85
+msgid "Upcoming auction badge"
+msgstr "Etiqueta de subasta próxima"
+
+#: includes/class-gsads-settings.php:86
+msgid "Active auction badge (direct)"
+msgstr "Etiqueta de subasta activa (directa)"
+
+#: includes/class-gsads-settings.php:87
+msgid "Active auction badge (reverse)"
+msgstr "Etiqueta de subasta activa (inversa)"
+
+#: includes/class-gsads-settings.php:88
+msgid "Ended auction badge"
+msgstr "Etiqueta de subasta terminada"
+
+#: includes/class-gsads-settings.php:90
+msgid "Dates & countdown"
+msgstr "Fechas y cuenta atrás"
+
+#: includes/class-gsads-settings.php:91
+msgid "\"Starts in\" countdown label"
+msgstr "Texto de la cuenta atrás «Empieza en»"
+
+#: includes/class-gsads-settings.php:91 views/auction-form.php:59
+msgid "Starts in:"
+msgstr "Empieza en:"
+
+#: includes/class-gsads-settings.php:92
+msgid "\"Starts\" date label"
+msgstr "Texto de la fecha «Empieza»"
+
+#: includes/class-gsads-settings.php:92 views/auction-form.php:65
+msgid "Starts:"
+msgstr "Empieza:"
+
+#: includes/class-gsads-settings.php:93
+msgid "\"Closes\" date label"
+msgstr "Texto de la fecha «Cierra»"
+
+#: includes/class-gsads-settings.php:93 views/auction-form.php:73
+#: views/auction-form.php:88 views/auction-gallery-card.php:60
+#: views/auction-gallery-card.php:65
+msgid "Closes:"
+msgstr "Cierra:"
+
+#: includes/class-gsads-settings.php:94
+msgid "\"Time remaining\" countdown label"
+msgstr "Texto de la cuenta atrás «Tiempo restante»"
+
+#: includes/class-gsads-settings.php:94 views/auction-form.php:81
+msgid "Time remaining:"
+msgstr "Tiempo restante:"
+
+#: includes/class-gsads-settings.php:95
+msgid "Text shown when there is no closing date"
+msgstr "Texto que se muestra cuando no hay fecha de cierre"
+
+#: includes/class-gsads-settings.php:95 views/auction-form.php:89
+#: views/auction-gallery-card.php:66
+msgid "No closing date"
+msgstr "Sin fecha de cierre"
+
+#: includes/class-gsads-settings.php:97
+msgid "Bid amounts"
+msgstr "Importes de las pujas"
+
+#: includes/class-gsads-settings.php:98
+msgid "\"Starting price\" label"
+msgstr "Texto «Precio de salida»"
+
+#: includes/class-gsads-settings.php:98 views/auction-form.php:96
+#: views/auction-form.php:127 views/auction-gallery-card.php:22
+msgid "Starting price:"
+msgstr "Precio de salida:"
+
+#: includes/class-gsads-settings.php:99
+msgid "\"Best offer\" label (reverse)"
+msgstr "Texto «Mejor oferta» (inversa)"
+
+#: includes/class-gsads-settings.php:99 views/auction-form.php:107
+#: views/auction-form.php:122 views/auction-gallery-card.php:20
+msgid "Best offer:"
+msgstr "Mejor oferta:"
+
+#: includes/class-gsads-settings.php:100
+msgid "\"Current bid\" label (direct)"
+msgstr "Texto «Puja actual» (directa)"
+
+#: includes/class-gsads-settings.php:100 views/auction-form.php:108
+#: views/auction-gallery-card.php:21
+msgid "Current bid:"
+msgstr "Puja actual:"
+
+#: includes/class-gsads-settings.php:102
+msgid "Bidder credit"
+msgstr "Autor de la puja"
+
+#. translators: %s: bidder display name
+#: includes/class-gsads-settings.php:104 views/auction-form.php:116
+#, php-format
+msgid "by %s"
+msgstr "de %s"
+
+#. translators: %s: bidder display name
+#: includes/class-gsads-settings.php:106
+#, php-format
+msgid "Keep %s where the bidder's name should appear."
+msgstr "Mantén %s donde debe aparecer el nombre del postor."
+
+#: includes/class-gsads-settings.php:108
+msgid "Text shown when a reverse auction has no offers yet"
+msgstr "Texto que se muestra cuando una subasta inversa todavía no tiene ofertas"
+
+#: includes/class-gsads-settings.php:108 views/auction-form.php:124
+msgid "No offers yet"
+msgstr "Todavía no hay ofertas"
+
+#: includes/class-gsads-settings.php:109
+msgid "Text shown when a direct auction has no starting price"
+msgstr "Texto que se muestra cuando una subasta directa no tiene precio de salida"
+
+#: includes/class-gsads-settings.php:109 views/auction-form.php:131
+msgid "No minimum"
+msgstr "Sin mínimo"
+
+#: includes/class-gsads-settings.php:110
+msgid "\"Buy it now\" label (direct)"
+msgstr "Texto «Cómpralo ya» (directa)"
+
+#: includes/class-gsads-settings.php:110 views/auction-form.php:144
+msgid "Buy it now:"
+msgstr "Cómpralo ya:"
+
+#: includes/class-gsads-settings.php:111
+msgid "\"Direct-award price\" label (reverse)"
+msgstr "Texto «Precio de adjudicación directa» (inversa)"
+
+#: includes/class-gsads-settings.php:111 views/auction-form.php:143
+msgid "Direct-award price:"
+msgstr "Precio de adjudicación directa:"
+
+#: includes/class-gsads-settings.php:113
+msgid "Minimum increment hint (direct)"
+msgstr "Aviso del incremento mínimo (directa)"
+
+#. translators: %s: minimum increment formatted as price
+#: includes/class-gsads-settings.php:115 views/auction-form.php:163
+#, php-format
+msgid "Minimum increment: %s"
+msgstr "Incremento mínimo: %s"
+
+#. translators: %s: minimum increment formatted as price
+#. translators: %s: minimum decrease formatted as price
+#: includes/class-gsads-settings.php:117 includes/class-gsads-settings.php:124
+#, php-format
+msgid "Keep %s where the amount should appear."
+msgstr "Mantén %s donde debe aparecer el importe."
+
+#: includes/class-gsads-settings.php:120
+msgid "Minimum decrease hint (reverse)"
+msgstr "Aviso de la rebaja mínima (inversa)"
+
+#. translators: %s: minimum decrease formatted as price
+#: includes/class-gsads-settings.php:122 views/auction-form.php:157
+#, php-format
+msgid "Minimum decrease per offer: %s"
+msgstr "Rebaja mínima por oferta: %s"
+
+#: includes/class-gsads-settings.php:127 includes/class-gsads-settings.php:128
+#: views/auction-form.php:177
+msgid "Bid form"
+msgstr "Formulario de puja"
+
+#: includes/class-gsads-settings.php:128
+msgid "Bid form heading (direct)"
+msgstr "Título del formulario de puja (directa)"
+
+#: includes/class-gsads-settings.php:129
+msgid "Offer form heading (reverse)"
+msgstr "Título del formulario de oferta (inversa)"
+
+#: includes/class-gsads-settings.php:129 views/auction-form.php:176
+msgid "Offer form"
+msgstr "Formulario de oferta"
+
+#: includes/class-gsads-settings.php:130
+msgid "\"Your bid\" field label (direct)"
+msgstr "Texto del campo «Tu puja» (directa)"
+
+#: includes/class-gsads-settings.php:130 views/auction-form.php:204
+msgid "Your bid:"
+msgstr "Tu puja:"
+
+#: includes/class-gsads-settings.php:131
+msgid "\"Your offer\" field label (reverse)"
+msgstr "Texto del campo «Tu oferta» (inversa)"
+
+#: includes/class-gsads-settings.php:131 views/auction-form.php:203
+msgid "Your offer:"
+msgstr "Tu oferta:"
+
+#: includes/class-gsads-settings.php:132
+msgid "Bid button text (direct)"
+msgstr "Texto del botón de puja (directa)"
+
+#: includes/class-gsads-settings.php:133
+msgid "Offer button text (reverse)"
+msgstr "Texto del botón de oferta (inversa)"
+
+#: includes/class-gsads-settings.php:135
+msgid "Buy-it-now button text (direct)"
+msgstr "Texto del botón de compra inmediata (directa)"
+
+#. translators: %s: buy-it-now price formatted
+#: includes/class-gsads-settings.php:137 views/auction-form.php:253
+#, php-format
+msgid "Buy now for %s"
+msgstr "Cómpralo ya por %s"
+
+#. translators: %s: buy-it-now price formatted
+#. translators: %s: direct award price formatted
+#: includes/class-gsads-settings.php:139 includes/class-gsads-settings.php:146
+#, php-format
+msgid "Keep %s where the price should appear."
+msgstr "Mantén %s donde debe aparecer el precio."
+
+#: includes/class-gsads-settings.php:142
+msgid "Direct-award button text (reverse)"
+msgstr "Texto del botón de adjudicación directa (inversa)"
+
+#. translators: %s: direct award price formatted
+#: includes/class-gsads-settings.php:144 views/auction-form.php:247
+#, php-format
+msgid "Direct award at %s"
+msgstr "Adjudicación directa por %s"
+
+#: includes/class-gsads-settings.php:148
+msgid "\"Placing bid\" loading text (direct)"
+msgstr "Texto de carga «Enviando la puja» (directa)"
+
+#: includes/class-gsads-settings.php:149
+msgid "\"Submitting offer\" loading text (reverse)"
+msgstr "Texto de carga «Enviando la oferta» (inversa)"
+
+#: includes/class-gsads-settings.php:151
+msgid "Messages"
+msgstr "Mensajes"
+
+#: includes/class-gsads-settings.php:153
+msgid "Login prompt for logged-out visitors"
+msgstr "Aviso de inicio de sesión para visitantes sin sesión iniciada"
+
+#. translators: %s: login URL
+#: includes/class-gsads-settings.php:155 views/auction-form.php:267
+#, php-format
+msgid "<a href=\"%s\">Log in</a> to take part in this auction."
+msgstr "<a href=\"%s\">Inicia sesión</a> para participar en esta subasta."
+
+#. translators: %s: login URL
+#: includes/class-gsads-settings.php:157
+#, php-format
+msgid "Keep %s and the <a> tag — that's the login link."
+msgstr "Mantén %s y la etiqueta <a>: es el enlace para iniciar sesión."
+
+#: includes/class-gsads-settings.php:159
+msgid "\"Auction closed\" message (direct)"
+msgstr "Mensaje «Subasta cerrada» (directa)"
+
+#: includes/class-gsads-settings.php:159 views/auction-form.php:277
+msgid "This auction has closed. Bids are no longer accepted."
+msgstr "Esta subasta está cerrada. Ya no se aceptan pujas."
+
+#: includes/class-gsads-settings.php:160
+msgid "\"Auction closed\" message (reverse)"
+msgstr "Mensaje «Subasta cerrada» (inversa)"
+
+#: includes/class-gsads-settings.php:160 views/auction-form.php:276
+msgid "This auction has closed. Offers are no longer accepted."
+msgstr "Esta subasta está cerrada. Ya no se aceptan ofertas."
+
+#: includes/class-gsads-settings.php:161
+msgid "Connection error message"
+msgstr "Mensaje de error de conexión"
+
+#: includes/class-gsads-settings.php:163 includes/class-gsads-settings.php:164
+#: views/single-auction-product.php:26
+msgid "Bid history"
+msgstr "Historial de pujas"
+
+#: includes/class-gsads-settings.php:164
+msgid "Bid history heading"
+msgstr "Título del historial de pujas"
+
+#: includes/class-gsads-settings.php:165
+msgid "Text shown when a bidder's account no longer exists"
+msgstr "Texto que se muestra cuando la cuenta del postor ya no existe"
+
+#: includes/class-gsads-settings.php:165 views/single-auction-product.php:36
+msgid "Unknown user"
+msgstr "Usuario desconocido"
+
+#: includes/class-gsads-settings.php:166
+msgid "Text shown when a bid's date is missing"
+msgstr "Texto que se muestra cuando falta la fecha de una puja"
+
+#: includes/class-gsads-settings.php:166 views/single-auction-product.php:40
+msgid "Unknown date"
+msgstr "Fecha desconocida"
+
+#: includes/class-gsads-settings.php:168
+msgid "Bid history row"
+msgstr "Fila del historial de pujas"
+
+#. translators: 1: bidder name, 2: bid amount, 3: date/time
+#: includes/class-gsads-settings.php:170 views/single-auction-product.php:45
+#, php-format
+msgid "%1$s bid %2$s on %3$s"
+msgstr "%1$s pujó %2$s el %3$s"
+
+#. translators: 1: bidder name, 2: bid amount, 3: date/time
+#: includes/class-gsads-settings.php:172
+#, php-format
+msgid "Keep %1$s (bidder), %2$s (amount), and %3$s (date)."
+msgstr "Mantén %1$s (postor), %2$s (importe) y %3$s (fecha)."
+
+#: includes/class-gsads-settings.php:175
+msgid "Gallery"
+msgstr "Galería"
+
+#: includes/class-gsads-settings.php:176
+msgid "\"View Auction\" button text"
+msgstr "Texto del botón «Ver subasta»"
+
+#: includes/class-gsads-settings.php:177
+msgid "Message when there are no auctions"
+msgstr "Mensaje cuando no hay subastas"
+
+#: includes/class-gsads-settings.php:179
+msgid "Payment (used inside the {payment_instructions} email placeholder)"
+msgstr "Pago (se usa dentro del marcador {payment_instructions} de los correos electrónicos)"
+
+#: includes/class-gsads-settings.php:180
+msgid "Bank transfer intro line (direct)"
+msgstr "Frase de introducción de la transferencia (directa)"
+
+#: includes/class-gsads-settings.php:180 includes/class-gsads-settings.php:315
+msgid "Please pay by bank transfer to:"
+msgstr "Realiza el pago por transferencia bancaria a:"
+
+#: includes/class-gsads-settings.php:182
+msgid "\"Account holder\" label (direct)"
+msgstr "Texto «Titular de la cuenta» (directa)"
+
+#. translators: %s: bank account holder name
+#: includes/class-gsads-settings.php:184 includes/class-gsads-settings.php:317
+#, php-format
+msgid "Account holder: %s"
+msgstr "Titular de la cuenta: %s"
+
+#. translators: %s: bank account holder name
+#: includes/class-gsads-settings.php:186
+#, php-format
+msgid "Keep %s where the account holder's name should appear."
+msgstr "Mantén %s donde debe aparecer el nombre del titular de la cuenta."
+
+#: includes/class-gsads-settings.php:189
+msgid "\"IBAN\" label (direct)"
+msgstr "Texto «IBAN» (directa)"
+
+#. translators: %s: IBAN
+#: includes/class-gsads-settings.php:191 includes/class-gsads-settings.php:319
+#, php-format
+msgid "IBAN: %s"
+msgstr "IBAN: %s"
+
+#. translators: %s: IBAN
+#: includes/class-gsads-settings.php:193
+#, php-format
+msgid "Keep %s where the IBAN should appear."
+msgstr "Mantén %s donde debe aparecer el IBAN."
+
+#: includes/class-gsads-settings.php:196
+msgid "\"BIC/SWIFT\" label (direct)"
+msgstr "Texto «BIC/SWIFT» (directa)"
+
+#. translators: %s: BIC/SWIFT code
+#: includes/class-gsads-settings.php:198 includes/class-gsads-settings.php:323
+#, php-format
+msgid "BIC/SWIFT: %s"
+msgstr "BIC/SWIFT: %s"
+
+#. translators: %s: BIC/SWIFT code
+#: includes/class-gsads-settings.php:200
+#, php-format
+msgid "Keep %s where the BIC/SWIFT code should appear."
+msgstr "Mantén %s donde debe aparecer el código BIC/SWIFT."
+
+#: includes/class-gsads-settings.php:203
+msgid "\"Bank\" label (direct)"
+msgstr "Texto «Banco» (directa)"
+
+#. translators: %s: bank name
+#: includes/class-gsads-settings.php:205 includes/class-gsads-settings.php:327
+#, php-format
+msgid "Bank: %s"
+msgstr "Banco: %s"
+
+#. translators: %s: bank name
+#: includes/class-gsads-settings.php:207
+#, php-format
+msgid "Keep %s where the bank name should appear."
+msgstr "Mantén %s donde debe aparecer el nombre del banco."
+
+#: includes/class-gsads-settings.php:209
+msgid "Payment instructions (reverse auctions)"
+msgstr "Instrucciones de pago (subastas inversas)"
+
+#: includes/class-gsads-settings.php:209 includes/class-gsads-settings.php:299
+msgid "We'll pay you by bank transfer. Please reply to this email with your account holder name and IBAN so we can arrange the payment."
+msgstr "Te pagaremos por transferencia bancaria. Responde a este correo electrónico con el nombre del titular de la cuenta y el IBAN para que podamos organizar el pago."
+
+#: includes/class-gsads-settings.php:233
+msgid "Auction box background"
+msgstr "Fondo de la caja de la subasta"
+
+#: includes/class-gsads-settings.php:238
+msgid "Text color"
+msgstr "Color del texto"
+
+#: includes/class-gsads-settings.php:243
+msgid "Accent color (current bid amount, links)"
+msgstr "Color de acento (importe de la puja actual, enlaces)"
+
+#: includes/class-gsads-settings.php:248
+msgid "Button background"
+msgstr "Fondo del botón"
+
+#: includes/class-gsads-settings.php:253
+msgid "Button text color"
+msgstr "Color del texto del botón"
+
+#: includes/class-gsads-settings.php:271
+msgid "Account holder name"
+msgstr "Nombre del titular de la cuenta"
+
+#: includes/class-gsads-settings.php:275
+msgid "IBAN"
+msgstr "IBAN"
+
+#: includes/class-gsads-settings.php:279
+msgid "BIC / SWIFT (optional)"
+msgstr "BIC / SWIFT (opcional)"
+
+#: includes/class-gsads-settings.php:283
+msgid "Bank name (optional)"
+msgstr "Nombre del banco (opcional)"
+
+#: includes/class-gsads-settings.php:343 includes/class-gsads-settings.php:634
+msgid "Auction Settings"
+msgstr "Ajustes de las subastas"
+
+#: includes/class-gsads-settings.php:344
+msgid "Settings"
+msgstr "Ajustes"
+
+#: includes/class-gsads-settings.php:354 includes/class-gsads-settings.php:355
+#: includes/class-gsads-settings.php:403
+msgid "Extensions"
+msgstr "Extensiones"
+
+#: includes/class-gsads-settings.php:384
+msgid "Learn more"
+msgstr "Más información"
+
+#: includes/class-gsads-settings.php:399 includes/class-gsads-settings.php:596
+msgid "You do not have permission to view this page."
+msgstr "No tienes permiso para ver esta página."
+
+#: includes/class-gsads-settings.php:407
+msgid "Guest Bidding & Deposits"
+msgstr "Guest Bidding & Deposits"
+
+#: includes/class-gsads-settings.php:408
+msgid "Let visitors bid without an account (email-verified) and require a refundable security deposit before anyone can bid — with an admin-managed cascade if a winner backs out."
+msgstr "Permite que los visitantes pujen sin cuenta (con el correo electrónico verificado) y exige una fianza reembolsable antes de que nadie pueda pujar, con un sistema de sustitución gestionado por el administrador si un ganador se retira."
+
+#: includes/class-gsads-settings.php:412
+msgid "configure it per auction from the auction editor."
+msgstr "configúralo en cada subasta desde el editor de la subasta."
+
+#: includes/class-gsads-settings.php:416
+msgid "Build a complete auction site"
+msgstr "Monta un sitio de subastas completo"
+
+#: includes/class-gsads-settings.php:418
+msgid "Pair this plugin with two more free GlocalSaino tools to cover the whole auction workflow — show exactly what's being sold, and control who can even see the listing."
+msgstr "Combina este plugin con otras dos herramientas gratuitas de GlocalSaino para cubrir todo el proceso de la subasta: muestra exactamente qué se vende y controla quién puede ver el anuncio."
+
+#: includes/class-gsads-settings.php:423
+msgid "GlocalSaino Layer Map Viewer"
+msgstr "GlocalSaino Layer Map Viewer"
+
+#: includes/class-gsads-settings.php:424
+msgid "Show buyers exactly what they're bidding on. Auctioning land, a property, or anything with a location? Embed an interactive map right on the auction page."
+msgstr "Enseña a los compradores exactamente por qué pujan. ¿Subastas un terreno, un inmueble o cualquier cosa con ubicación? Inserta un mapa interactivo en la propia página de la subasta."
+
+#: includes/class-gsads-settings.php:431
+msgid "GlocalSaino WebPagesPassworded"
+msgstr "GlocalSaino WebPagesPassworded"
+
+#: includes/class-gsads-settings.php:432
+msgid "Limit who can even see the auction. Put the auction page behind a password (or a signed Magic Link) so only invited bidders can access it."
+msgstr "Limita quién puede ver la subasta. Protege la página de la subasta con una contraseña (o un enlace mágico firmado) para que solo accedan los postores invitados."
+
+#: includes/class-gsads-settings.php:439
+msgid "Automate your auctions"
+msgstr "Automatiza tus subastas"
+
+#: includes/class-gsads-settings.php:441
+msgid "GlocalSaino Automations Based on Triggers is free; its add-on Automations Bridge connects your auctions with your automations."
+msgstr "GlocalSaino Automations Based on Triggers es gratuito; su extensión Automations Bridge conecta tus subastas con tus automatizaciones."
+
+#: includes/class-gsads-settings.php:446
+msgid "GlocalSaino Automations Based on Triggers"
+msgstr "GlocalSaino Automations Based on Triggers"
+
+#: includes/class-gsads-settings.php:447
+msgid "Automate the rest of your website without code: when a form is sent or a link or a button is clicked, send emails, call webhooks, store the data in tables or schedule what happens next."
+msgstr "Automatiza el resto de tu sitio web sin código: cuando se envía un formulario o se hace clic en un enlace o un botón, envía correos electrónicos, llama a webhooks, guarda los datos en tablas o programa lo que pasa después."
+
+#: includes/class-gsads-settings.php:454
+msgid "GlocalSaino Automations Bridge"
+msgstr "GlocalSaino Automations Bridge"
+
+#: includes/class-gsads-settings.php:455
+msgid "Send every bid, the winner of each auction, and start and closing-soon alerts to any webhook, CRM or billing system — or to an email or a table."
+msgstr "Envía cada puja, el ganador de cada subasta y los avisos de inicio y de cierre próximo a cualquier webhook, CRM o sistema de facturación, o a un correo electrónico o una tabla."
+
+#: includes/class-gsads-settings.php:489
+msgid "You do not have permission to perform this action."
+msgstr "No tienes permiso para realizar esta acción."
+
+#: includes/class-gsads-settings.php:612
+msgid "General"
+msgstr "General"
+
+#: includes/class-gsads-settings.php:616
+msgid "Payment"
+msgstr "Pago"
+
+#: includes/class-gsads-settings.php:620
+msgid "Emails"
+msgstr "Correos electrónicos"
+
+#: includes/class-gsads-settings.php:624 includes/class-gsads-settings.php:766
+msgid "Appearance"
+msgstr "Apariencia"
+
+#: includes/class-gsads-settings.php:638
+msgid "Settings saved."
+msgstr "Ajustes guardados."
+
+#: includes/class-gsads-settings.php:667
+msgid "Shortcodes"
+msgstr "Shortcodes"
+
+#: includes/class-gsads-settings.php:671
+msgid "Single auction"
+msgstr "Subasta individual"
+
+#: includes/class-gsads-settings.php:675
+msgid "Displays the status badge, countdown, current bid, and bid form for one auction. Also shown, ready to copy, on that auction's own edit screen."
+msgstr "Muestra la etiqueta de estado, la cuenta atrás, la puja actual y el formulario de puja de una subasta. También aparece, listo para copiar, en la pantalla de edición de esa subasta."
+
+#: includes/class-gsads-settings.php:680
+msgid "Gallery of auctions"
+msgstr "Galería de subastas"
+
+#: includes/class-gsads-settings.php:684
+msgid "Displays a card grid of all published auctions — image, status, current bid or starting price, and a \"View Auction\" button. Place it on any page."
+msgstr "Muestra una cuadrícula de tarjetas con todas las subastas publicadas: imagen, estado, puja actual o precio de salida y un botón «Ver subasta». Colócala en cualquier página."
+
+#: includes/class-gsads-settings.php:687
+msgid "Optional attributes:"
+msgstr "Atributos opcionales:"
+
+#: includes/class-gsads-settings.php:688
+msgid "(filter by one or more auction categories, comma-separated)"
+msgstr "(filtra por una o varias categorías de subasta, separadas por comas)"
+
+#: includes/class-gsads-settings.php:689
+msgid "(cap how many are shown — default: all)"
+msgstr "(limita cuántas se muestran; por defecto, todas)"
+
+#: includes/class-gsads-settings.php:692
+msgid "Example:"
+msgstr "Ejemplo:"
+
+#: includes/class-gsads-settings.php:705
+msgid "Currency"
+msgstr "Moneda"
+
+#: includes/class-gsads-settings.php:710
+msgid "Symbol"
+msgstr "Símbolo"
+
+#: includes/class-gsads-settings.php:718
+msgid "Position"
+msgstr "Posición"
+
+#: includes/class-gsads-settings.php:722
+msgid "After the amount (100.00 €)"
+msgstr "Después del importe (100.00 €)"
+
+#: includes/class-gsads-settings.php:723
+msgid "Before the amount (€ 100.00)"
+msgstr "Antes del importe (€ 100.00)"
+
+#: includes/class-gsads-settings.php:730
+msgid "Closing reminder"
+msgstr "Recordatorio de cierre"
+
+#: includes/class-gsads-settings.php:734
+msgid "Reminder lead time"
+msgstr "Antelación del recordatorio"
+
+#: includes/class-gsads-settings.php:737
+msgid "minutes before closing"
+msgstr "minutos antes del cierre"
+
+#: includes/class-gsads-settings.php:738
+msgid "Default: 60 minutes."
+msgstr "Por defecto: 60 minutos."
+
+#: includes/class-gsads-settings.php:743
+msgid "Save settings"
+msgstr "Guardar ajustes"
+
+#: includes/class-gsads-settings.php:756
+msgid "Bank transfer"
+msgstr "Transferencia bancaria"
+
+#: includes/class-gsads-settings.php:759
+msgid "These details are included in the \"auction ended\" email sent to the winner of a direct auction, so they know how to pay you. In a reverse auction it's the other way round — you owe the winning bidder — so that email asks them to reply with their own bank details instead."
+msgstr "Estos datos se incluyen en el correo electrónico de «subasta terminada» que recibe el ganador de una subasta directa, para que sepa cómo pagarte. En una subasta inversa es al revés (tú debes dinero al postor ganador), así que ese correo electrónico le pide que responda con sus propios datos bancarios."
+
+#. translators: %s: link to the Appearance tab
+#: includes/class-gsads-settings.php:765
+#, php-format
+msgid "The wording used to present these details (and the reverse-auction request) can be translated or reworded under %s → Text strings → Payment."
+msgstr "El texto con el que se presentan estos datos (y la petición de las subastas inversas) se puede traducir o cambiar en %s → Textos → Pago."
+
+#: includes/class-gsads-settings.php:789
+msgid "Additional instructions (optional)"
+msgstr "Instrucciones adicionales (opcional)"
+
+#: includes/class-gsads-settings.php:798
+msgid "For example: a payment deadline, or asking the winner to include the auction name as the transfer reference."
+msgstr "Por ejemplo: un plazo de pago, o pedir al ganador que ponga el nombre de la subasta como concepto de la transferencia."
+
+#: includes/class-gsads-settings.php:803
+msgid "Leave the account holder name or IBAN empty to disable bank transfer instructions for direct auctions."
+msgstr "Deja vacío el nombre del titular o el IBAN para desactivar las instrucciones de transferencia en las subastas directas."
+
+#: includes/class-gsads-settings.php:806
+msgid "Save payment details"
+msgstr "Guardar datos de pago"
+
+#: includes/class-gsads-settings.php:820
+msgid "Email format"
+msgstr "Formato de los correos electrónicos"
+
+#: includes/class-gsads-settings.php:823
+msgid "Plain text"
+msgstr "Texto sin formato"
+
+#: includes/class-gsads-settings.php:826
+msgid "HTML (visual editor)"
+msgstr "HTML (editor visual)"
+
+#: includes/class-gsads-settings.php:827
+msgid "In HTML mode you can format text, add images, and customise the layout of each email."
+msgstr "En modo HTML puedes dar formato al texto, añadir imágenes y personalizar el diseño de cada correo electrónico."
+
+#: includes/class-gsads-settings.php:833
+msgid "Available placeholders"
+msgstr "Marcadores disponibles"
+
+#: includes/class-gsads-settings.php:837
+msgid "Placeholder"
+msgstr "Marcador"
+
+#: includes/class-gsads-settings.php:838
+msgid "Description"
+msgstr "Descripción"
+
+#: includes/class-gsads-settings.php:862
+msgid "Subject"
+msgstr "Asunto"
+
+#: includes/class-gsads-settings.php:871
+msgid "Message"
+msgstr "Mensaje"
+
+#: includes/class-gsads-settings.php:886
+msgid "Save templates"
+msgstr "Guardar plantillas"
+
+#: includes/class-gsads-settings.php:902
+msgid "Colors"
+msgstr "Colores"
+
+#: includes/class-gsads-settings.php:905
+msgid "No CSS knowledge needed — pick colors for the elements below and they apply to both the auction box and the gallery."
+msgstr "No hace falta saber CSS: elige los colores de los elementos de abajo y se aplican tanto a la caja de la subasta como a la galería."
+
+#: includes/class-gsads-settings.php:930
+msgid "Text strings"
+msgstr "Textos"
+
+#: includes/class-gsads-settings.php:933
+msgid "Reword any text shown on the front end. Leave a field empty to use the default shown as its placeholder."
+msgstr "Cambia cualquier texto que se muestre en la parte pública del sitio. Deja un campo vacío para usar el texto por defecto que aparece en él como ejemplo."
+
+#: includes/class-gsads-settings.php:967
+msgid "Save Appearance"
+msgstr "Guardar apariencia"
+
+#. translators: {product_name} is a placeholder, do not translate it
+#: includes/class-gsads-settings.php:1021
+msgid "Your bid has been placed: {product_name}"
+msgstr "Tu puja se ha registrado: {product_name}"
+
+#: includes/class-gsads-settings.php:1022
+msgid "[{site_name}] New bid on {product_name}"
+msgstr "[{site_name}] Puja nueva en {product_name}"
+
+#: includes/class-gsads-settings.php:1023
+msgid "You have been outbid: {product_name}"
+msgstr "Han superado tu puja: {product_name}"
+
+#: includes/class-gsads-settings.php:1024
+msgid "Congratulations! You won the auction: {product_name}"
+msgstr "¡Enhorabuena! Has ganado la subasta: {product_name}"
+
+#: includes/class-gsads-settings.php:1025
+msgid "[Auction ended] {product_name}"
+msgstr "[Subasta terminada] {product_name}"
+
+#: includes/class-gsads-settings.php:1026
+msgid "Time is running out! Auction for {product_name}"
+msgstr "¡Se acaba el tiempo! Subasta de {product_name}"
+
+#: includes/class-gsads-settings.php:1043
+msgid ""
+"Hi {bidder_name},\n"
+"\n"
+"Your bid of {bid_amount} on \"{product_name}\" has been placed.\n"
+"\n"
+"Closes: {end_date}\n"
+"View item: {product_url}\n"
+"\n"
+"Good luck!\n"
+"{site_name}"
+msgstr ""
+"Hola, {bidder_name}:\n"
+"\n"
+"Tu puja de {bid_amount} por «{product_name}» se ha registrado.\n"
+"\n"
+"Cierre: {end_date}\n"
+"Ver el artículo: {product_url}\n"
+"\n"
+"¡Mucha suerte!\n"
+"{site_name}"
+
+#: includes/class-gsads-settings.php:1044
+msgid ""
+"{bidder_name} placed a bid of {bid_amount} on \"{product_name}\".\n"
+"\n"
+"View item: {product_url}"
+msgstr ""
+"{bidder_name} ha pujado {bid_amount} por «{product_name}».\n"
+"\n"
+"Ver el artículo: {product_url}"
+
+#: includes/class-gsads-settings.php:1045
+msgid ""
+"Hi {bidder_name},\n"
+"\n"
+"Someone bid {bid_amount} on \"{product_name}\" and outbid you.\n"
+"\n"
+"Bid again: {product_url}\n"
+"\n"
+"Good luck!"
+msgstr ""
+"Hola, {bidder_name}:\n"
+"\n"
+"Alguien ha pujado {bid_amount} por «{product_name}» y ha superado tu puja.\n"
+"\n"
+"Vuelve a pujar: {product_url}\n"
+"\n"
+"¡Mucha suerte!"
+
+#: includes/class-gsads-settings.php:1046
+msgid ""
+"Hi {winner_name},\n"
+"\n"
+"Congratulations! You won the auction for \"{product_name}\" with a bid of {bid_amount}.\n"
+"\n"
+"{payment_instructions}\n"
+"\n"
+"We will be in touch shortly.\n"
+"\n"
+"Best regards,\n"
+"{site_name}"
+msgstr ""
+"Hola, {winner_name}:\n"
+"\n"
+"¡Enhorabuena! Has ganado la subasta de «{product_name}» con una puja de {bid_amount}.\n"
+"\n"
+"{payment_instructions}\n"
+"\n"
+"Nos pondremos en contacto contigo en breve.\n"
+"\n"
+"Un saludo,\n"
+"{site_name}"
+
+#: includes/class-gsads-settings.php:1047
+msgid ""
+"The auction for \"{product_name}\" has ended.\n"
+"\n"
+"Winner: {winner_name} ({winner_email})\n"
+"Winning bid: {bid_amount}\n"
+"\n"
+"View item: {product_url}"
+msgstr ""
+"La subasta de «{product_name}» ha terminado.\n"
+"\n"
+"Ganador: {winner_name} ({winner_email})\n"
+"Puja ganadora: {bid_amount}\n"
+"\n"
+"Ver el artículo: {product_url}"
+
+#: includes/class-gsads-settings.php:1048
+msgid ""
+"Hi {bidder_name},\n"
+"\n"
+"Only a few minutes left before \"{product_name}\" closes.\n"
+"\n"
+"Current bid: {bid_amount}\n"
+"Closes: {end_date}\n"
+"\n"
+"Bid now: {product_url}"
+msgstr ""
+"Hola, {bidder_name}:\n"
+"\n"
+"Solo quedan unos minutos para que cierre «{product_name}».\n"
+"\n"
+"Puja actual: {bid_amount}\n"
+"Cierre: {end_date}\n"
+"\n"
+"Puja ahora: {product_url}"
+
+#: models/class-gsads-auction-model.php:30
+msgid "You must be logged in to bid."
+msgstr "Debes iniciar sesión para pujar."
+
+#: models/class-gsads-auction-model.php:52
+msgid "A name and email address are required to bid as a guest."
+msgstr "Para pujar como invitado hacen falta un nombre y un correo electrónico."
+
+#: models/class-gsads-auction-model.php:64
+msgid "This auction has ended. Bids are no longer accepted."
+msgstr "Esta subasta ha terminado. Ya no se aceptan pujas."
+
+#: models/class-gsads-auction-model.php:87
+msgid "You are not currently allowed to bid on this auction."
+msgstr "Ahora mismo no puedes pujar en esta subasta."
+
+#. translators: 1: guest email, 2: auction ID
+#: models/class-gsads-auction-model.php:123
+#, php-format
+msgid "Bid by guest %1$s on auction %2$d"
+msgstr "Puja del invitado %1$s en la subasta %2$d"
+
+#. translators: 1: user ID, 2: auction ID
+#: models/class-gsads-auction-model.php:125
+#, php-format
+msgid "Bid by user %1$d on auction %2$d"
+msgstr "Puja del usuario %1$d en la subasta %2$d"
+
+#: models/class-gsads-auction-model.php:136
+msgid "Could not save your bid. Please try again."
+msgstr "No se ha podido guardar tu puja. Inténtalo de nuevo."
+
+#: models/class-gsads-auction-model.php:178
+msgid "Your offer has been placed!"
+msgstr "¡Tu oferta se ha registrado!"
+
+#: models/class-gsads-auction-model.php:179
+msgid "Your bid has been placed!"
+msgstr "¡Tu puja se ha registrado!"
+
+#. translators: %s: minimum bid formatted as price
+#: models/class-gsads-auction-model.php:219
+#, php-format
+msgid "Your bid must be at least %s."
+msgstr "Tu puja debe ser de al menos %s."
+
+#: models/class-gsads-auction-model.php:233
+msgid "The offer amount is not valid."
+msgstr "El importe de la oferta no es válido."
+
+#. translators: %s: direct award price formatted as price
+#: models/class-gsads-auction-model.php:240
+#, php-format
+msgid "Offers below the direct-award price of %s are not accepted."
+msgstr "No se aceptan ofertas por debajo del precio de adjudicación directa de %s."
+
+#. translators: %s: current best offer formatted as price
+#: models/class-gsads-auction-model.php:250
+#, php-format
+msgid "Your offer must be lower than the current best offer of %s."
+msgstr "Tu oferta debe ser inferior a la mejor oferta actual de %s."
+
+#. translators: %s: minimum decrease formatted as price
+#: models/class-gsads-auction-model.php:258
+#, php-format
+msgid "Your offer must be at least %s lower than the current offer."
+msgstr "Tu oferta debe ser al menos %s inferior a la oferta actual."
+
+#. translators: %s: start price formatted as price
+#: models/class-gsads-auction-model.php:266
+#, php-format
+msgid "Your first offer cannot exceed the starting price of %s."
+msgstr "Tu primera oferta no puede superar el precio de salida de %s."
+
+#. translators: %d: user ID, shown only when the bidder's identity can no longer be resolved
+#: models/class-gsads-auction-model.php:337
+#, php-format
+msgid "User #%d"
+msgstr "Usuario n.º %d"
