@@ -435,6 +435,29 @@ class GSADS_Settings {
                 GSADS_URL . 'assets/img/icon-webpagespassworded.png'
             );
             ?>
+
+            <h2 style="margin-top:32px;"><?php esc_html_e( 'Automate your auctions', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?></h2>
+            <p style="max-width:760px;font-size:14px;">
+                <?php esc_html_e( 'GlocalSaino Automations Based on Triggers is free; its add-on Automations Bridge connects your auctions with your automations.', 'glocalsaino-auctions-displayed-by-shortcodes' ); ?>
+            </p>
+
+            <?php
+            $this->render_extension_card(
+                __( 'GlocalSaino Automations Based on Triggers', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                __( 'Automate the rest of your website without code: when a form is sent or a link or a button is clicked, send emails, call webhooks, store the data in tables or schedule what happens next.', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                defined( 'GSAAT_VERSION' ),
+                'https://glocalsaino.com/automationsbasedontriggers/',
+                GSADS_URL . 'assets/img/icon-automations-based-on-triggers.png'
+            );
+
+            $this->render_extension_card(
+                __( 'GlocalSaino Automations Bridge', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                __( 'Send every bid, the winner of each auction, and start and closing-soon alerts to any webhook, CRM or billing system — or to an email or a table.', 'glocalsaino-auctions-displayed-by-shortcodes' ),
+                defined( 'GSAATB_VERSION' ),
+                'https://glocalsaino.com/automationsbridge/',
+                GSADS_URL . 'assets/img/icon-automations-bridge.png'
+            );
+            ?>
         </div>
         <?php
     }

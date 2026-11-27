@@ -2,7 +2,7 @@
 
 Plugin gratuito de subastas directas e inversas por shortcode. Publicado en WordPress.org. **Repo público.**
 
-- Versión 1.4.1. Prefijos: clases `GSADS_`; globales WP `glocalsaino_auction*` / `glocalsaino_bid*`; JS `glocalsainoAuction`; CSS `gsads-`.
+- Versión 1.4.1 (sin publicar: en WordPress.org la última es la 1.4.0). Prefijos: clases `GSADS_`; globales WP `glocalsaino_auction*` / `glocalsaino_bid*`; JS `glocalsainoAuction`; CSS `gsads-`.
 - Shortcodes: `[glocalsaino_auction id=""]` (caja de puja), `[glocalsaino_auctions category="" limit=""]` (galería).
 - MVC: `includes/`, `models/`, `views/` (cada vista envuelta en una closure con `$auction_id` para cumplir PrefixAllGlobals).
 - Pujar requiere usuario conectado. Puja como invitado y depósitos = add-on de pago `glocalsaino-guest-bidding-and-deposits` (hooks de extensión desde 1.4.0, p. ej. filtro `glocalsaino_auction_settings_tabs`).

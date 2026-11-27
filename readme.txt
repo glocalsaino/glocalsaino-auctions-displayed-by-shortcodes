@@ -266,6 +266,7 @@ Yes. **Auctions → Settings → Appearance** has a Text strings section listing
 
 = 1.4.1 =
 * Redesigned the "Extensions" submenu: the Guest Bidding & Deposits card now shows its logo, and the page now also cross-promotes GlocalSaino Layer Map Viewer and GlocalSaino WebPagesPassworded, each showing "Active" automatically when already installed.
+* Extensions: new "Automate your auctions" section with GlocalSaino Automations Based on Triggers and its add-on Automations Bridge (bids, auction results and start or closing-soon alerts sent to any webhook).
 
 = 1.4.0 =
 * Added extension points (actions/filters on bid submission, the auction metabox, the bid form, gallery cards, and the settings page) so an optional add-on can offer guest bidding and security deposits without forking this plugin's code. No behavior changes with no add-on active.
